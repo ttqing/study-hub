@@ -177,7 +177,9 @@ body.inapp #v,body.inapp #tab,body.inapp #hd{display:none}
 #appw .bar{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;background:#2b3f60;color:#fff;z-index:2}
 #appw .bar button{background:transparent;color:#fff;border:0;font-size:17px;padding:6px 10px}
 #appw .bar b{flex:1;font-size:13.5px;font-weight:600;text-align:center;padding-right:44px}
-#appw iframe{position:absolute;top:40px;left:0;right:0;bottom:0;width:100%;height:auto;border:0;display:block;background:#fff}
+#appw iframe{position:absolute;top:40px;left:0;right:0;bottom:38px;width:100%;height:auto;border:0;display:block;background:#fff}
+#appfb{position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;justify-content:center;gap:4px;background:#fbf6ee;border-top:1px solid #efe6d8;color:#7b6a55;font-size:12px;z-index:3}
+#appfb a{color:#2b5b8c;text-decoration:underline}
 h2.sec{font-size:12px;color:#9aa1ad;font-weight:600;margin:18px 2px 8px;letter-spacing:.05em}
 </style>
 </head>
@@ -194,7 +196,8 @@ h2.sec{font-size:12px;color:#9aa1ad;font-weight:600;margin:18px 2px 8px;letter-s
   <button data-r="check"><span class="ic">✅</span>打卡</button>
   <button data-r="me"><span class="ic">👤</span>我的</button>
 </nav>
-<div id="appw"><div class="bar"><button onclick="appBack()" aria-label="返回">‹</button><b id="appt">学习</b><button onclick="appReload()" aria-label="刷新">↻</button></div><iframe id="appf" src="about:blank" title="学习页"></iframe></div>
+<div id="appw"><div class="bar"><button onclick="appBack()" aria-label="返回">‹</button><b id="appt">学习</b><button onclick="appReload()" aria-label="刷新">↻</button></div><iframe id="appf" src="about:blank" title="学习页"></iframe>
+<div id="appfb">打不开 / 显示 404？<a id="appfo" href="#" target="_blank" rel="noopener">点这里在新页面打开</a></div></div>
 <div id="sheet" class="sheet"><div class="bg" onclick="closeSheet()"></div><div class="pn"><div id="shb"></div></div></div>
 <div id="toast"></div>
 
@@ -798,7 +801,8 @@ function vMeBase(){
     </div>
   </div>
   <div class="card tight">
-    <div class="hd2"><h3>关于</h3><span class="more">v1.0</span></div>
+    <div class="hd2"><h3>关于</h3><span class="more">v1.3</span></div>
+    <div class="note" style="margin-bottom:6px"><b>你看到 v1.3 就说明缓存已经是新版</b>（v1.0 是旧页面，会出现 404）。</div>
     <div class="note">这是一个学习中心：把 875 热工和数二线代两个站放在一起，统一打卡、奖励和亲友进度。<br>
     不联网、不上传、不需登录；所有数字都从你手机里两个站的学习记录算出来。<br>
     亲友只能看到统计数字，看不到题目、笔记和答案。</div>
@@ -907,12 +911,14 @@ function vGuideSec(){
   <div class="card tight"><b>数据在哪</b><div class="note">全部在你手机浏览器里（localStorage），不上传服务器。清缓存或换手机会丢，靠备份码带走。</div></div>`;
 }
 function vApp(subj,rt){
-  const map={heat:{u:'heat/index.html',t:'875 热工基础'},lin:{u:'lin/index.html',t:'数二 线性代数'}};
+  const base=(location.pathname.replace(/[^/]*$/,'')||'/');
+  const map={heat:{u:base+'heat/index.html',t:'875 热工基础'},lin:{u:base+'lin/index.html',t:'数二 线性代数'}};
   const it=map[subj]||map.heat, f=$('#appf');
   const url=it.u+'#'+(rt?('/'+rt):'/home');
   if(!window.__appFrom)window.__appFrom='#/learn';
   if(f.getAttribute('src')!==url)f.setAttribute('src',url);
   $('#appt').textContent=it.t;
+  const o=$('#appfo'); if(o)o.setAttribute('href',url);
   return '';
 }
 function appBack(){go(window.__appFrom||'#/learn')}
