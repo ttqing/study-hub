@@ -873,6 +873,10 @@ function nav(){
 /* boot */
 window.__subj='heat';
 nav();route();
+/* 离线缓存：https 下注册，整站可离线 */
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 </body>
 </html>
