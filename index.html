@@ -907,7 +907,7 @@ function vGuideSec(){
   <div class="card tight"><b>数据在哪</b><div class="note">全部在你手机浏览器里（localStorage），不上传服务器。清缓存或换手机会丢，靠备份码带走。</div></div>`;
 }
 function vApp(subj,rt){
-  const map={heat:{u:'../heat/index.html',t:'875 热工基础'},lin:{u:'../lin/index.html',t:'数二 线性代数'}};
+  const map={heat:{u:'heat/index.html',t:'875 热工基础'},lin:{u:'lin/index.html',t:'数二 线性代数'}};
   const it=map[subj]||map.heat, f=$('#appf');
   const url=it.u+'#'+(rt?('/'+rt):'/home');
   if(!window.__appFrom)window.__appFrom='#/learn';
