@@ -471,6 +471,7 @@ function vLearn(){
         <a class="btn sm gh" href="../heat/index.html#/papers">真题整卷</a>
         <a class="btn sm gh" href="../heat/index.html#/tpl">计算模板</a>
         <a class="btn sm gh" href="../heat/index.html#/formula">公式墙</a>
+        <button class="btn sm gh" onclick="openPlan('heat')">52 周计划表</button>
       </div>
     </div>
     <div class="card"><div class="hd2"><h3>22 个模块 · 点开进讲义</h3><span class="more">建议 1 周 1 个</span></div>${rows}</div>`;
@@ -498,6 +499,7 @@ function vLearn(){
       <a class="btn sm gh" href="../lin/index.html#/realq">真题同型</a>
       <a class="btn sm gh" href="../lin/index.html#/tpl">模板</a>
       <a class="btn sm gh" href="../lin/index.html#/formula">公式卡</a>
+      <button class="btn sm gh" onclick="openPlan('lin')">12 周计划表</button>
     </div>
   </div>
   <div class="card"><div class="hd2"><h3>6 个模块 · 38 节微课</h3><span class="more"></span></div>${rows}</div>`;
@@ -616,6 +618,27 @@ function vReward(){
     <div class="xs mut" style="margin-top:6px">金币只是自己给自己的记分，不能充值也不能交易。</div>
   </div>
   ${hist?`<div class="card"><div class="hd2"><h3>兑换记录</h3><span class="more"></span></div>${hist}</div>`:''}`;
+}
+function openPlan(k){
+  const U=hubGet(),cur=+(U.week[k]||1);
+  const wk=k==='heat'?DATA.heat.plan:DATA.lin.plan;
+  const rows=wk.map(w=>{
+    const on=+w.w===cur;
+    const t=k==='heat'?(w.topic||''):(w.focus||'');
+    const d=k==='heat'?(w.task||''):((w.tasks||[])[0]||'');
+    return `<div class="ls" style="align-items:flex-start${on?';background:#fff8ec;border-radius:10px;padding:8px 6px':''}">
+      <span class="pill" style="min-width:52px;text-align:center${on?';background:#2b3f60;color:#fff':''}">第 ${w.w} 周</span>
+      <div class="t"><b>${mx(t)}</b><span>${mx(d)}</span></div>
+      ${on?'<span class="xs" style="color:#b06a3b">当前</span>':`<button class="btn sm gh" onclick="jumpWeek('${k}',${+w.w})">设为此周</button>`}
+    </div>`;
+  }).join('');
+  openSheet(`<div class="between"><b>${k==='heat'?'875 热工':'数二线代'} · 周计划</b><span class="xs mut">当前第 ${cur} 周</span></div>
+    <div class="xs mut" style="margin-top:4px">点「设为此周」把首页「本周任务」切到那一周，进度不会丢。</div>
+    <div style="max-height:56vh;overflow:auto;margin-top:8px">${rows}</div>`);
+}
+function jumpWeek(k,w){
+  const U=hubGet();U.week[k]=Math.max(1,Math.min(k==='heat'?52:12,w));hubSet(U);closeSheet();
+  toast('已切到第 '+U.week[k]+' 周');route();
 }
 function addCustom(){
   const name=(document.getElementById('rwn').value||'').trim(),cost=+(document.getElementById('rwc').value||0);
