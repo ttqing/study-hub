@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22304a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>学习中心 · 双线备考</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --ink:#1b2330;--navy:#22304a;--navy2:#2c3d5c;--warm:#c2703f;--gold:#c9a227;
+ --ok:#3f7d5a;--bad:#b5493f;--bg:#f7f5f0;--card:#fff;--mut:#7b8494;--line:#e8e3d9;
+ --sh:0 1px 2px rgba(27,35,48,.05),0 6px 18px rgba(27,35,48,.05);
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+b,strong{font-weight:600}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:var(--warm);text-decoration:none}
+sup,sub{font-size:.72em;line-height:0}
+
+/* header */
+#hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+ padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+ background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;
+ box-shadow:0 2px 10px rgba(20,28,44,.18)}
+#hbk{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.12);
+ color:#fff;font-size:22px;line-height:1;display:none;flex:0 0 auto;padding-bottom:3px}
+#hd.back #hbk{display:block}
+.tt{flex:1;min-width:0}
+#ht{font-size:16.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hs{font-size:11.5px;opacity:.72;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hc{flex:0 0 auto;text-align:right;font-size:11px;opacity:.9;line-height:1.35}
+#hc b{font-size:14px;font-weight:600;display:block}
+
+/* layout */
+main{padding:12px 12px 18px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px;margin-bottom:12px}
+.card.tight{padding:12px}
+.hd2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 8px}
+.hd2 h3{margin:0;font-size:14.5px;font-weight:600}
+.hd2 .more{font-size:12px;color:var(--mut)}
+.mut{color:var(--mut)}
+.sm{font-size:12.5px}
+.xs{font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#f1ece2;color:#6b5a44}
+.tag.g{background:#e9f2ec;color:#356b4c}
+.tag.b{background:#f3e9e4;color:#9c4a37}
+.tag.n{background:#e8edf5;color:#3a5478}
+
+/* hero */
+.hero{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,#26344f,#3a5074 60%,#54687f);box-shadow:0 8px 24px rgba(34,48,74,.22);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .hi{font-size:12px;opacity:.8}
+.hero h2{margin:2px 0 6px;font-size:20px;font-weight:600}
+.hero .msg{font-size:12.5px;opacity:.82;margin-top:6px}
+.hero .kpi{display:flex;gap:18px;margin-top:12px}
+.hero .kpi div{font-size:11px;opacity:.78}
+.hero .kpi b{display:block;font-size:19px;font-weight:600;opacity:1;font-variant-numeric:tabular-nums}
+
+/* progress */
+.bar{height:7px;border-radius:9px;background:#ece7dc;overflow:hidden;margin:6px 0 0}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c2703f,#d9a441)}
+.bar.g i{background:linear-gradient(90deg,#3f7d5a,#69a87f)}
+.bar.n i{background:linear-gradient(90deg,#3a5478,#6b86ae)}
+.kv{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;background:#f1ece2;color:#5b4d3b;transition:transform .06s}
+.btn:active{transform:scale(.985)}
+.btn.pri{background:linear-gradient(135deg,#2b3f60,#3f5d86);color:#fff}
+.btn.warm{background:linear-gradient(135deg,#c2703f,#d9925c);color:#fff}
+.btn.ok{background:linear-gradient(135deg,#3f7d5a,#5d9c76);color:#fff}
+.btn.gh{background:#fff;border:1px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.btn.blk{display:flex;width:100%}
+.btn:disabled{opacity:.45}
+
+/* subject card */
+.subj{position:relative;overflow:hidden}
+.subj .nm{font-size:16px;font-weight:600}
+.subj .sub{font-size:11.5px;color:var(--mut);margin-top:1px}
+.subj .dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:1px}
+.subj.heat .dot{background:#b5493f}
+.subj.lin .dot{background:#3a5478}
+.link{font-size:12.5px;color:var(--navy);font-weight:500}
+
+/* checkin */
+.big{display:block;width:100%;border-radius:16px;padding:18px;text-align:center;font-size:17px;font-weight:600;letter-spacing:.5px}
+.big.on{background:linear-gradient(135deg,#3f7d5a,#68a883);color:#fff}
+.big.off{background:linear-gradient(135deg,#c2703f,#dc9a68);color:#fff}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:6px 12px;border-radius:99px;background:#f1ece2;font-size:12.5px;color:#6b5a44;border:1px solid transparent}
+.chip.on{background:#2b3f60;color:#fff;border-color:#2b3f60}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.cal .wd{font-size:10.5px;color:var(--mut);text-align:center;padding-bottom:2px}
+.cal .d{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#9aa1ad;background:#faf8f3;position:relative}
+.cal .d.l1{background:#f3e2d2;color:#8a5a37}
+.cal .d.l2{background:#eccfae;color:#7c4a26}
+.cal .d.l3{background:#dca469;color:#fff}
+.cal .d.l4{background:#b96a33;color:#fff}
+.cal .d.today{outline:2px solid #2b3f60;outline-offset:-2px;font-weight:600}
+.cal .d.blank{background:transparent}
+.cal .d .dot{position:absolute;bottom:3px;width:3px;height:3px;border-radius:50%;background:#c9a227}
+
+/* badges */
+.bg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{text-align:center;padding:9px 4px;border-radius:12px;background:#faf8f3;border:1px solid #f0ece3}
+.badge .ic{font-size:20px;line-height:1.2}
+.badge .nm{font-size:10.5px;margin-top:3px;color:#5b4d3b;line-height:1.25}
+.badge.got{background:#fff8ec;border-color:#eed9b6}
+.badge.lock{opacity:.42;filter:grayscale(1)}
+
+/* friend */
+.fr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #efeade}
+.fr:last-child{border-bottom:0}
+.av{width:38px;height:38px;border-radius:12px;background:#f1ece2;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto}
+.mini{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:8px}
+.mini i{height:14px;border-radius:3px;background:#f0ece3}
+.mini i.l1{background:#f3e2d2}.mini i.l2{background:#e7c39a}.mini i.l3{background:#d29a5f}.mini i.l4{background:#b96a33}
+
+/* list */
+.ls{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #f2eee6}
+.ls:last-child{border-bottom:0}
+.ls .t{flex:1;min-width:0}
+.ls .t b{font-size:14px;font-weight:500;display:block}
+.ls .t span{font-size:11.5px;color:var(--mut)}
+.pill{font-size:11px;color:#5b4d3b;background:#f6f2e9;border-radius:99px;padding:2px 8px}
+
+/* inputs */
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#b9c6da;box-shadow:0 0 0 3px rgba(58,84,120,.08)}
+textarea{min-height:86px;resize:vertical;line-height:1.55;font-size:12.5px}
+label.f{display:block;font-size:12px;color:var(--mut);margin:10px 2px 5px}
+.seg{display:flex;background:#eee9df;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:7px 6px;border-radius:9px;font-size:13px;color:#6b5a44}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* tabbar */
+#tab{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #ece7dc;padding-bottom:env(safe-area-inset-bottom)}
+#tab button{flex:1;padding:7px 2px 6px;font-size:10.5px;color:#9aa1ad;display:flex;flex-direction:column;align-items:center;gap:2px}
+#tab button .ic{font-size:19px;line-height:1.1}
+#tab button.on{color:var(--navy);font-weight:600}
+#tab button.on .ic{transform:translateY(-1px)}
+
+/* sheet & toast */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,26,38,.42)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;animation:up .18s ease}
+@keyframes up{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+#toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,8px);background:rgba(27,35,48,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:12px;opacity:0;transition:.2s;z-index:80;pointer-events:none;max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+hr.s{border:0;border-top:1px solid #f2eee6;margin:12px 0}
+.note{font-size:11.5px;color:var(--mut);line-height:1.6}
+.warn{background:#fff6ee;border:1px solid #f3ddc6;border-radius:12px;padding:10px 12px;font-size:12px;color:#7c4a26}
+.empty{text-align:center;color:var(--mut);font-size:12.5px;padding:18px 0}
+</style>
+</head>
+<body>
+<header id="hd">
+  <button id="hbk" aria-label="返回">‹</button>
+  <div class="tt"><div id="ht">学习中心</div><div id="hs">双线备考 · 打卡 · 亲友监督</div></div>
+  <div id="hc"></div>
+</header>
+<main id="v"></main>
+<nav id="tab">
+  <button data-r="home"><span class="ic">🌤</span>今日</button>
+  <button data-r="learn"><span class="ic">📚</span>学习</button>
+  <button data-r="check"><span class="ic">✅</span>打卡</button>
+  <button data-r="reward"><span class="ic">🏅</span>奖励</button>
+  <button data-r="friend"><span class="ic">👥</span>亲友</button>
+  <button data-r="me"><span class="ic">👤</span>我的</button>
+</nav>
+<div id="sheet" class="sheet"><div class="bg" onclick="closeSheet()"></div><div class="pn"><div id="shb"></div></div></div>
+<div id="toast"></div>
+
+<script>const DATA={"v":1,"built":"2026-12-09","heat":{"id":"heat","name":"875 热工基础","short":"热工","exam":"2027-12-18","counts":{"cards":96,"items":144,"q":211,"lect":22,"tpl":8,"papers":5,"formulas":187,"concepts":145,"weeks":52,"modules":22,"bank":597},"modules":[{"mid":"M1","subj":"工程热力学","name":"基本概念·系统·压力测量","hours":7,"kps":7},{"mid":"M2","subj":"工程热力学","name":"第一定律与开口系统","hours":7,"kps":4},{"mid":"M3","subj":"工程热力学","name":"理想气体性质","hours":6,"kps":4},{"mid":"M4","subj":"工程热力学","name":"基本热力过程与多变","hours":8,"kps":5},{"mid":"M5","subj":"工程热力学","name":"第二定律与熵","hours":9,"kps":4},{"mid":"M6","subj":"工程热力学","name":"卡诺·可用能·联合装置","hours":8,"kps":3},{"mid":"M7","subj":"工程热力学","name":"水蒸气性质与图表","hours":7,"kps":3},{"mid":"M8","subj":"工程热力学","name":"湿空气","hours":5,"kps":3},{"mid":"M9","subj":"工程热力学","name":"蒸汽动力循环","hours":10,"kps":6},{"mid":"M10","subj":"工程热力学","name":"气体动力循环与压气机","hours":10,"kps":7},{"mid":"M11","subj":"工程热力学","name":"制冷循环与喷管流动","hours":8,"kps":6},{"mid":"N1","subj":"传热学","name":"绪论与三个系数","hours":4,"kps":2},{"mid":"N2","subj":"传热学","name":"导热基本定律","hours":5,"kps":2},{"mid":"N3","subj":"传热学","name":"稳态导热：平壁·圆筒·球壁","hours":7,"kps":4},{"mid":"N4","subj":"传热学","name":"接触热阻·临界直径·肋片","hours":6,"kps":3},{"mid":"N5","subj":"传热学","name":"非稳态导热","hours":9,"kps":7},{"mid":"N6","subj":"传热学","name":"对流机理与边界层","hours":6,"kps":3},{"mid":"N7","subj":"传热学","name":"相似准则与实验关联式","hours":8,"kps":5},{"mid":"N8","subj":"传热学","name":"相变换热","hours":6,"kps":3},{"mid":"N9","subj":"传热学","name":"热辐射基本定律","hours":8,"kps":7},{"mid":"N10","subj":"传热学","name":"辐射换热计算","hours":8,"kps":4},{"mid":"N11","subj":"传热学","name":"传热过程·换热器·强化传热","hours":8,"kps":4}],"plan":[{"w":1,"phase":"P0 诊断建档","topic":"诊断与建仓","task":"限时做 2022 卷（客观题 60 分钟）得基线分；把 32 套卷按知识点拆进 Excel；买齐两本教材＋辅导书","acc":"基线分记录在仪表盘；知识点表 96 条全部就位"},{"w":2,"phase":"P1 概念补洞","topic":"M1 基本概念·系统·压力测量","task":"看考点卡＋做 5 道压力换算/系统判断题","acc":"压力换算题 5 道全对"},{"w":3,"phase":"P1 概念补洞","topic":"N1 绪论与三个系数","task":"三系数区分＋10 道相关判断题","acc":"三系数判断题全对"},{"w":4,"phase":"P1 概念补洞","topic":"M2 第一定律与开口系统","task":"两个能量方程默写＋3 道综合题分解","acc":"能默写方程并标注每项量纲"},{"w":5,"phase":"P1 概念补洞","topic":"N2 导热基本定律","task":"傅里叶定律＋热扩散率＋5 道判断","acc":"能写定律并解释负号"},{"w":6,"phase":"P1 概念补洞","topic":"M3 理想气体性质","task":"状态方程＋cp/cv/k＋混合气体分压","acc":"分压计算 5 分钟完成"},{"w":7,"phase":"P1 概念补洞","topic":"N3 稳态导热","task":"T3 模板第一遍（平壁＋圆筒壁）","acc":"12 分钟独立完成一题"},{"w":8,"phase":"P1 概念补洞","topic":"M4 基本热力过程","task":"T2 模板第一遍＋p-v/T-s 图画法","acc":"四种过程 w/q/Δu 全部写对"},{"w":9,"phase":"P1 概念补洞","topic":"N4 接触热阻·临界直径·肋片","task":"三个考点的判断题＋简答素材","acc":"“保温层”与“肋片”判断题全对"},{"w":10,"phase":"P1 概念补洞","topic":"M5 第二定律与熵","task":"熵方程＋熵增原理＋8 道判断题","acc":"“熵一定增”类题全对"},{"w":11,"phase":"P1 概念补洞","topic":"N5 非稳态导热","task":"T5 模板第一遍＋Bi/Fo","acc":"10 分钟独立完成一题"},{"w":12,"phase":"P1 概念补洞","topic":"M6 卡诺·可用能·联合","task":"T7 模板第一遍＋专利题四步法","acc":"12 分钟完成专利判断"},{"w":13,"phase":"P1 概念补洞","topic":"N6 对流机理与边界层","task":"边界层＋Re/Gr 判据＋液态金属 Pr","acc":"判据此题 3 年真题全对"},{"w":14,"phase":"P1 概念补洞","topic":"M7 水蒸气","task":"干度插值＋查表＋h-s 图","acc":"能用干度求 h、s"},{"w":15,"phase":"P1 概念补洞","topic":"N7 相似准则与关联式","task":"Nu/Re/Pr/Gr/Bi 默写＋缩模题","acc":"四个准则默写全对"},{"w":16,"phase":"P1 概念补洞","topic":"M8 湿空气","task":"d、φ、露点＋喷水过程","acc":"湿空气判断题全对"},{"w":17,"phase":"P1 概念补洞","topic":"N8 相变换热","task":"沸腾曲线四区＋凝结＋莱登弗罗斯特","acc":"能用曲线解释 2 个现象"},{"w":18,"phase":"P1 概念补洞","topic":"M9 蒸汽动力循环","task":"T8 模板第一遍＋朗肯/再热/回热","acc":"15 分钟完成一道再热题"},{"w":19,"phase":"P1 概念补洞","topic":"N9 热辐射基本定律","task":"四个定律＋灰体＋基尔霍夫","acc":"定律名称与内容对应全对"},{"w":20,"phase":"P1 概念补洞","topic":"M10 气体循环与压气机","task":"内燃机三循环＋燃气轮机＋余隙/多级","acc":"三种循环效率排序及原因能说清"},{"w":21,"phase":"P1 概念补洞","topic":"N10 辐射换热计算","task":"T6 模板第一遍＋角系数＋遮热板","acc":"12 分钟完成网络法一题"},{"w":22,"phase":"P1 概念补洞","topic":"M11 制冷与喷管","task":"制冷循环＋扩压管/喷管截面","acc":"喷管截面题全对"},{"w":23,"phase":"P1 概念补洞","topic":"N11 传热过程与强化","task":"T4 模板第一遍＋K 与热阻串联","acc":"15 分钟完成一题"},{"w":24,"phase":"P2 真题主轴","topic":"回炉：M1—M4","task":"重做 P1 错题；2022 卷客观题限时 40 分钟","acc":"客观题 ≥42/60"},{"w":25,"phase":"P2 真题主轴","topic":"回炉：M5—M7","task":"熵、水蒸气、循环三块错题重做","acc":"错题重做全对"},{"w":26,"phase":"P2 真题主轴","topic":"回炉：M8—M11","task":"湿空气、气体循环、制冷、喷管","acc":"错题重做全对"},{"w":27,"phase":"P2 真题主轴","topic":"回炉：N1—N5","task":"导热与非稳态错题重做","acc":"T3、T5 模板限时达标"},{"w":28,"phase":"P2 真题主轴","topic":"回炉：N6—N11","task":"对流、相变、辐射、传热过程","acc":"T4、T6 模板限时达标"},{"w":29,"phase":"P2 真题主轴","topic":"计算专项 T1—T2","task":"压力换算 10 题＋理想气体过程 6 题连做","acc":"T1 全对、T2 ≥5/6"},{"w":30,"phase":"P2 真题主轴","topic":"计算专项 T3—T4","task":"多层壁 6 题＋传热系数 6 题","acc":"T3、T4 各 ≥5/6"},{"w":31,"phase":"P2 真题主轴","topic":"计算专项 T5—T6","task":"集总参数 5 题＋辐射网络 5 题","acc":"T5、T6 各 ≥4/5"},{"w":32,"phase":"P2 真题主轴","topic":"计算专项 T7—T8","task":"联合装置 5 题＋循环 6 题","acc":"T7、T8 各 ≥4/5"},{"w":33,"phase":"P2 真题主轴","topic":"838 客观题 1/4","task":"2011—2013 填充+判断，只做错的记入清单","acc":"正确率 ≥70%"},{"w":34,"phase":"P2 真题主轴","topic":"838 客观题 2/4","task":"2014—2016 填充+判断","acc":"正确率 ≥75%"},{"w":35,"phase":"P2 真题主轴","topic":"838 客观题 3/4","task":"2017—2019 填充+判断","acc":"正确率 ≥80%"},{"w":36,"phase":"P2 真题主轴","topic":"838 客观题 4/4","task":"2020—2021 填充+判断","acc":"正确率 ≥85%"},{"w":37,"phase":"P2 真题主轴","topic":"839 客观题 1/4","task":"2011—2013 填充+判断","acc":"正确率 ≥70%"},{"w":38,"phase":"P2 真题主轴","topic":"839 客观题 2/4","task":"2014—2016 填充+判断","acc":"正确率 ≥75%"},{"w":39,"phase":"P2 真题主轴","topic":"839 客观题 3/4","task":"2017—2019 填充+判断","acc":"正确率 ≥80%"},{"w":40,"phase":"P2 真题主轴","topic":"839 客观题 4/4","task":"2020—2021 填充+判断","acc":"正确率 ≥85%"},{"w":41,"phase":"P2 真题主轴","topic":"模考 2022 整卷","task":"150 分钟限时，周末分两次完成","acc":"≥110 分"},{"w":42,"phase":"P2 真题主轴","topic":"模考 2023 整卷","task":"同上","acc":"≥110 分"},{"w":43,"phase":"P2 真题主轴","topic":"模考 2024 整卷","task":"同上","acc":"≥112 分"},{"w":44,"phase":"P2 真题主轴","topic":"模考 2025 整卷","task":"同上","acc":"≥115 分"},{"w":45,"phase":"P3 冲刺","topic":"默写一轮（填空 46）","task":"每天 8 条默写＋订正","acc":"全对"},{"w":46,"phase":"P3 冲刺","topic":"默写一轮（判断 68）","task":"每天 12 条默写＋订正","acc":"全对"},{"w":47,"phase":"P3 冲刺","topic":"838/839 计算同源题","task":"节流、压缩、三层壁、制冷四类各 2 题","acc":"四类各 ≥1 题独立完成"},{"w":48,"phase":"P3 冲刺","topic":"简答 30 题成文","task":"每天 4 题，手写要点，限时 5 分钟/题","acc":"30 题全部能写满 4 点"},{"w":49,"phase":"P3 冲刺","topic":"押题默写 TOP30","task":"高频重复题 30 条，隔天一轮","acc":"两轮全对"},{"w":50,"phase":"P3 冲刺","topic":"终极模考 2026 整卷","task":"严格 150 分钟，模拟考场","acc":"≥122 分"},{"w":51,"phase":"P3 冲刺","topic":"错题回炉","task":"三色标签里所有红、黄题重做","acc":"红色题清零"},{"w":52,"phase":"P3 冲刺","topic":"考前一周","task":"默写清单全过一遍＋考场时间分配演练","acc":"客观题 45 分钟内完成"}],"phases":[{"key":"P0","name":"诊断建档","weeks":"第 1 周","main":"做 2022 卷得基线；三份 PDF 拆进 Excel","ms":"基线分入表"},{"key":"P1","name":"概念补洞","weeks":"第 2—23 周","main":"22 个模块，热力学/传热学交替，每周一个","ms":"2022 卷 ≥90，2023 卷 ≥100"},{"key":"P2","name":"真题主轴","weeks":"第 24—44 周","main":"回炉 5 周 → 计算专项 4 周 → 老卷题 8 周 → 模考 4 周","ms":"2024 卷 ≥110，2025 卷 ≥115"},{"key":"P3","name":"冲刺模考","weeks":"第 45—52 周","main":"默写一轮 → 简答成文 → 押题 TOP30 → 终极模考","ms":"2026 卷 ≥125"}],"metrics":[["一、填空","40","每空 2 分，约 20 空，一半靠记住"],["二、判断","20","20 题 × 1 分，五年重复率最高"],["三、简答","20","4 题 × 5 分，每题写 3—4 个要点"],["四、综合","30","3 题，四步法可拿步骤分"],["五、计算","40","3 题，8 类模型轮换"]]},"lin":{"id":"lin","name":"数二 线性代数","short":"线代","exam":"2027-12-25","counts":{"lessons":38,"modules":6,"tpl":10,"realq":50,"drill":140,"formulas":74},"modules":[{"mid":"D","title":"行列式","sub":"定义·性质·展开·计算·与秩的联系","hours":5,"lessons":[{"id":"D1","title":"二阶、三阶行列式：30 秒算完","min":6},{"id":"D2","title":"行列式的 6 条性质：让计算量减半","min":7},{"id":"D3","title":"按行展开：余子式与代数余子式","min":7},{"id":"D4","title":"四类特殊行列式：直接背结论","min":6},{"id":"D5","title":"化 0 降阶：数字行列式的主力算法","min":8},{"id":"D6","title":"抽象行列式：只有字母没有数字怎么算","min":8},{"id":"D7","title":"行列式与可逆、秩、方程组的联系","min":6}]},{"mid":"M","title":"矩阵","sub":"乘法·逆·伴随·秩·方程","hours":6,"lessons":[{"id":"M1","title":"加法与乘法：行乘列","min":8},{"id":"M2","title":"转置：把行列翻个面","min":6},{"id":"M3","title":"逆矩阵：矩阵里的除法","min":8},{"id":"M4","title":"伴随矩阵：三条结论","min":8},{"id":"M5","title":"初等变换与初等矩阵","min":7},{"id":"M6","title":"分块矩阵：大块当小数","min":7},{"id":"M7","title":"矩阵的秩：数非零行","min":8},{"id":"M8","title":"矩阵方程：先判可逆","min":9}]},{"mid":"V","title":"向量","sub":"表示·相关·秩·基·正交·等价","hours":5,"lessons":[{"id":"V1","title":"线性组合与线性表示","min":6},{"id":"V2","title":"线性相关与线性无关","min":6},{"id":"V3","title":"极大无关组与向量组的秩","min":7},{"id":"V4","title":"向量空间、基与坐标","min":6},{"id":"V5","title":"内积、正交与施密特正交化","min":7},{"id":"V6","title":"向量组等价与秩的关系","min":6}]},{"mid":"E","title":"线性方程组","sub":"齐次·非齐次·通解·参数·同解","hours":5,"lessons":[{"id":"E1","title":"齐次方程组 Ax=0","min":6},{"id":"E2","title":"非齐次方程组 Ax=b","min":7},{"id":"E3","title":"通解怎么写：特解加基础解系","min":6},{"id":"E4","title":"克拉默法则的适用与局限","min":5},{"id":"E5","title":"含参数方程组怎么分类讨论","min":8},{"id":"E6","title":"解的几何意义与同解方程组","min":6}]},{"mid":"F","title":"特征值与相似","sub":"定义·性质·相似·对角化·幂与反求","hours":6,"lessons":[{"id":"F1","title":"特征值与特征向量：两步求出","min":7},{"id":"F2","title":"特征值性质：和、积、无关性","min":6},{"id":"F3","title":"相似矩阵：五个不变量","min":7},{"id":"F4","title":"能否对角化：三条判定","min":9},{"id":"F5","title":"算 A^n：先对角化再乘方","min":8},{"id":"F6","title":"反求参数：用和、积、秩","min":8}]},{"mid":"Q","title":"二次型","sub":"对称矩阵·配方法·正交·惯性·正定","hours":5,"lessons":[{"id":"Q1","title":"二次型与对称矩阵","min":12},{"id":"Q2","title":"合同变换与配方法","min":13},{"id":"Q3","title":"正交变换化标准形","min":14},{"id":"Q4","title":"惯性定理与规范形","min":11},{"id":"Q5","title":"正定二次型的判据","min":12}]}],"plan":[{"w":1,"mid":"D","focus":"行列式 1-3 课","tasks":["读 D1 二阶三阶行列式，读完做自测","读 D2 六条性质，把每条用自己的话写一遍","读 D3 按行展开，重点弄清 (−1)^(i+j)","专练 G1 前十题（限 30 秒一题）","卡点日志写 1 条"],"check":"任意 2 阶、3 阶数字行列式 30 秒内算对，符号不出错"},{"w":2,"mid":"D","focus":"行列式 4-7 课 + 章测","tasks":["读 D4 四类特殊行列式，每种背一个例子","读 D5 化 0 降阶，独立算完那道 4 阶题","读 D6 抽象行列式，把 |kA|、|A*| 两条抄在公式本第一页","读 D7 与秩/方程组的联系","专练 G1 剩余 + G2 全组 + 真题同型行列式 8 题"],"check":"D 章 7 课全部读完，G1/G2 正确率 ≥ 85%"},{"w":3,"mid":"M","focus":"矩阵 1-4 课","tasks":["读 M1 矩阵乘法，手算 3 遍 AB","读 M2 转置与对称","读 M3 逆矩阵，两种求逆各练 1 题","读 M4 伴随矩阵，背 AA*=|A|E","专练 G3 全组"],"check":"能不看笔记写出 2 阶矩阵的逆与伴随矩阵"},{"w":4,"mid":"M","focus":"矩阵 5-8 课 + 章测","tasks":["读 M5 初等变换，记住「左行右列」","读 M6 分块矩阵","读 M7 秩，背 5 条秩不等式","读 M8 矩阵方程","专练 G4 全组 + 真题同型矩阵 7 题"],"check":"M 章 8 课读完，G3/G4 正确率 ≥ 85%"},{"w":5,"mid":"V","focus":"向量 1-3 课","tasks":["读 V1 线性表示","读 V2 线性相关，记 3 个判别结论","读 V3 极大无关组与三秩相等","专练 G5 前十题"],"check":"给出 3 个 3 维向量，能判断相关并说出理由"},{"w":6,"mid":"V","focus":"向量 4-6 课 + 方程组起步","tasks":["读 V4 基与坐标","读 V5 施密特正交化，手算一组","读 V6 向量组等价","读 E1 齐次方程组","真题同型向量组 6 题"],"check":"V 章 6 课读完，能默写施密特两步公式"},{"w":7,"mid":"E","focus":"方程组 2-6 课","tasks":["读 E2 非齐次解的判定","读 E3 通解写法，练 2 题","读 E4 克拉默法则（知道局限）","读 E5 含参数讨论，按三步走做 2 题","读 E6 同解方程组 + 专练 G8 全组"],"check":"E 章 6 课读完，含参数题能写全三种情况"},{"w":8,"mid":"ALL","focus":"阶段测（前四章）","tasks":["把 D/M/V/E 的错题全部重做一遍","限时 40 分钟做真题同型前 28 题","对照 10 类模板，把不会的模板标红","补 1 次卡点日志复盘","总结：哪 3 个动作最耗时"],"check":"前四章真题同型正确率 ≥ 70%，错题清空一次"},{"w":9,"mid":"F","focus":"特征值 1-3 课","tasks":["读 F1 特征值求法，完整算一个 3 阶","读 F2 五个性质，背 Σλ=tr、Πλ=|A|","读 F3 相似矩阵的五个不变量","专练 G6 前十题"],"check":"给 2 阶矩阵能 60 秒内写出特征值与特征向量"},{"w":10,"mid":"F","focus":"特征值 4-6 课 + 对角化","tasks":["读 F4 可对角化判定（重数 vs 无关向量个数）","读 F5 A^n 的计算，练 1 题","读 F6 由特征值反求参数","真题同型 T8/T9 共 8 题","专练 G6 剩余"],"check":"能判断一个 3 阶矩阵能否对角化并说明理由"},{"w":11,"mid":"Q","focus":"二次型 1-5 课","tasks":["读 Q1 二次型与对称矩阵（对半分规则）","读 Q2 配方法，练 2 题","读 Q3 正交变换法，完整走一遍","读 Q4 惯性定理","读 Q5 正定四判据 + 专练 G7 全组"],"check":"给定二次型，10 分钟内写出矩阵并化标准形"},{"w":12,"mid":"ALL","focus":"全真模拟 + 模板默写","tasks":["默写 10 类模板的固定步骤（不看资料）","限时 70 分钟做一整套真题同型（50 题选 25 题）","错题二刷：只看错题本","把 16 条核心公式抄成一张 A4","考前清单：符号、单位、通解写法"],"check":"模拟卷线代部分 ≥ 26/33（约 80%），模板默写 9/10 全对"}]}};</script>
+<script>
+/* ============ utils ============ */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function mx(s){return esc(s).replace(/\^([0-9A-Za-zµαβλθΔρφλ\-]+)/g,'<sup>$1</sup>').replace(/_([0-9A-Za-zµαβλθΔρφ]+)/g,'<sub>$1</sub>')}
+function pad(n){return n<10?'0'+n:''+n}
+function today(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function d2s(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseD(s){const a=String(s||'').split('-').map(Number);return new Date(a[0],(a[1]||1)-1,a[2]||1)}
+function shift(s,n){const d=parseD(s);d.setDate(d.getDate()+n);return d2s(d)}
+function diff(a,b){return Math.round((parseD(b)-parseD(a))/86400000)}
+function fmtMin(m){m=+m||0;if(m<60)return m+' 分钟';return (m/60).toFixed(m%60?1:0).replace(/\.0$/,'')+' 小时'}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(()=>el.classList.remove('on'),1700)}
+function clip(t){
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);toast('已复制');return} }catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('已复制')}catch(e){toast('请长按选中复制')}
+  document.body.removeChild(ta);
+}
+function b64e(s){
+  const bytes=new TextEncoder().encode(s);let bin='';
+  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64d(t){
+  t=String(t||'').trim().replace(/-/g,'+').replace(/_/g,'/');
+  while(t.length%4)t+='=';
+  const bin=atob(t);const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* ============ state ============ */
+const HKEY='hub_v1', SKEY_H='gt875_v1', SKEY_L='lin_v1';
+const HDEF={nick:'同学',avatar:'🐯',motto:'每天 1 小时，攒够 125 分',
+ examHeat:'2027-12-18',examLin:'2027-12-25',target:{heat:125,lin:0},
+ check:{},rewards:[],custom:[],friends:[],shareCount:0,lastShare:0,
+ week:{heat:1,lin:1},weekGoal:6,remind:'21:30',guideSeen:false,startAt:''};
+function hubGet(){
+  let o={};try{o=JSON.parse(localStorage.getItem(HKEY)||'{}')||{}}catch(e){o={}}
+  const r=Object.assign({},HDEF,o);r.target=Object.assign({},HDEF.target,o.target||{});r.week=Object.assign({},HDEF.week,o.week||{});
+  if(!r.startAt)r.startAt=today();
+  return r;
+}
+function hubSet(o){localStorage.setItem(HKEY,JSON.stringify(o))}
+function readKey(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}}
+function heatS(){return readKey(SKEY_H)}
+function linS(){return readKey(SKEY_L)}
+
+/* ============ stats ============ */
+function heatStat(){
+  const S=heatS(),cards=S.cards||{},items=S.items||{},lect=S.lect||{},q=S.q||{},tpl=S.tpl||{};
+  let mastered=0,any=0;Object.keys(cards).forEach(k=>{const v=+cards[k]||0;if(v>=2)mastered++;if(v>0)any++});
+  return {cards:mastered,cardsAny:any,lect:Object.keys(lect).length,items:Object.keys(items).length,
+    q:Object.keys(q).length,tpl:Object.keys(tpl).length,log:S.log||{},answered:+S.answered||0,right:+S.right||0,
+    total:DATA.heat.counts};
+}
+function linStat(){
+  const S=linS(),cards=S.cards||{},tpl=S.tpl||{},drill=S.drill||{},realq=S.realq||{},days=S.days||{},check=S.check||{};
+  return {lessons:Object.keys(cards).length,tpl:Object.keys(tpl).length,drill:Object.keys(drill).length,
+    realq:Object.keys(realq).length,days,check:Object.keys(check).length,stuck:(S.stuck||[]).length,
+    total:DATA.lin.counts};
+}
+function dayMap(){
+  const H=heatStat(),L=linStat(),U=hubGet();const m={};
+  const e=d=>m[d]||(m[d]={min:0,q:0,les:0,rev:0,card:0,tpl:0,ans:0,linm:0,lind:0,linl:0,checkin:0});
+  Object.keys(H.log).forEach(d=>{const x=H.log[d]||{},o=e(d);
+    o.rev=+x.rev||0;o.card=+x.card||0;o.tpl=+x.tpl||0;o.ans=+x.ans||0;o.q+=o.ans;});
+  Object.keys(L.days).forEach(d=>{const x=L.days[d]||{},o=e(d);
+    o.linm=+x.m||0;o.lind=+x.d||0;o.linl=+x.l||0;o.q+=o.lind;o.les+=o.linl;});
+  Object.keys(U.check||{}).forEach(d=>{const x=U.check[d]||{},o=e(d);o.checkin=+x.t||0;});
+  Object.keys(m).forEach(d=>{const o=m[d];o.min=Math.max(o.linm,o.checkin);});
+  return m;
+}
+function isActive(o){return !!(o&&(o.min>0||o.q>0||o.les>0||o.card>0||o.rev>0||o.tpl>0))}
+function actDays(){const m=dayMap();return Object.keys(m).filter(d=>isActive(m[d])).sort()}
+function streaks(){
+  const m=dayMap(),ds=actDays();let best=0,run=0,prev=null;
+  ds.forEach(d=>{if(prev&&diff(prev,d)===1)run++;else run=1;best=Math.max(best,run);prev=d});
+  let cur=0,t=today();
+  if(!isActive(m[t])){t=shift(t,-1)}
+  let guard=0;
+  while(isActive(m[t])&&guard<4000){cur++;t=shift(t,-1);guard++}
+  return {cur,best,total:ds.length};
+}
+function xpAll(){
+  const m=dayMap();let xp=0;
+  Object.keys(m).forEach(d=>{const o=m[d];if(!isActive(o))return;
+    let x=10;x+=Math.min(40,Math.round(o.min/6)*4);x+=Math.min(30,o.q*2);x+=Math.min(30,o.les*10);xp+=x;});
+  return xp;
+}
+const LV=[0,80,200,400,700,1100,1600,2200,3000,4000,5200,6600];
+const LVN=['入门','新手','学徒','熟练','进阶','自律','坚持','强大','战神','传奇','宗师','学神'];
+function level(xp){let i=0;while(i<LV.length-1&&xp>=LV[i+1])i++;return {i:i+1,name:LVN[i],cur:xp-LV[i],need:(LV[i+1]||LV[i]+1400)-LV[i],next:LV[i+1]||null}}
+function coinsSpent(U){return (U.rewards||[]).reduce((a,r)=>a+(+r.cost||0),0)}
+function fmtDate(s){s=String(s||'');return s?s.slice(5).replace('-','/'):'—'}
+function daysTo(s){if(!s)return null;return diff(today(),s)}
+
+function badges(){
+  const H=heatStat(),L=linStat(),st=streaks(),m=dayMap(),U=hubGet();
+  const q=Object.keys(m).reduce((a,d)=>a+m[d].q,0);
+  const maxMin=Object.keys(m).reduce((a,d)=>Math.max(a,m[d].min),0);
+  const B=[
+   {id:'b1',ic:'🌱',nm:'首次打卡',ok:Object.keys(U.check||{}).length>0},
+   {id:'b2',ic:'🔥',nm:'连 3 天',ok:st.best>=3},
+   {id:'b3',ic:'🔥',nm:'连 7 天',ok:st.best>=7},
+   {id:'b4',ic:'💪',nm:'连 14 天',ok:st.best>=14},
+   {id:'b5',ic:'🏆',nm:'连 30 天',ok:st.best>=30},
+   {id:'b6',ic:'⏰',nm:'单日 60 分钟',ok:maxMin>=60},
+   {id:'b7',ic:'✏️',nm:'累计 100 题',ok:q>=100},
+   {id:'b8',ic:'📝',nm:'累计 500 题',ok:q>=500},
+   {id:'b9',ic:'🌡',nm:'热工掌握 50 卡',ok:H.cards>=50},
+   {id:'b10',ic:'📖',nm:'热工讲义 22 章',ok:H.lect>=22},
+   {id:'b11',ic:'🧮',nm:'线代微课 20 节',ok:L.lessons>=20},
+   {id:'b12',ic:'🧩',nm:'线代模板 10 类',ok:L.tpl>=10},
+   {id:'b13',ic:'🤝',nm:'有 1 位亲友',ok:(U.friends||[]).length>=1},
+   {id:'b14',ic:'📤',nm:'分享过进度',ok:(U.shareCount||0)>=1}
+  ];
+  return B;
+}
+
+/* ============ report share ============ */
+function bucket(min){if(!min)return 0;if(min<15)return 1;if(min<30)return 2;if(min<60)return 3;return 4}
+function report(){
+  const U=hubGet(),H=heatStat(),L=linStat(),m=dayMap(),st=streaks(),xp=xpAll(),lv=level(xp);
+  let s='';
+  for(let i=13;i>=0;i--){const d=shift(today(),-i);const o=m[d];s+=String(bucket(o&&isActive(o)?o.min||1:0))}
+  return {v:1,n:U.nick,a:U.avatar,t:today(),s:s,min:Object.keys(m).reduce((a,d)=>a+(m[d].min||0),0),
+    xp:xp,lv:lv.i,st:st.cur,best:st.best,
+    h:[H.cards,H.lect,H.items,H.q],ht:[DATA.heat.counts.cards,DATA.heat.counts.lect,DATA.heat.counts.items,DATA.heat.counts.q],
+    l:[L.lessons,L.realq,L.tpl],lt:[DATA.lin.counts.lessons,DATA.lin.counts.realq,DATA.lin.counts.tpl],
+    b:badges().filter(x=>x.ok).map(x=>x.ic),dt:daysTo(U.examHeat),motto:U.motto};
+}
+function friendLink(){return location.origin+location.pathname+'#/f/'+b64e(JSON.stringify(report()))}
+function shareText(){
+  const r=report();
+  return '【学习进度】'+r.n+' '+r.t+'\n连续学习 '+r.st+' 天（最长 '+r.best+' 天），累计 '+fmtMin(r.min)+'，Lv'+r.lv+'\n'+
+   '热工：掌握卡 '+r.h[0]+'/'+r.ht[0]+' · 讲义 '+r.h[1]+'/'+r.ht[1]+' · 整卷题 '+r.h[3]+'/'+r.ht[3]+'\n'+
+   '线代：微课 '+r.l[0]+'/'+r.lt[0]+' · 真题同型 '+r.l[1]+'/'+r.lt[1]+' · 模板 '+r.l[2]+'/'+r.lt[2]+'\n'+
+   '距 875 考试还有 '+(r.dt==null?'—':r.dt)+' 天。'+r.motto;
+}
+function parseFriend(s){
+  s=String(s||'').trim();
+  let code=s;
+  const m=s.match(/#\/f\/([A-Za-z0-9_-]+)/);if(m)code=m[1];
+  if(/^https?:/.test(s)&&!m){const p=s.split('/').pop();if(p)code=p}
+  try{const o=JSON.parse(b64d(code));if(!o||!o.n)return null;return {code:code,o:o}}catch(e){return null}
+}
+
+/* ============ actions ============ */
+function checkIn(min,note){
+  const U=hubGet();const t=today();
+  U.check[t]={t:min+((U.check[t]&&+U.check[t].t)||0),note:note||((U.check[t]&&U.check[t].note)||''),ts:Date.now()};
+  hubSet(U);toast('已打卡 · 今天 '+fmtMin(U.check[t].t));route();
+}
+function setDayMin(d,min){
+  const U=hubGet();U.check[d]={t:min,note:(U.check[d]&&U.check[d].note)||'',ts:Date.now()};hubSet(U);toast('已记录 '+fmtDate(d)+' · '+fmtMin(min));closeSheet();route();
+}
+function claimReward(id){
+  const U=hubGet();const all=allRewards();
+  const r=all.find(x=>x.id===id);if(!r)return;
+  const xp=xpAll(),coins=Math.floor(xp*0.5)-coinsSpent(U);
+  if(coins<r.cost){toast('还差 '+(r.cost-coins)+' 金币');return}
+  U.rewards.push({id:r.id,name:r.name,cost:r.cost,ts:Date.now()});hubSet(U);toast('已兑换：'+r.name);route();
+}
+function allRewards(){
+  const U=hubGet();
+  return [{id:'r1',name:'连续 3 天 → 一瓶喜欢的饮料',cost:60},
+   {id:'r2',name:'连续 7 天 → 一杯奶茶',cost:120},
+   {id:'r3',name:'连续 14 天 → 看一场电影',cost:200},
+   {id:'r4',name:'累计做满 100 题 → 一顿好吃的',cost:150},
+   {id:'r5',name:'连续 30 天 → 买件一直想要的东西',cost:400}].concat(U.custom||[]);
+}
+function addFriend(code){
+  const f=parseFriend(code);if(!f){toast('这段分享码看不懂，重新复制一次');return}
+  const U=hubGet();U.friends=U.friends||[];
+  if(U.friends.some(x=>x.code===f.code)){toast('已经在列表里了');return}
+  U.friends.push({code:f.code,n:f.o.n,av:f.o.a||'🐯',ts:Date.now()});hubSet(U);toast('已添加 '+f.o.n);route();
+}
+function delFriend(code){
+  const U=hubGet();U.friends=(U.friends||[]).filter(x=>x.code!==code);hubSet(U);closeSheet();route();toast('已移除');
+}
+
+/* ============ views ============ */
+function vHome(){
+  const U=hubGet(),H=heatStat(),L=linStat(),st=streaks(),xp=xpAll(),lv=level(xp),m=dayMap();
+  const t=today(),o=m[t]||{},done=!!(U.check[t]&&+U.check[t].t>0);
+  const dh=daysTo(U.examHeat),dl=daysTo(U.examLin);
+  const wk=U.week;
+  const wh=DATA.heat.plan.find(x=>+x.w===+wk.heat)||{};
+  const wl=DATA.lin.plan.find(x=>+x.w===+wk.lin)||{};
+  const pct=Math.round(((H.cards+H.lect+L.lessons)/(DATA.heat.counts.cards+DATA.heat.counts.lect+DATA.lin.counts.lessons))*100);
+  const guide=U.guideSeen?'':`<div class="card tight">
+    <div class="between"><b>三步上手</b><button class="xs mut" onclick="dismissGuide()">知道了</button></div>
+    <div class="note" style="margin-top:6px">① 每天做完学习，回这里点「打卡」；② 「学习」里点开两科网站，进度会自动汇总；③ 「亲友」里生成链接发给家人，他们能看你的进度，你也能回一句。</div></div>`;
+  return guide+`
+  <div class="hero">
+    <div class="hi">${esc(U.avatar)} ${esc(U.nick)} · ${fmtDate(t)}</div>
+    <h2>${done?'今天已完成打卡':'今天还没打卡'}</h2>
+    <div class="msg">${esc(U.motto)}</div>
+    <div class="kpi">
+      <div><b>${st.cur}</b>连续天数</div>
+      <div><b>Lv${lv.i}</b>${lv.name}</div>
+      <div><b>${pct}%</b>总进度</div>
+      <div><b>${dh==null?'—':dh}</b>距 875</div>
+    </div>
+  </div>
+  <div class="card tight" style="margin-top:12px">
+    ${done?`<div class="row" style="justify-content:space-between">
+      <div><b>已打卡</b><div class="sm mut">今天 ${fmtMin(U.check[t].t)}${U.check[t].note?' · '+esc(U.check[t].note):''}</div></div>
+      <div class="row"><button class="btn sm gh" onclick="openAddMin('${t}')">改时长</button><button class="btn sm ok" onclick="openSheet(shareTextHtml())">发一句</button></div>
+    </div>`:`<button class="big off" onclick="openCheckin()">今天学了，打卡 ✓</button>
+      <div class="xs mut" style="text-align:center;margin-top:8px">打卡后可加一句今天学了什么，家人能看到</div>`}
+  </div>
+  ${quickTasks(wh,wl,wk)}
+  <div class="card">
+    <div class="hd2"><h3>今日活动</h3><span class="more">两站自动汇总</span></div>
+    <div class="grid3">
+      <div><div class="num" style="font-size:19px;font-weight:600">${o.q||0}</div><div class="xs mut">做题</div></div>
+      <div><div class="num" style="font-size:19px;font-weight:600">${o.les||0}</div><div class="xs mut">微课</div></div>
+      <div><div class="num" style="font-size:19px;font-weight:600">${o.min||0}<span class="xs"> 分</span></div><div class="xs mut">学习时长</div></div>
+    </div>
+    <div class="xs mut" style="margin-top:8px">热工：复习 ${o.rev||0} · 卡 ${o.card||0} · 模板 ${o.tpl||0} · 整卷题 ${o.ans||0}　线代：${o.lind||0} 题 · ${o.linl||0} 课 · ${o.linm||0} 分</div>
+  </div>
+  <div class="card">
+    <div class="hd2"><h3>两科进度</h3><a class="more" href="#/learn">详情</a></div>
+    <div class="row" style="justify-content:space-between"><b><span class="dot" style="background:#b5493f"></span>875 热工基础</b><span class="xs mut">目标 ${U.target.heat} 分</span></div>
+    <div class="bar"><i style="width:${Math.min(100,Math.round((H.cards+H.lect)/118*100))}%"></i></div>
+    <div class="kv"><span>掌握卡 ${H.cards}/96 · 讲义 ${H.lect}/22 · 整卷题 ${H.q}/211</span><span>${dh==null?'':'剩 '+dh+' 天'}</span></div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><b><span class="dot" style="background:#3a5478"></span>数二 线性代数</b><span class="xs mut">${dl==null?'':'剩 '+dl+' 天'}</span></div>
+    <div class="bar n"><i style="width:${Math.min(100,Math.round((L.lessons+L.realq)/88*100))}%"></i></div>
+    <div class="kv"><span>微课 ${L.lessons}/38 · 真题同型 ${L.realq}/50 · 模板 ${L.tpl}/10</span><span></span></div>
+  </div>
+  <div class="card tight">
+    <div class="between"><b>下一里程碑</b><span class="tag">Lv${lv.i} → Lv${lv.i+1}</span></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,Math.round(lv.cur/lv.need*100))}%"></i></div>
+    <div class="kv"><span>${lv.cur} / ${lv.need} XP</span><span>金币 ${Math.floor(xp*0.5)-coinsSpent(U)}</span></div>
+  </div>`;
+}
+function quickTasks(wh,wl,wk){
+  const t1=wh.topic?`<div class="ls"><span class="pill">热工</span><div class="t"><b>${mx(wh.topic)}</b><span>${mx(wh.task||'')}</span></div></div>`:'<div class="empty">热工周计划已到末尾</div>';
+  const t2=wl.focus?`<div class="ls"><span class="pill">线代</span><div class="t"><b>${mx(wl.focus)}</b><span>${mx((wl.tasks||[])[0]||'')}</span></div></div>`:'<div class="empty">线代周计划已到末尾</div>';
+  return `<div class="card">
+    <div class="hd2"><h3>本周任务</h3><span class="more">热工第 ${wk.heat} 周 · 线代第 ${wk.lin} 周</span></div>
+    ${t1}${t2}
+    <div class="row" style="gap:8px;margin-top:10px">
+      <a class="btn sm gh" href="../heat/index.html#/plan">热工周计划</a>
+      <a class="btn sm gh" href="../lin/index.html#/plan">线代周计划</a>
+      <a class="btn sm gh" href="#/learn">改周次</a>
+    </div>
+  </div>`;
+}
+function vLearn(){
+  const U=hubGet(),H=heatStat(),L=linStat(),subj=window.__subj||'heat';
+  const seg=`<div class="seg" style="margin-bottom:12px">
+    <button class="${subj==='heat'?'on':''}" onclick="setSubj('heat')">875 热工</button>
+    <button class="${subj==='lin'?'on':''}" onclick="setSubj('lin')">数二 线代</button></div>`;
+  if(subj==='heat'){
+    const rows=DATA.heat.modules.map(md=>{
+      const lectOn=(heatS().lect||{})[md.mid]?'✓':'';
+      return `<div class="ls" onclick="location.href='../heat/index.html#/lect/${md.mid}'">
+        <div class="av" style="font-size:12px;font-weight:600;color:#8a4a34;background:#f6e7df">${md.mid}</div>
+        <div class="t"><b>${esc(md.name)}</b><span>${esc(md.subj)} · 建议 ${md.hours}h · 考点 ${md.kps} 条</span></div>
+        <span class="pill">${lectOn?'讲义✓':'去学'}</span></div>`;
+    }).join('');
+    return seg+`
+    <div class="card tight">
+      <div class="between"><b>875 热工基础</b><span class="tag b">目标 ${U.target.heat}/150</span></div>
+      <div class="grid2" style="margin-top:10px">
+        <div><div class="sm mut">掌握卡</div><div class="num" style="font-size:18px;font-weight:600">${H.cards}<span class="xs mut">/96</span></div></div>
+        <div><div class="sm mut">讲义读完</div><div class="num" style="font-size:18px;font-weight:600">${H.lect}<span class="xs mut">/22</span></div></div>
+        <div><div class="sm mut">整卷题</div><div class="num" style="font-size:18px;font-weight:600">${H.q}<span class="xs mut">/211</span></div></div>
+        <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${H.tpl}<span class="xs mut">/8</span></div></div>
+      </div>
+      <div class="row wrap" style="margin-top:12px">
+        <a class="btn sm pri" href="../heat/index.html">打开热工站</a>
+        <a class="btn sm gh" href="../heat/index.html#/cards">考点卡</a>
+        <a class="btn sm gh" href="../heat/index.html#/papers">真题整卷</a>
+        <a class="btn sm gh" href="../heat/index.html#/tpl">计算模板</a>
+        <a class="btn sm gh" href="../heat/index.html#/formula">公式墙</a>
+      </div>
+    </div>
+    <div class="card"><div class="hd2"><h3>22 个模块 · 点开进讲义</h3><span class="more">建议 1 周 1 个</span></div>${rows}</div>`;
+  }
+  const rows=DATA.lin.modules.map(md=>{
+    const done=(linS().cards||{});let n=0;md.lessons.forEach(x=>{if(done[x.id])n++});
+    const p=Math.round(n/md.lessons.length*100);
+    return `<div class="ls" onclick="location.href='../lin/index.html#/module/${md.mid}'">
+      <div class="av" style="font-size:12px;font-weight:600;color:#33465f;background:#e6ecf5">${md.mid}</div>
+      <div class="t"><b>${esc(md.title)}</b><span>${esc(md.sub)} · ${md.lessons.length} 课 · 建议 ${md.hours}h</span>
+        <div class="bar n" style="margin-top:5px"><i style="width:${p}%"></i></div></div>
+      <span class="pill">${n}/${md.lessons.length}</span></div>`;
+  }).join('');
+  return seg+`
+  <div class="card tight">
+    <div class="between"><b>数二 线性代数</b><span class="tag n">22 分大题</span></div>
+    <div class="grid2" style="margin-top:10px">
+      <div><div class="sm mut">微课</div><div class="num" style="font-size:18px;font-weight:600">${L.lessons}<span class="xs mut">/38</span></div></div>
+      <div><div class="sm mut">真题同型</div><div class="num" style="font-size:18px;font-weight:600">${L.realq}<span class="xs mut">/50</span></div></div>
+      <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${L.tpl}<span class="xs mut">/10</span></div></div>
+      <div><div class="sm mut">专练</div><div class="num" style="font-size:18px;font-weight:600">${L.drill}<span class="xs mut">/140</span></div></div>
+    </div>
+    <div class="row wrap" style="margin-top:12px">
+      <a class="btn sm pri" href="../lin/index.html">打开线代站</a>
+      <a class="btn sm gh" href="../lin/index.html#/realq">真题同型</a>
+      <a class="btn sm gh" href="../lin/index.html#/tpl">模板</a>
+      <a class="btn sm gh" href="../lin/index.html#/formula">公式卡</a>
+    </div>
+  </div>
+  <div class="card"><div class="hd2"><h3>6 个模块 · 38 节微课</h3><span class="more"></span></div>${rows}</div>`;
+}
+function setSubj(s){window.__subj=s;route()}
+
+function vCheck(){
+  const U=hubGet(),m=dayMap(),st=streaks();
+  const t=today(),done=!!(U.check[t]&&+U.check[t].t>0);
+  const now=new Date(),y=now.getFullYear(),mo=now.getMonth();
+  const first=new Date(y,mo,1),wd=(first.getDay()+6)%7,daysIn=new Date(y,mo+1,0).getDate();
+  let cells='';
+  for(let i=0;i<wd;i++)cells+='<div class="d blank"></div>';
+  for(let d=1;d<=daysIn;d++){
+    const ds=y+'-'+pad(mo+1)+'-'+pad(d),o=m[ds]||{},b=o&&isActive(o)?bucket(o.min):0;
+    cells+=`<div class="d${b?' l'+b:''}${ds===t?' today':''}" onclick="openDay('${ds}')">${d}${o.les?'<span class="dot"></span>':''}</div>`;
+  }
+  const monthDays=Object.keys(m).filter(k=>k.slice(0,7)===t.slice(0,7)&&isActive(m[k])).length;
+  const weekStart=shift(t,-((new Date().getDay()+6)%7));
+  const weekDays=Object.keys(m).filter(k=>k>=weekStart&&k<=t&&isActive(m[k])).length;
+  const totalMin=actDays().reduce((a,d)=>a+(m[d].min||0),0);
+  return `
+  <div class="card tight">
+    <div class="between"><b>${fmtMin(monthDays?totalMin:0)} · 累计学习</b><span class="tag">连 ${st.cur} 天</span></div>
+    <div class="grid3" style="margin-top:12px">
+      <div><div class="num" style="font-size:20px;font-weight:600">${st.cur}</div><div class="xs mut">当前连续</div></div>
+      <div><div class="num" style="font-size:20px;font-weight:600">${st.best}</div><div class="xs mut">最长连续</div></div>
+      <div><div class="num" style="font-size:20px;font-weight:600">${st.total}</div><div class="xs mut">累计天数</div></div>
+    </div>
+  </div>
+  <div class="card">
+    ${done?`<div class="between"><div><b>今天已打卡</b><div class="sm mut">${fmtMin(U.check[t].t)}${U.check[t].note?' · '+esc(U.check[t].note):''}</div></div>
+      <button class="btn sm gh" onclick="openAddMin('${t}')">补记时长</button></div>`
+    :`<button class="big off" onclick="openCheckin()">今天学了，打卡 ✓</button>`}
+    <hr class="s">
+    <div class="between"><b>本周目标 ${weekDays}/${U.weekGoal} 天</b><span class="xs mut">${weekDays>=U.weekGoal?'已达成 🎉':'再 '+((U.weekGoal-weekDays))+' 天'}</span></div>
+    <div class="bar g" style="margin-top:8px"><i style="width:${Math.min(100,weekDays/U.weekGoal*100)}%"></i></div>
+    <div class="xs mut" style="margin-top:6px">目标可在「我的」里调，建议每周 6 天留 1 天缓冲。</div>
+  </div>
+  <div class="card">
+    <div class="hd2"><h3>${y} 年 ${mo+1} 月</h3><span class="more">点日期补记</span></div>
+    <div class="cal">
+      <div class="wd">一</div><div class="wd">二</div><div class="wd">三</div><div class="wd">四</div><div class="wd">五</div><div class="wd">六</div><div class="wd">日</div>
+      ${cells}
+    </div>
+    <div class="row xs mut" style="margin-top:10px;gap:12px">
+      <span>色块＝当天时长</span><span>· 点＝当天有微课</span>
+    </div>
+  </div>
+  <div class="card tight">
+    <div class="between"><b>累计学习时长</b><span class="num">${fmtMin(totalMin)}</span></div>
+    <div class="xs mut" style="margin-top:6px">时长来自：线代站计时 + 你在这边打卡填的分钟数（同一天取较大值）。</div>
+  </div>`;
+}
+function openDay(d){
+  const m=dayMap(),o=m[d]||{};
+  if(!o||!isActive(o)){openAddMin(d);return}
+  openSheet(`<div class="between"><b>${fmtDate(d)}</b><span class="tag">${fmtMin(o.min)}</span></div>
+   <div class="note" style="margin-top:8px">热工：复习 ${o.rev||0} · 新卡 ${o.card||0} · 模板 ${o.tpl||0} · 整卷题 ${o.ans||0}<br>线代：${o.lind||0} 题 · ${o.linl||0} 课 · ${o.linm||0} 分钟${o.checkin?'<br>打卡：'+fmtMin(o.checkin):''}</div>
+   <div class="row" style="margin-top:12px"><button class="btn sm gh" onclick="openAddMin('${d}')">改时长</button></div>`);
+}
+function openCheckin(){
+  const mins=[15,25,30,45,60,90];
+  openSheet(`<b>今天学了多久？</b>
+   <div class="chips" style="margin-top:10px">${mins.map(x=>`<button class="chip" onclick="ckPick(${x})" id="ck${x}">${x} 分</button>`).join('')}</div>
+   <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+     <input id="ckmin" type="text" inputmode="numeric" placeholder="或自己填分钟数" style="flex:1">
+     <button class="btn sm pri" onclick="ckDo()">打卡</button>
+   </div>
+   <label class="f">今天学了什么（可选，家人能看到）</label>
+   <input id="cknote" type="text" placeholder="例：热工 M1 压力换算 + 线代 D1 行列式">
+   <div class="xs mut" style="margin-top:8px">数据只存在你手机里，不联网上传。</div>`);
+}
+function ckPick(v){window.__ckv=v;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));const el=document.getElementById('ck'+v);if(el)el.classList.add('on')}
+function ckDo(){
+  const v=+(document.getElementById('ckmin').value||window.__ckv||30);
+  if(!v||v<=0){toast('填个分钟数');return}
+  const note=(document.getElementById('cknote').value||'').trim();
+  checkIn(v,note);closeSheet();
+}
+function openAddMin(d){
+  const U=hubGet(),cur=(U.check[d]&&+U.check[d].t)||0;
+  openSheet(`<b>${fmtDate(d)} 学习时长</b>
+   <div class="xs mut" style="margin-top:4px">${d===today()?'今天':'补记'}（当前 ${fmtMin(cur)}）</div>
+   <input id="amv" type="text" inputmode="numeric" value="${cur||''}" placeholder="分钟数" style="margin-top:10px">
+   <div class="chips" style="margin-top:8px">${[0,15,30,45,60,90,120].map(x=>`<button class="chip" onclick="document.getElementById('amv').value=${x}">${x}</button>`).join('')}</div>
+   <button class="btn pri blk" style="margin-top:12px" onclick="setDayMin('${d}',Math.max(0,+document.getElementById('amv').value||0))">保存</button>
+   <div class="xs mut" style="margin-top:6px">填 0 表示那天没学（不计入连续天数）。</div>`);
+}
+function vReward(){
+  const U=hubGet(),xp=xpAll(),lv=level(xp),coins=Math.floor(xp*0.5)-coinsSpent(U),B=badges();
+  const got=B.filter(b=>b.ok).length;
+  const rl=allRewards().map(r=>{
+    const claimed=(U.rewards||[]).filter(x=>x.id===r.id).length;
+    return `<div class="ls"><div class="t"><b>${esc(r.name)}</b><span>${r.cost} 金币${claimed?' · 已兑换 '+claimed+' 次':''}</span></div>
+      <button class="btn sm ${coins>=r.cost?'warm':'gh'}" ${coins>=r.cost?'':'disabled'} onclick="claimReward('${r.id}')">兑换</button></div>`;
+  }).join('');
+  const hist=(U.rewards||[]).slice().reverse().slice(0,6).map(r=>`<div class="ls"><div class="t"><b>${esc(r.name)}</b><span>${new Date(r.ts).toLocaleDateString?new Date(r.ts).toLocaleDateString():''}</span></div><span class="pill">-${r.cost}</span></div>`).join('');
+  return `
+  <div class="card tight">
+    <div class="between"><div><b style="font-size:17px">Lv${lv.i} · ${lv.name}</b><div class="xs mut">${xp} XP · ${got}/${B.length} 枚徽章</div></div>
+      <div style="text-align:right"><div class="num" style="font-size:20px;font-weight:600;color:var(--gold)">${coins}</div><div class="xs mut">可用金币</div></div></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,Math.round(lv.cur/lv.need*100))}%"></i></div>
+    <div class="kv"><span>再 ${lv.need-lv.cur} XP 升 Lv${lv.i+1}</span><span>每天最多 +90 XP</span></div>
+  </div>
+  <div class="card"><div class="hd2"><h3>徽章</h3><span class="more">${got}/${B.length}</span></div>
+    <div class="bg">${B.map(b=>`<div class="badge ${b.ok?'got':'lock'}"><div class="ic">${b.ic}</div><div class="nm">${b.nm}</div></div>`).join('')}</div>
+  </div>
+  <div class="card"><div class="hd2"><h3>奖励清单</h3><span class="more">自己定，自己兑</span></div>
+    ${rl}
+    <div class="row" style="margin-top:10px;gap:8px">
+      <input id="rwn" type="text" placeholder="加一个自定义奖励，如：连 5 天看一集剧" style="flex:1">
+      <input id="rwc" type="text" inputmode="numeric" placeholder="金币" style="width:74px">
+      <button class="btn sm pri" onclick="addCustom()">加</button>
+    </div>
+    <div class="xs mut" style="margin-top:6px">金币只是自己给自己的记分，不能充值也不能交易。</div>
+  </div>
+  ${hist?`<div class="card"><div class="hd2"><h3>兑换记录</h3><span class="more"></span></div>${hist}</div>`:''}`;
+}
+function addCustom(){
+  const name=(document.getElementById('rwn').value||'').trim(),cost=+(document.getElementById('rwc').value||0);
+  if(!name||!cost){toast('名字和金币都要填');return}
+  const U=hubGet();U.custom=U.custom||[];U.custom.push({id:'c'+Date.now(),name:name,cost:cost});hubSet(U);toast('已加入奖励清单');route();
+}
+function vFriend(){
+  const U=hubGet(),friends=U.friends||[];
+  const list=friends.length?friends.map(f=>{
+    const o=f.o||parseFriend(f.code);const d=o?o.o:null;
+    return `<div class="ls" onclick="go('#/f/${f.code}')"><div class="av">${esc(d?(d.a||'🐯'):'🐯')}</div>
+      <div class="t"><b>${esc(d?d.n:f.n)}</b><span>${d?('连 '+d.st+' 天 · Lv'+d.lv+' · '+fmtDate(d.t)+' 更新'):''}</span></div>
+      <span class="pill">看进度</span></div>`;
+  }).join(''):'<div class="empty">还没有亲友。生成链接发给家人，他们就进来了。</div>';
+  return `
+  <div class="card tight">
+    <b>把进度发给最亲近的人</b>
+    <div class="note" style="margin-top:6px">生成的链接里只有统计：连续天数、时长、两科进度、徽章。不含题目和笔记。</div>
+    <div class="row wrap" style="margin-top:10px">
+      <button class="btn warm" onclick="doShare()">生成我的进度链接</button>
+      <button class="btn gh" onclick="openSheet(shareTextHtml())">生成一段话</button>
+    </div>
+    <div class="xs mut" style="margin-top:8px">上次生成：${U.lastShare?new Date(U.lastShare).toLocaleString():'还没生成过'}</div>
+  </div>
+  <div class="card">
+    <div class="hd2"><h3>添加亲友</h3><span class="more">粘贴 TA 发给你的链接</span></div>
+    <textarea id="fcode" placeholder="粘贴分享链接，或分享码，例：https://…/#/f/eyJ2Ijox…"></textarea>
+    <button class="btn pri blk" style="margin-top:10px" onclick="addFriend(document.getElementById('fcode').value)">添加</button>
+    <div class="xs mut" style="margin-top:8px">也可以把 TA 的进度码直接粘进来（一串 eyJ 开头的字符）。</div>
+  </div>
+  <div class="card"><div class="hd2"><h3>我的亲友（${friends.length}）</h3><span class="more">互看进度</span></div>${list}</div>
+  <div class="card tight"><b>怎么互相监督</b>
+    <div class="note" style="margin-top:6px">① 每天你先打卡，TA 点开链接能看到你今天有没有学；② 你可以在 TA 的进度页点「打气」，生成一句鼓励的话发过去；③ 连续天数断了，对方能看到断了几天——这是最有效的提醒。</div>
+  </div>`;
+}
+function shareTextHtml(){
+  return `<b>发给亲友的一段话</b><div class="xs mut">复制后粘贴到微信即可</div>
+  <textarea id="stx" readonly>${esc(shareText())}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn pri blk" onclick="clip(document.getElementById('stx').value)">复制这段话</button></div>`;
+}
+function doShare(){
+  const U=hubGet(),link=friendLink();
+  U.shareCount=(U.shareCount||0)+1;U.lastShare=Date.now();hubSet(U);
+  openSheet(`<b>我的进度链接</b><div class="xs mut">发给家人/朋友，他们打开就能看，也能把自己交给你</div>
+   <textarea id="slk" readonly>${esc(link)}</textarea>
+   <div class="row" style="margin-top:10px;gap:8px">
+     <button class="btn pri" style="flex:1" onclick="clip(document.getElementById('slk').value)">复制链接</button>
+     <button class="btn gh" onclick="nativeShare()">系统分享</button>
+   </div>
+   <div class="note" style="margin-top:8px">链接里的内容是生成这一刻的统计；你之后的学习会更新，需要重新生成一次。</div>`);
+}
+function nativeShare(){
+  const link=friendLink();
+  if(navigator.share){navigator.share({title:'我的学习进度',text:shareText(),url:link}).catch(()=>{})}
+  else{clip(link)}
+}
+function vF(code){
+  const f=parseFriend(code);
+  if(!f)return `<div class="card"><b>这个链接打不开</b><div class="note">可能是复制时少了几位。让对方在「亲友」页重新生成一次链接。</div></div>`;
+  const d=f.o;
+  const bars=[['热工掌握卡',d.h[0],d.ht[0]],['热工讲义',d.h[1],d.ht[1]],['热工整卷题',d.h[3],d.ht[3]],['线代微课',d.l[0],d.lt[0]],['线代真题同型',d.l[1],d.lt[1]]]
+    .map(([n,a,b])=>`<div style="margin-top:9px"><div class="kv" style="margin:0"><span>${n}</span><span>${a}/${b}</span></div><div class="bar n" style="margin-top:4px"><i style="width:${b?Math.round(a/b*100):0}%"></i></div></div>`).join('');
+  let mini='';for(let i=0;i<(d.s||'').length;i++)mini+=`<i class="l${+d.s[i]||''}"></i>`;
+  return `<div class="card tight">
+    <div class="row"><div class="av" style="width:46px;height:46px;font-size:23px">${esc(d.a||'🐯')}</div>
+      <div><b style="font-size:17px">${esc(d.n)}</b><div class="xs mut">${fmtDate(d.t)} 更新 · 距考试 ${d.dt==null?'—':d.dt+' 天'}</div></div></div>
+    <div class="grid3" style="margin-top:12px">
+      <div><div class="num" style="font-size:20px;font-weight:600">${d.st}</div><div class="xs mut">连续天数</div></div>
+      <div><div class="num" style="font-size:20px;font-weight:600">${d.best}</div><div class="xs mut">最长连续</div></div>
+      <div><div class="num" style="font-size:20px;font-weight:600">${d.lv}</div><div class="xs mut">等级 Lv</div></div>
+    </div>
+    <div class="xs mut" style="margin-top:10px">最近 14 天（越深＝当天学得越久）</div>
+    <div class="mini">${mini}</div>
+    <div class="xs mut" style="margin-top:8px">累计学习 ${fmtMin(d.min)} · ${(d.b||[]).length} 枚徽章</div>
+    ${(d.b||[]).length?`<div class="row wrap" style="margin-top:8px">${(d.b||[]).map(x=>`<span style="font-size:19px">${x}</span>`).join('')}</div>`:''}
+  </div>
+  <div class="card"><div class="hd2"><h3>TA 的进度</h3><span class="more">${esc(d.motto||'')}</span></div>${bars}</div>
+  <div class="card tight"><b>给 TA 打气</b>
+    <div class="xs mut" style="margin-top:4px">生成一句话，复制发过去</div>
+    <div class="row wrap" style="margin-top:9px">
+      <button class="btn sm warm" onclick="cheer('${esc(d.n)}','${d.st}')">打气</button>
+      <button class="btn sm gh" onclick="cheerRemind('${esc(d.n)}')">提醒打卡</button>
+    </div>
+  </div>
+  <div class="card tight"><button class="btn sm gh" onclick="delFriendAsk('${code}')">从我的亲友里移除</button></div>`;
+}
+function cheer(n,st){
+  const lines=['【学习监督】'+n+'：连了 '+st+' 天了，别断！我已经打卡了，等你。',
+   n+'，今天学了吗？我看到你连 '+st+' 天了，继续保持。',
+   '今天的进度我看到了（'+n+'），一起把今天这 1 小时熬完。'];
+  openSheet(`<b>复制发给 TA</b><textarea id="cher" readonly>${esc(lines[Math.floor(Math.random()*lines.length)])}</textarea>
+   <button class="btn pri blk" style="margin-top:10px" onclick="clip(document.getElementById('cher').value)">复制</button>`);
+}
+function cheerRemind(n){
+  const t='【学习监督】'+n+'：今天还没打卡。每天 1 小时就够，别追进度，先坐下 20 分钟。学完回我一句。';
+  openSheet(`<b>提醒 TA</b><textarea id="rem" readonly>${esc(t)}</textarea>
+   <button class="btn pri blk" style="margin-top:10px" onclick="clip(document.getElementById('rem').value)">复制</button>`);
+}
+function delFriendAsk(code){
+  openSheet(`<b>移除这位亲友？</b><div class="note">只影响你的列表，对方的数据不会被删。</div>
+   <div class="row" style="margin-top:12px"><button class="btn gh" style="flex:1" onclick="closeSheet()">算了</button>
+   <button class="btn warm" style="flex:1" onclick="delFriend('${code}')">移除</button></div>`);
+}
+
+function vMe(){
+  const U=hubGet(),xp=xpAll(),lv=level(xp);
+  const emo=['🐯','🐼','🐻','🦊','🐨','🐮','🐷','🐸','🐵','🦁','🐰','🐨'];
+  return `
+  <div class="card tight">
+    <div class="row"><div class="av" style="width:46px;height:46px;font-size:23px">${esc(U.avatar)}</div>
+      <div style="flex:1"><b style="font-size:16px">${esc(U.nick)}</b><div class="xs mut">Lv${lv.i} ${lv.name} · ${xp} XP</div></div>
+      <button class="btn sm gh" onclick="openSheet(editProfileHtml())">编辑</button></div>
+    <div class="row wrap" style="margin-top:10px">${emo.map(e=>`<button class="chip ${U.avatar===e?'on':''}" onclick="setAv('${e}')">${e}</button>`).join('')}</div>
+  </div>
+  <div class="card">
+    <div class="hd2"><h3>备考设置</h3><span class="more">影响倒计时与周计划</span></div>
+    <label class="f">875 热工 · 考试日期</label>
+    <input type="date" id="eh" value="${esc(U.examHeat)}" onchange="setExam('heat',this.value)">
+    <label class="f">线代（数二）· 考试日期</label>
+    <input type="date" id="el" value="${esc(U.examLin)}" onchange="setExam('lin',this.value)">
+    <div class="row" style="gap:10px;margin-top:10px">
+      <div style="flex:1"><label class="f">875 目标分</label><input id="tg" type="text" inputmode="numeric" value="${U.target.heat}" onchange="setTarget(this.value)"></div>
+      <div style="flex:1"><label class="f">每周学习天数</label><input id="wg" type="text" inputmode="numeric" value="${U.weekGoal}" onchange="setWeekGoal(this.value)"></div>
+    </div>
+    <label class="f">热工当前周（1—52）</label>
+    <div class="row" style="gap:8px"><button class="btn sm gh" onclick="stepWeek('heat',-1)">−</button>
+      <div style="flex:1;text-align:center" class="num">第 ${U.week.heat} 周</div>
+      <button class="btn sm gh" onclick="stepWeek('heat',1)">+</button></div>
+    <label class="f">线代当前周（1—12）</label>
+    <div class="row" style="gap:8px"><button class="btn sm gh" onclick="stepWeek('lin',-1)">−</button>
+      <div style="flex:1;text-align:center" class="num">第 ${U.week.lin} 周</div>
+      <button class="btn sm gh" onclick="stepWeek('lin',1)">+</button></div>
+  </div>
+  <div class="card">
+    <div class="hd2"><h3>备份与换设备</h3><span class="more">数据只在本机</span></div>
+    <div class="note">进度存在浏览器里。换手机/清缓存前，导出一份备份码（含两站全部进度）。</div>
+    <div class="row wrap" style="margin-top:10px">
+      <button class="btn pri" onclick="exportAll()">导出备份码</button>
+      <button class="btn gh" onclick="downloadBackup()">下载备份文件</button>
+      <button class="btn gh" onclick="openImport()">导入备份</button>
+    </div>
+  </div>
+  <div class="card tight">
+    <div class="hd2"><h3>关于</h3><span class="more">v1.0</span></div>
+    <div class="note">这是一个学习中心：把 875 热工和数二线代两个站放在一起，统一打卡、奖励和亲友进度。<br>
+    不联网、不上传、不需登录；所有数字都从你手机里两个站的学习记录算出来。<br>
+    亲友只能看到统计数字，看不到题目、笔记和答案。</div>
+  </div>`;
+}
+function editProfileHtml(){
+  const U=hubGet();
+  return `<b>改个名字</b>
+   <label class="f">昵称（亲友看到的名字）</label><input id="pn" type="text" value="${esc(U.nick)}" maxlength="12">
+   <label class="f">一句话（显示在你的进度页）</label><input id="pm" type="text" value="${esc(U.motto)}" maxlength="30">
+   <div class="row" style="margin-top:12px"><button class="btn gh" style="flex:1" onclick="closeSheet()">取消</button>
+   <button class="btn pri" style="flex:1" onclick="saveProfile()">保存</button></div>`;
+}
+function saveProfile(){
+  const U=hubGet();U.nick=(document.getElementById('pn').value||'同学').trim().slice(0,12);
+  U.motto=(document.getElementById('pm').value||'').trim();hubSet(U);closeSheet();toast('已保存');route();
+}
+function setAv(e){const U=hubGet();U.avatar=e;hubSet(U);route()}
+function setExam(k,v){const U=hubGet();if(k==='heat')U.examHeat=v;else U.examLin=v;hubSet(U);toast('已更新');route()}
+function setTarget(v){const U=hubGet();U.target.heat=Math.max(0,Math.min(150,+v||0));hubSet(U);toast('目标分已更新');route()}
+function setWeekGoal(v){const U=hubGet();U.weekGoal=Math.max(1,Math.min(7,+v||6));hubSet(U);route()}
+function stepWeek(k,n){
+  const U=hubGet();const max=k==='heat'?52:12;
+  U.week[k]=Math.max(1,Math.min(max,(U.week[k]||1)+n));hubSet(U);route();
+}
+function dismissGuide(){const U=hubGet();U.guideSeen=true;hubSet(U);route()}
+function exportAll(){
+  const U=hubGet();
+  const pack={v:1,at:new Date().toISOString(),hub:U,heat:heatS(),lin:linS()};
+  const code=b64e(JSON.stringify(pack));
+  openSheet(`<b>备份码</b><div class="xs mut">换设备时把这段贴到新设备的「导入备份」</div>
+   <textarea id="exp" readonly style="min-height:120px">${esc(code)}</textarea>
+   <div class="row" style="margin-top:10px;gap:8px">
+     <button class="btn pri" style="flex:1" onclick="clip(document.getElementById('exp').value)">复制备份码</button>
+     <button class="btn gh" onclick="downloadBackup()">下载文件</button>
+   </div>
+   <div class="xs mut" style="margin-top:8px">备份码含两站全部进度，别随便发人。</div>`);
+}
+function downloadBackup(){
+  const U=hubGet();const pack={v:1,at:new Date().toISOString(),hub:U,heat:heatS(),lin:linS()};
+  try{
+    const blob=new Blob([JSON.stringify(pack)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='学习中心备份-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+    toast('已下载备份文件');
+  }catch(e){toast('这台设备不支持下载，用备份码')}
+}
+function openImport(){
+  openSheet(`<b>导入备份</b><div class="xs mut">粘备份码，或选备份文件（会覆盖本机进度）</div>
+   <textarea id="imp" placeholder="粘贴备份码…" style="min-height:110px;margin-top:8px"></textarea>
+   <label class="f">或选文件</label><input id="ifile" type="file" accept=".json,application/json" onchange="readFile(event)">
+   <button class="btn warm blk" style="margin-top:12px" onclick="doImport()">确认导入</button>
+   <div class="xs mut" style="margin-top:8px">导入会覆盖当前两台的学习进度，谨慎操作。</div>`);
+}
+function readFile(ev){
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const t=document.getElementById('imp');if(t)t.value=String(r.result||'')};r.readAsText(f);
+}
+function doImport(){
+  const t=(document.getElementById('imp').value||'').trim();if(!t){toast('没有内容');return}
+  let pack=null;
+  try{pack=JSON.parse(t)}catch(e){try{pack=JSON.parse(b64d(t))}catch(e2){pack=null}}
+  if(!pack||!pack.hub){toast('这不像备份码');return}
+  localStorage.setItem(HKEY,JSON.stringify(pack.hub||{}));
+  if(pack.heat)localStorage.setItem(SKEY_H,JSON.stringify(pack.heat));
+  if(pack.lin)localStorage.setItem(SKEY_L,JSON.stringify(pack.lin));
+  closeSheet();toast('已导入，重新打开页面生效');route();
+}
+
+/* ============ sheet / router ============ */
+function openSheet(html){$('#shb').innerHTML=html;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on')}
+const TOP={home:'今日',learn:'学习',check:'打卡',reward:'奖励',friend:'亲友',me:'我的'};
+const SUB={home:'双线备考 · 打卡 · 亲友监督',learn:'两科进度与入口',check:'连续天数 · 月历',reward:'等级 · 徽章 · 金币',friend:'互相监督，一起进步',me:'设置与备份'};
+function route(){
+  const U=hubGet(),xp=xpAll(),st=streaks();
+  $('#hc').innerHTML='<b>'+st.cur+'</b>连续 · '+xp+' XP';
+  let h=String(location.hash||'#/home');
+  const parts=h.replace(/^#\//,'').split('/');
+  const name=parts[0]||'home';
+  let back=false,title=TOP[name]||'学习中心',sub=SUB[name]||'';
+  if(name==='f'){
+    back=true;title='TA 的进度';sub='为 TA 打气，也让他监督你';
+    $('#v').innerHTML=vF(parts[1]||'');
+  }else if(name==='guide'){back=true;title='怎么用';$('#v').innerHTML=vGuideSec()}
+  else{
+    const fn={home:vHome,learn:vLearn,check:vCheck,reward:vReward,friend:vFriend,me:vMe}[name]||vHome;
+    title=TOP[name]||'今日';
+    $('#v').innerHTML=fn();
+  }
+  $('#ht').textContent=title;$('#hs').textContent=sub;
+  $('#hd').classList.toggle('back',back);
+  $$('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.r===name||(name==='f'&&b.dataset.r==='friend')));
+  window.scrollTo(0,0);
+}
+function vGuideSec(){
+  return `<div class="card"><b>3 分钟上手</b>
+  <div class="note" style="margin-top:8px">1. 每天学完，回「今日」点打卡，填分钟数。<br>
+  2. 想做题时点「学习」→ 打开对应网站，进度自动回流到这里。<br>
+  3. 「奖励」里每天攒 XP 和金币，自己定奖励、自己兑换。<br>
+  4. 「亲友」生成链接发给家人：他们能看你连着几天、学到哪；你也能看他们的，互相提醒。<br>
+  5. 「我的」里能改昵称、考试日期、周目标；换手机前导出备份码。</div></div>
+  <div class="card tight"><b>数据在哪</b><div class="note">全部在你手机浏览器里（localStorage），不上传服务器。清缓存或换手机会丢，靠备份码带走。</div></div>`;
+}
+function go(h){location.hash=h}
+function nav(){
+  $('#hbk').onclick=()=>{ if(history.length>1)history.back(); else go('#/home') };
+  $$('#tab button').forEach(b=>{b.onclick=()=>{window.__subj=window.__subj||'heat';go('#/'+b.dataset.r)}});
+  window.addEventListener('hashchange',route);
+}
+/* boot */
+window.__subj='heat';
+nav();route();
+</script>
+</body>
+</html>
