@@ -1,0 +1,23 @@
+{
+ "name": "学习中心 · 双线备考",
+ "short_name": "学习中心",
+ "description": "875 热工 + 数二线代：打卡、奖励、亲友监督",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f5f0",
+ "theme_color": "#22304a",
+ "lang": "zh-CN",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
