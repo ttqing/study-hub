@@ -1,0 +1,13 @@
+{
+  "name": "线代随身学 · 数二",
+  "short_name": "线代随身学",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1f3a5f",
+  "description": "考研数学二线性代数：微步骤教学 + 提示阶梯 + 计算专练 + 真题同型 + 错题卡点复盘，每天 1 小时。",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
