@@ -1,0 +1,16 @@
+{
+  "name": "875 热工基础 · 随身学",
+  "short_name": "875随身学",
+  "description": "广东工业大学 875 热工基础考研随身复习：96 张知识卡、144 道默写练习、8 类计算模板、52 周计划、875 真题地图。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f9",
+  "theme_color": "#1F3864",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
