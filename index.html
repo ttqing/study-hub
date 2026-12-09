@@ -170,6 +170,15 @@ hr.s{border:0;border-top:1px solid #f2eee6;margin:12px 0}
 .note{font-size:11.5px;color:var(--mut);line-height:1.6}
 .warn{background:#fff6ee;border:1px solid #f3ddc6;border-radius:12px;padding:10px 12px;font-size:12px;color:#7c4a26}
 .empty{text-align:center;color:var(--mut);font-size:12.5px;padding:18px 0}
+
+#appw{position:fixed;left:0;right:0;top:0;bottom:0;z-index:30;display:none;background:#fff}
+body.inapp #appw{display:block}
+body.inapp #v,body.inapp #tab,body.inapp #hd{display:none}
+#appw .bar{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;background:#2b3f60;color:#fff;z-index:2}
+#appw .bar button{background:transparent;color:#fff;border:0;font-size:17px;padding:6px 10px}
+#appw .bar b{flex:1;font-size:13.5px;font-weight:600;text-align:center;padding-right:44px}
+#appw iframe{position:absolute;top:40px;left:0;right:0;bottom:0;width:100%;height:auto;border:0;display:block;background:#fff}
+h2.sec{font-size:12px;color:#9aa1ad;font-weight:600;margin:18px 2px 8px;letter-spacing:.05em}
 </style>
 </head>
 <body>
@@ -183,10 +192,9 @@ hr.s{border:0;border-top:1px solid #f2eee6;margin:12px 0}
   <button data-r="home"><span class="ic">🌤</span>今日</button>
   <button data-r="learn"><span class="ic">📚</span>学习</button>
   <button data-r="check"><span class="ic">✅</span>打卡</button>
-  <button data-r="reward"><span class="ic">🏅</span>奖励</button>
-  <button data-r="friend"><span class="ic">👥</span>亲友</button>
   <button data-r="me"><span class="ic">👤</span>我的</button>
 </nav>
+<div id="appw"><div class="bar"><button onclick="appBack()" aria-label="返回">‹</button><b id="appt">学习</b><button onclick="appReload()" aria-label="刷新">↻</button></div><iframe id="appf" src="about:blank" title="学习页"></iframe></div>
 <div id="sheet" class="sheet"><div class="bg" onclick="closeSheet()"></div><div class="pn"><div id="shb"></div></div></div>
 <div id="toast"></div>
 
@@ -424,10 +432,16 @@ function vHome(){
     <div class="bar n"><i style="width:${Math.min(100,Math.round((L.lessons+L.realq)/88*100))}%"></i></div>
     <div class="kv"><span>微课 ${L.lessons}/38 · 真题同型 ${L.realq}/50 · 模板 ${L.tpl}/10</span><span></span></div>
   </div>
-  <div class="card tight">
-    <div class="between"><b>下一里程碑</b><span class="tag">Lv${lv.i} → Lv${lv.i+1}</span></div>
-    <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,Math.round(lv.cur/lv.need*100))}%"></i></div>
-    <div class="kv"><span>${lv.cur} / ${lv.need} XP</span><span>金币 ${Math.floor(xp*0.5)-coinsSpent(U)}</span></div>
+  ${friendMini()}`;}
+function friendMini(){
+  const U=hubGet(),n=(U.friends||[]).length;
+  return `<div class="card tight">
+    <div class="between"><b>亲友 ${n?('· '+n+' 位在看着你'):''}</b><span class="tag">互相监督</span></div>
+    <div class="xs mut" style="margin-top:6px">${n?'点开「我的」看 TA 的进度，也可以给对方打气。':'生成一条链接发给家人，他们能看到你连着学了几天、学到哪。'}</div>
+    <div class="row wrap" style="margin-top:10px;gap:8px">
+      <button class="btn sm warm" onclick="doShare()">生成我的进度链接</button>
+      <button class="btn sm gh" onclick="go('#/me')">亲友与设置</button>
+    </div>
   </div>`;
 }
 function quickTasks(wh,wl,wk){
@@ -437,8 +451,8 @@ function quickTasks(wh,wl,wk){
     <div class="hd2"><h3>本周任务</h3><span class="more">热工第 ${wk.heat} 周 · 线代第 ${wk.lin} 周</span></div>
     ${t1}${t2}
     <div class="row" style="gap:8px;margin-top:10px">
-      <a class="btn sm gh" href="../heat/index.html#/plan">热工周计划</a>
-      <a class="btn sm gh" href="../lin/index.html#/plan">线代周计划</a>
+      <a class="btn sm gh" href="#/app/heat/plan">热工周计划</a>
+      <a class="btn sm gh" href="#/app/lin/plan">线代周计划</a>
       <a class="btn sm gh" href="#/learn">改周次</a>
     </div>
   </div>`;
@@ -451,7 +465,7 @@ function vLearn(){
   if(subj==='heat'){
     const rows=DATA.heat.modules.map(md=>{
       const lectOn=(heatS().lect||{})[md.mid]?'✓':'';
-      return `<div class="ls" onclick="location.href='../heat/index.html#/lect/${md.mid}'">
+      return `<div class="ls" onclick="location.href='#/app/heat/lect/${md.mid}'">
         <div class="av" style="font-size:12px;font-weight:600;color:#8a4a34;background:#f6e7df">${md.mid}</div>
         <div class="t"><b>${esc(md.name)}</b><span>${esc(md.subj)} · 建议 ${md.hours}h · 考点 ${md.kps} 条</span></div>
         <span class="pill">${lectOn?'讲义✓':'去学'}</span></div>`;
@@ -466,11 +480,11 @@ function vLearn(){
         <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${H.tpl}<span class="xs mut">/8</span></div></div>
       </div>
       <div class="row wrap" style="margin-top:12px">
-        <a class="btn sm pri" href="../heat/index.html">打开热工站</a>
-        <a class="btn sm gh" href="../heat/index.html#/cards">考点卡</a>
-        <a class="btn sm gh" href="../heat/index.html#/papers">真题整卷</a>
-        <a class="btn sm gh" href="../heat/index.html#/tpl">计算模板</a>
-        <a class="btn sm gh" href="../heat/index.html#/formula">公式墙</a>
+        <a class="btn sm pri" href="#/app/heat">打开热工站</a>
+        <a class="btn sm gh" href="#/app/heat/cards">考点卡</a>
+        <a class="btn sm gh" href="#/app/heat/papers">真题整卷</a>
+        <a class="btn sm gh" href="#/app/heat/tpl">计算模板</a>
+        <a class="btn sm gh" href="#/app/heat/formula">公式墙</a>
         <button class="btn sm gh" onclick="openPlan('heat')">52 周计划表</button>
       </div>
     </div>
@@ -479,7 +493,8 @@ function vLearn(){
   const rows=DATA.lin.modules.map(md=>{
     const done=(linS().cards||{});let n=0;md.lessons.forEach(x=>{if(done[x.id])n++});
     const p=Math.round(n/md.lessons.length*100);
-    return `<div class="ls" onclick="location.href='../lin/index.html#/module/${md.mid}'">
+    const first=((md.lessons&&md.lessons[0])||{}).id||'';
+    return `<div class="ls" onclick="location.href='#/app/lin/lesson/${first}'">
       <div class="av" style="font-size:12px;font-weight:600;color:#33465f;background:#e6ecf5">${md.mid}</div>
       <div class="t"><b>${esc(md.title)}</b><span>${esc(md.sub)} · ${md.lessons.length} 课 · 建议 ${md.hours}h</span>
         <div class="bar n" style="margin-top:5px"><i style="width:${p}%"></i></div></div>
@@ -495,10 +510,10 @@ function vLearn(){
       <div><div class="sm mut">专练</div><div class="num" style="font-size:18px;font-weight:600">${L.drill}<span class="xs mut">/140</span></div></div>
     </div>
     <div class="row wrap" style="margin-top:12px">
-      <a class="btn sm pri" href="../lin/index.html">打开线代站</a>
-      <a class="btn sm gh" href="../lin/index.html#/realq">真题同型</a>
-      <a class="btn sm gh" href="../lin/index.html#/tpl">模板</a>
-      <a class="btn sm gh" href="../lin/index.html#/formula">公式卡</a>
+      <a class="btn sm pri" href="#/app/lin">打开线代站</a>
+      <a class="btn sm gh" href="#/app/lin/realq">真题同型</a>
+      <a class="btn sm gh" href="#/app/lin/tpl">模板</a>
+      <a class="btn sm gh" href="#/app/lin/formula">公式卡</a>
       <button class="btn sm gh" onclick="openPlan('lin')">12 周计划表</button>
     </div>
   </div>
@@ -506,7 +521,7 @@ function vLearn(){
 }
 function setSubj(s){window.__subj=s;route()}
 
-function vCheck(){
+function vCheckBase(){
   const U=hubGet(),m=dayMap(),st=streaks();
   const t=today(),done=!!(U.check[t]&&+U.check[t].t>0);
   const now=new Date(),y=now.getFullYear(),mo=now.getMonth();
@@ -554,6 +569,7 @@ function vCheck(){
     <div class="xs mut" style="margin-top:6px">时长来自：线代站计时 + 你在这边打卡填的分钟数（同一天取较大值）。</div>
   </div>`;
 }
+function vCheck(){return vCheckBase()+'<h2 class="sec">奖励 · 等级与徽章</h2>'+vReward()}
 function openDay(d){
   const m=dayMap(),o=m[d]||{};
   if(!o||!isActive(o)){openAddMin(d);return}
@@ -743,7 +759,7 @@ function delFriendAsk(code){
    <button class="btn warm" style="flex:1" onclick="delFriend('${code}')">移除</button></div>`);
 }
 
-function vMe(){
+function vMeBase(){
   const U=hubGet(),xp=xpAll(),lv=level(xp);
   const emo=['🐯','🐼','🐻','🦊','🐨','🐮','🐷','🐸','🐵','🦁','🐰','🐨'];
   return `
@@ -855,6 +871,7 @@ function doImport(){
 /* ============ sheet / router ============ */
 function openSheet(html){$('#shb').innerHTML=html;$('#sheet').classList.add('on')}
 function closeSheet(){$('#sheet').classList.remove('on')}
+function vMe(){return vMeBase()+'<h2 class="sec">亲友监督 · 让最亲近的人看到你的进度</h2>'+vFriend()}
 const TOP={home:'今日',learn:'学习',check:'打卡',reward:'奖励',friend:'亲友',me:'我的'};
 const SUB={home:'双线备考 · 打卡 · 亲友监督',learn:'两科进度与入口',check:'连续天数 · 月历',reward:'等级 · 徽章 · 金币',friend:'互相监督，一起进步',me:'设置与备份'};
 function route(){
@@ -869,13 +886,15 @@ function route(){
     $('#v').innerHTML=vF(parts[1]||'');
   }else if(name==='guide'){back=true;title='怎么用';$('#v').innerHTML=vGuideSec()}
   else{
-    const fn={home:vHome,learn:vLearn,check:vCheck,reward:vReward,friend:vFriend,me:vMe}[name]||vHome;
+    const fn={home:vHome,learn:vLearn,check:vCheck,me:vMe,app:vApp}[name]||vHome;
     title=TOP[name]||'今日';
-    $('#v').innerHTML=fn();
+    $('#v').innerHTML=fn(parts[1]||'', parts.slice(2).join('/'));
   }
   $('#ht').textContent=title;$('#hs').textContent=sub;
   $('#hd').classList.toggle('back',back);
-  $$('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.r===name||(name==='f'&&b.dataset.r==='friend')));
+  document.body.classList.toggle('inapp',name==='app');
+  if(name==='app'){const q=parts[1]||'heat';title=q==='lin'?'数二 线性代数':'875 热工基础';sub='点左上角 ‹ 回到学习中心'}
+  $$('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.r===name||(name==='app'&&b.dataset.r==='learn')||(name==='f'&&b.dataset.r==='me')));
   window.scrollTo(0,0);
 }
 function vGuideSec(){
@@ -887,6 +906,17 @@ function vGuideSec(){
   5. 「我的」里能改昵称、考试日期、周目标；换手机前导出备份码。</div></div>
   <div class="card tight"><b>数据在哪</b><div class="note">全部在你手机浏览器里（localStorage），不上传服务器。清缓存或换手机会丢，靠备份码带走。</div></div>`;
 }
+function vApp(subj,rt){
+  const map={heat:{u:'../heat/index.html',t:'875 热工基础'},lin:{u:'../lin/index.html',t:'数二 线性代数'}};
+  const it=map[subj]||map.heat, f=$('#appf');
+  const url=it.u+'#'+(rt?('/'+rt):'/home');
+  if(!window.__appFrom)window.__appFrom='#/learn';
+  if(f.getAttribute('src')!==url)f.setAttribute('src',url);
+  $('#appt').textContent=it.t;
+  return '';
+}
+function appBack(){go(window.__appFrom||'#/learn')}
+function appReload(){const f=$('#appf');f.setAttribute('src',f.getAttribute('src'))}
 function go(h){location.hash=h}
 function nav(){
   $('#hbk').onclick=()=>{ if(history.length>1)history.back(); else go('#/home') };
