@@ -1,5 +1,5 @@
 /* 学习中心 service worker：整站离线 */
-const CACHE='hub-8eaf237038';
+const CACHE='hub-d893dac354';
 const ASSETS=['./','./index.html','./heat/index.html','./lin/index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
