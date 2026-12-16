@@ -397,6 +397,14 @@ function vHome(){
     <div class="between"><b>三步上手</b><button class="xs mut" onclick="dismissGuide()">知道了</button></div>
     <div class="note" style="margin-top:6px">① 每天做完学习，回这里点「打卡」；② 「学习」里点开两科网站，进度会自动汇总；③ 「亲友」里生成链接发给家人，他们能看你的进度，你也能回一句。</div></div>`;
   return guide+`
+  <div class="card tight" style="border-color:#e2d2b4;background:linear-gradient(135deg,#fffbf3,#f9f0df)">
+    <div class="between"><b>2028 四科总控台</b><span class="tag" style="color:#7a5a25;background:#f2e3c4">新增</span></div>
+    <div class="note" style="margin-top:6px">数学二 · 英语二 · 875 热工 · 政治：一条到 2027-12-18 的路线，57 个知识单元、三档电量日程与周配额打卡。时间不确定也能用：只做今天做得到的那一档。</div>
+    <div class="row wrap" style="margin-top:9px;gap:8px">
+      <a class="btn sm warm" href="plan/index.html">打开总控台 →</a>
+      <span class="xs mut">进度独立保存在本机</span>
+    </div>
+  </div>
   <div class="hero">
     <div class="hi">${esc(U.avatar)} ${esc(U.nick)} · ${fmtDate(t)}</div>
     <h2>${done?'今天已完成打卡':'今天还没打卡'}</h2>
@@ -800,9 +808,10 @@ function vMeBase(){
     </div>
   </div>
   <div class="card tight">
-    <div class="hd2"><h3>关于</h3><span class="more">v1.4</span></div>
-    <div class="note" style="margin-bottom:6px"><b>你看到 v1.4 就说明缓存已经是新版</b>（v1.0–v1.3 是旧页面，进学习页会 404 或空白）。</div>
+    <div class="hd2"><h3>关于</h3><span class="more">v1.5</span></div>
+    <div class="note" style="margin-bottom:6px"><b>你看到 v1.5 就说明缓存已经是新版</b>（v1.0–v1.3 是旧页面，进学习页会 404 或空白）。</div>
     <div class="note">这是一个学习中心：把 875 热工和数二线代两个站放在一起，统一打卡、奖励和亲友进度。<br>
+    新增的「四科总控台」在 /plan/，用一条 53 周路线管数学二、英语二、875 与政治；它的进度单独存放，不影响热工/线代旧进度。<br>
     不联网、不上传、不需登录；所有数字都从你手机里两个站的学习记录算出来。<br>
     亲友只能看到统计数字，看不到题目、笔记和答案。</div>
   </div>`;
