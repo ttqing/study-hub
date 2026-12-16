@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2028 考研总控台 · 在职备考路线与进度</title>
+<meta name="description" content="为在职、基础薄弱的 2028 考研人做的四科备考总控台：一条从 2026 年 12 月到 2027 年 12 月初试的路线，57 个知识单元，三档电量日程，周配额与打卡。数据只保存在本机。">
+<meta name="theme-color" content="#17293d">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317293d'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23efd399' text-anchor='middle'%3E28%3C/text%3E%3C/svg%3E">
+<style>/* ============================================================
+   2028 考研总控台 · 样式
+   暖纸底 + 深海蓝 + 旧金；手机优先，桌面端仍保持阅读宽度
+   ============================================================ */
+:root {
+  --ink: #1d2936;
+  --ink2: #45525f;
+  --muted: #7e878e;
+  --faint: #a3a9ab;
+  --paper: #f4f0e7;
+  --paper2: #eee9dd;
+  --card: #fffdf9;
+  --line: #e7dfd0;
+  --line2: #f0ebe1;
+  --navy: #17293d;
+  --navy2: #213b54;
+  --navy3: #2e4d66;
+  --gold: #d9b36c;
+  --gold2: #efd399;
+  --warm: #b35f37;
+  --sage: #2f6b53;
+  --sage2: #5a9279;
+  --red: #a9453a;
+  --amber: #9a6d22;
+  --shadow: 0 1px 2px rgba(24, 37, 51, .035), 0 10px 28px rgba(24, 37, 51, .055);
+  --shadow-lg: 0 18px 48px rgba(19, 33, 49, .22);
+  --r: 22px;
+  --sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+html.sheet-open, html.sheet-open body { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 480px at 50% -180px, #fbf8f0 0%, rgba(251, 248, 240, 0) 72%),
+    radial-gradient(700px 500px at 100% 20%, rgba(233, 219, 194, .26), transparent 65%),
+    var(--paper);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #c48f4d; outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.serif { font-family: var(--serif); }
+
+/* ---------------- Top bar ---------------- */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(246, 242, 234, .86); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid rgba(227, 218, 203, .72); }
+.top-in { max-width: 800px; margin: 0 auto; height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.seal { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; display: grid; place-items: center; color: #f0d79c; background: linear-gradient(145deg, #1c3046, #243f58); font-family: var(--serif); font-size: 18px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 4px 10px rgba(21, 36, 52, .18); }
+.brand-text { min-width: 0; }
+.brand b { display: block; font-size: 14.5px; font-weight: 700; letter-spacing: .045em; line-height: 1.25; white-space: nowrap; }
+.brand small { display: block; font-size: 9.5px; color: var(--muted); letter-spacing: .075em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-r { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.top-link { display: inline-flex; align-items: center; height: 34px; padding: 0 9px; font-size: 11.5px; color: var(--ink2); text-decoration: none; border-radius: 999px; transition: background .2s; }
+.top-link:hover { background: rgba(23, 41, 61, .06); }
+.gear { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 253, 249, .7); display: grid; place-items: center; color: var(--ink2); transition: background .2s, transform .2s; }
+.gear:hover { background: #fffdf9; }
+.gear:active { transform: scale(.94); }
+.gear svg { width: 17px; height: 17px; stroke-width: 1.7; display: block; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 16px 16px 28px; }
+
+/* ---------------- Shared ---------------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: var(--shadow); margin-top: 14px; }
+.sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sec-head > div:first-child { min-width: 0; }
+.eyebrow2 { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; color: var(--warm); text-transform: uppercase; line-height: 1.5; margin-bottom: 2px; }
+.sec-title { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: .005em; color: var(--ink); }
+.sec-sub { font-size: 11.5px; color: var(--muted); line-height: 1.65; margin-top: 4px; }
+.phase-tag { display: inline-block; font-family: var(--sans); font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: .02em; background: #f5f0e6; border-radius: 6px; padding: 2px 6px; margin-left: 5px; vertical-align: 2px; white-space: nowrap; }
+.mini-count { flex: 0 0 auto; font-family: var(--serif); font-size: 12px; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: #faf7f1; white-space: nowrap; }
+.week-tag { flex: 0 0 auto; font-family: var(--serif); font-size: 12px; color: var(--warm); border: 1px solid #ebd9c2; background: #fbf3e8; border-radius: 999px; padding: 4px 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; font-size: 12.5px; font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap; transition: transform .15s, background .2s, box-shadow .2s, border-color .2s; }
+.btn:active { transform: translateY(1px); }
+.btn.pri { color: #fffdf7; background: linear-gradient(180deg, #213b54, #17293d); box-shadow: 0 6px 16px rgba(23, 41, 61, .18); }
+.btn.pri:hover { background: linear-gradient(180deg, #294765, #1c3249); }
+.btn.gold { color: #2d2a21; background: linear-gradient(180deg, #efd8a8, #d9b36c); }
+.btn.ghost { color: var(--ink2); border-color: var(--line); background: #fffdf9; }
+.btn.ghost:hover { background: #faf6ee; border-color: #d9cfbd; }
+.btn.soft { color: var(--ink2); background: #f4efe5; }
+.btn.soft:hover { background: #eee8dc; }
+.btn.sm { min-height: 34px; padding: 0 12px; font-size: 11.5px; }
+.btn.xs { min-height: 28px; padding: 0 9px; font-size: 10.5px; }
+.btn.danger-soft { color: var(--red); background: #fbefec; }
+.btn.danger-soft:hover { background: #f8e6e2; }
+.txtbtn { font-size: 11.5px; font-weight: 600; color: var(--warm); padding: 4px 2px; white-space: nowrap; }
+.txtbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tag { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.tag.ok { color: #2b6047; background: #e6f1e9; }
+.tag.neutral { color: #506270; background: #edf1f4; }
+.tag.warn { color: #7f5a1b; background: #f7edd8; }
+.tag.bad { color: #8f3a30; background: #f8e5e1; }
+.footnote { font-size: 10.5px; line-height: 1.7; color: var(--muted); margin-top: 9px; }
+.disclaimer { font-size: 10px; line-height: 1.75; color: var(--faint); margin: 18px 6px 0; text-align: center; }
+.empty-note { font-size: 11.5px; line-height: 1.75; color: var(--ink2); background: #faf6ee; border: 1px dashed #e4d8c4; border-radius: 14px; padding: 13px 14px; }
+.empty-note b { color: var(--ink); font-size: 12.5px; }
+.warn-strip { background: #fbeee6; border: 1px solid #efcfb8; color: #7d4325; border-radius: 14px; padding: 11px 13px; font-size: 11.5px; line-height: 1.65; margin-bottom: 12px; }
+
+/* ---------------- Hero ---------------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 28px; padding: 24px 22px 17px; color: #f7f2e7; background: linear-gradient(140deg, #16283b 0%, #203a53 48%, #2a4a63 100%); box-shadow: var(--shadow-lg); }
+.hero::before { content: ""; position: absolute; z-index: -1; width: 360px; height: 360px; right: -140px; top: -190px; border-radius: 50%; background: radial-gradient(circle, rgba(231, 194, 125, .36) 0%, rgba(231, 194, 125, .08) 45%, transparent 68%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; z-index: -1; width: 380px; height: 380px; left: -190px; bottom: -260px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 0 0 38px rgba(255, 255, 255, .025), 0 0 0 78px rgba(255, 255, 255, .018); pointer-events: none; }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; position: relative; }
+.hero-main { min-width: 0; flex: 1; }
+.eyebrow { display: flex; align-items: center; gap: 7px; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; color: #dac8a6; text-transform: uppercase; line-height: 1.6; }
+.eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background: #edcb8e; box-shadow: 0 0 0 4px rgba(237, 203, 142, .13); flex: 0 0 5px; }
+.count-line { display: flex; align-items: baseline; gap: 8px; margin-top: 11px; }
+.count { font-family: var(--serif); font-weight: 400; font-size: clamp(62px, 17vw, 86px); line-height: .92; letter-spacing: -.035em; color: #fffaf0; font-variant-numeric: tabular-nums; }
+.count-unit { font-size: 12px; color: #e1d3b9; letter-spacing: .04em; white-space: nowrap; }
+.hero-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; margin-top: 9px; font-size: 11.5px; color: #bfccd8; }
+.sep { opacity: .42; margin: 0 1px; }
+.gate-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(237, 207, 148, .24); background: rgba(255, 255, 255, .055); color: #eeddbd; font-size: 10.5px; line-height: 1.5; }
+.gp-dot { width: 4px; height: 4px; border-radius: 50%; background: #e8c384; flex: 0 0 4px; }
+.ring { --p: 0; width: 117px; height: 117px; flex: 0 0 117px; border-radius: 50%; padding: 6px; background: conic-gradient(#eed29c calc(var(--p) * 1%), rgba(255, 255, 255, .12) 0); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 8px 28px rgba(8, 18, 28, .22); margin-top: 2px; }
+.ring-in { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(155deg, #1d344a, #233f58); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .045); }
+.ring b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; color: #fff8ec; letter-spacing: -.02em; }
+.ring span { font-size: 9px; color: #c8bda7; letter-spacing: .09em; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 19px; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .11); position: relative; }
+.hero-stats > div { min-width: 0; }
+.hero-stats > div + div { border-left: 1px solid rgba(255, 255, 255, .09); padding-left: 14px; }
+.hero-stats span { display: block; font-size: 9.5px; color: #9fb0bf; letter-spacing: .055em; }
+.hero-stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.3; color: #f9f3e8; margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-stats small { font-family: var(--sans); font-size: 10px; color: #9fb0bf; font-weight: 400; margin-left: 3px; letter-spacing: 0; }
+
+/* ---------------- Onboarding ---------------- */
+.onboard { border-color: #e8d9bd; background: linear-gradient(180deg, #fffdf9, #fdf9f0); }
+.ob-row { display: flex; align-items: flex-start; gap: 9px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.ob-check { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 1px; border-radius: 50%; border: 1.5px solid #d3c8b5; display: grid; place-items: center; font-size: 12px; line-height: 1; color: transparent; background: #fff; transition: background .2s, border-color .2s; }
+.ob-row.done .ob-check { background: var(--sage); border-color: var(--sage); color: #fff; }
+.ob-main { flex: 1; min-width: 0; }
+.ob-main b { display: block; font-size: 12.5px; line-height: 1.5; font-weight: 650; }
+.ob-main span { display: block; font-size: 10.8px; line-height: 1.65; color: var(--muted); margin-top: 1px; }
+.ob-row.done .ob-main { opacity: .56; }
+.ob-row.done .ob-main b { text-decoration: line-through; text-decoration-color: #b8b0a2; }
+.ob-do { flex: 0 0 auto; font-size: 10.5px; font-weight: 600; color: var(--warm); padding: 3px 0 3px 4px; white-space: nowrap; }
+.ob-do:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------- Week card ---------------- */
+#week { border-color: #e4d8c3; }
+.week-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.week-big { font-family: var(--serif); font-size: 38px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 2px; }
+.week-big small { font-family: var(--sans); font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 2px; }
+.week-big > span { font-family: var(--sans); font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 5px; }
+.week-big em { font-style: normal; font-family: var(--sans); font-size: 10px; color: var(--warm); background: #fbf0df; border-radius: 5px; padding: 1px 5px; margin-left: 6px; }
+.week-status { font-size: 11px; color: var(--ink2); text-align: right; padding-bottom: 3px; }
+.quota-bar { position: relative; height: 9px; border-radius: 999px; background: #efe9dc; margin: 13px 0 7px; }
+.quota-bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d6ad64, #c28b4c); transition: width .5s cubic-bezier(.2, .8, .2, 1); min-width: 0; }
+.quota-bar .floor { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #263b50; opacity: .35; border-radius: 2px; }
+.quota-note { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10px; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 12px; }
+.day { min-height: 62px; border-radius: 12px; background: #f8f5ee; border: 1px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 1px; transition: transform .15s, border-color .2s; }
+.day:hover { border-color: #d6c8b2; }
+.day:active { transform: scale(.97); }
+.day .dow { font-size: 9px; color: var(--muted); line-height: 1.5; letter-spacing: .03em; }
+.day b { font-family: var(--serif); font-size: 14px; font-weight: 400; color: var(--ink2); line-height: 1.25; }
+.day .dm { font-size: 9px; color: var(--muted); line-height: 1.45; min-height: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.day.today { border-color: var(--navy); background: #fffefb; box-shadow: inset 0 0 0 1px var(--navy); }
+.day.today .dow { color: var(--warm); font-weight: 700; }
+.day.rest { background: #edf0f3; }
+.day.rest .dow, .day.rest .dm { color: #6f7d89; }
+.day.low { background: #f9eedb; }
+.day.low .dm { color: #8e6524; font-weight: 600; }
+.day.mid { background: #eef0dd; }
+.day.mid .dm { color: #6d6c2f; font-weight: 600; }
+.day.normal { background: #dfeade; }
+.day.normal .dm { color: #36604b; font-weight: 600; }
+.day.full { background: linear-gradient(160deg, #3d7b60, #2f6b53); }
+.day.full .dow, .day.full b { color: #e9f2ec; }
+.day.full .dm { color: #fff; font-weight: 600; }
+.day.future { opacity: .46; }
+.day.empty .dm { color: #b8b3a9; }
+.week-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.week-hint { font-size: 10px; color: var(--muted); line-height: 1.55; flex: 1 1 140px; min-width: 0; }
+
+/* ---------------- Today ---------------- */
+.energy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.echip { min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: #fbf8f2; font-size: 11px; color: var(--ink2); transition: background .2s, color .2s, border-color .2s; }
+.echip:hover { border-color: #cdbfab; }
+.echip.on { background: var(--navy); border-color: var(--navy); color: #fffdf7; font-weight: 600; box-shadow: 0 4px 12px rgba(23, 41, 61, .17); }
+.mode-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 13px; }
+.mode-name { font-size: 10px; font-weight: 700; color: var(--navy); background: #e9eff4; border-radius: 999px; padding: 2px 8px; letter-spacing: .04em; }
+.mode-quote { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+.mode-tip { font-size: 10.5px; color: var(--muted); line-height: 1.65; margin-top: 3px; }
+.acts { margin-top: 9px; }
+.act { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px solid var(--line2); }
+.act-tag { flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 30px; height: 23px; padding: 0 5px; border-radius: 7px; font-size: 9px; font-weight: 700; line-height: 1; letter-spacing: .02em; margin-top: 1px; white-space: nowrap; }
+.act-tag.math { color: #355f86; background: #e7eef5; }
+.act-tag.eng { color: #9a5b34; background: #f9ebdc; }
+.act-tag.major { color: #2f6b53; background: #e4f0e8; }
+.act-tag.pol { color: #83652b; background: #f5eedb; }
+.act-tag.neutral { color: #596a77; background: #edf1f4; }
+.act-main { flex: 1; min-width: 0; }
+.act-t { font-size: 12.5px; font-weight: 600; line-height: 1.48; color: var(--ink); }
+.act-d { font-size: 10.5px; line-height: 1.6; color: var(--muted); margin-top: 1px; }
+.act-m { flex: 0 0 auto; font-family: var(--serif); font-size: 11px; color: var(--ink2); padding-top: 2px; white-space: nowrap; }
+.today-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.today-status { font-size: 10.5px; color: var(--sage); line-height: 1.55; }
+
+/* ---------------- Progress ---------------- */
+.subrows { display: flex; flex-direction: column; }
+.subrow { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 10px 0; border-top: 1px solid var(--line2); border-radius: 0; transition: background .2s; }
+.subrow:first-child { border-top: 0; padding-top: 2px; }
+.subrow:hover { background: #fbf8f1; }
+.stile { flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 31px; height: 27px; padding: 0 5px; border-radius: 9px; font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: 0; }
+.sub-mid { flex: 1; min-width: 0; }
+.sub-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1px 8px; }
+.sub-top b { font-size: 12px; font-weight: 650; color: var(--ink); }
+.sub-top span { font-size: 9.5px; color: var(--muted); }
+.bar { height: 6px; border-radius: 999px; background: #eee9dd; overflow: hidden; margin-top: 6px; }
+.bar > i { display: block; height: 100%; border-radius: 999px; background: #355f86; transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.bar.eng > i { background: #b3744a; }
+.bar.major > i { background: #3d7a61; }
+.bar.pol > i { background: #b08a43; }
+.sub-pct { flex: 0 0 auto; font-family: var(--serif); font-size: 20px; color: var(--ink); width: 42px; text-align: right; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.progress-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 11px; border-top: 1px dashed var(--line); font-size: 10.5px; color: var(--muted); }
+.progress-foot b { color: var(--ink2); font-weight: 600; }
+
+/* ---------------- Mainline ---------------- */
+.line-list { display: flex; flex-direction: column; gap: 7px; }
+.line-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line2); }
+.line-row:first-child { border-top: 0; padding-top: 1px; }
+.line-sub { flex: 0 0 46px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 1px; }
+.line-sub .stile { min-width: 30px; height: 25px; font-size: 10px; border-radius: 8px; }
+.line-sub > span { font-size: 8.5px; color: var(--muted); letter-spacing: .03em; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; min-width: 0; }
+.uchip { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 9px; background: #fcfaf5; font-size: 10.5px; line-height: 1.45; color: var(--ink2); text-align: left; transition: border-color .2s, background .2s; }
+.uchip:hover { border-color: #cdbfa9; background: #fff; }
+.uchip.done { border-color: #cfe1d4; background: #f1f7f2; color: #4f6c5c; }
+.uchip.done .uchead { text-decoration: line-through; text-decoration-color: #a9bdaf; }
+.uchip.started { border-color: #e3d3b8; background: #fdf7ec; }
+.uc-pc { flex: 0 0 auto; font-size: 8.5px; color: var(--muted); background: rgba(200, 190, 173, .2); padding: 0 4px; border-radius: 4px; white-space: nowrap; }
+.uchip.done .uc-pc { color: #49715c; background: #e1efe5; }
+.new-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 9.5px; color: var(--warm); }
+.newchip { font-size: 10px; line-height: 1.5; color: var(--ink2); border-bottom: 1px dotted #c9bba4; padding: 1px 0; text-align: left; }
+.newchip:hover { color: var(--warm); }
+#mainline .footnote { margin-top: 10px; }
+
+/* ---------------- Bottom tabbar ---------------- */
+.tabbar { position: fixed; z-index: 60; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 540px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 7px 9px calc(6px + env(safe-area-inset-bottom)); background: rgba(253, 250, 244, .94); -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); border: 1px solid rgba(222, 212, 196, .9); border-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 28px rgba(25, 37, 50, .075); }
+.tabbtn { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 0 2px; border-radius: 14px; font-size: 9.5px; font-weight: 500; letter-spacing: .03em; color: var(--muted); transition: color .2s; }
+.tabbtn .tb-ic { width: 40px; height: 28px; display: grid; place-items: center; border-radius: 999px; transition: background .2s, color .2s, transform .2s; }
+.tabbtn svg { width: 21px; height: 21px; display: block; stroke-width: 1.65; }
+.tabbtn:hover { color: var(--ink2); }
+.tabbtn.on { color: var(--navy); font-weight: 700; }
+.tabbtn.on .tb-ic { background: var(--navy); color: #f0d69e; box-shadow: 0 4px 10px rgba(23, 41, 61, .18); }
+
+/* ---------------- Page heads / folds ---------------- */
+.page-head { padding: 7px 3px 4px; }
+.page-head .kicker { font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--warm); margin-bottom: 5px; }
+.page-head h1 { font-size: 26px; font-weight: 750; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
+.page-head p { font-size: 11.5px; line-height: 1.75; color: var(--muted); margin-top: 6px; max-width: 640px; }
+details.fold { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 9px; }
+details.fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--warm); line-height: 1.55; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "＋"; flex: 0 0 auto; font-weight: 400; font-size: 14px; color: #a88964; line-height: 1; }
+details.fold[open] > summary::after { content: "－"; }
+.fold-body { margin-top: 9px; }
+.fold-body p { font-size: 11px; line-height: 1.8; color: var(--ink2); margin-top: 7px; }
+.fold-body p:first-child { margin-top: 0; }
+
+/* ---------------- Knowledge ---------------- */
+.ksum-card { padding: 13px; }
+.ksum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ksum-item { text-align: left; border: 1px solid transparent; border-radius: 12px; padding: 7px 7px 6px; transition: background .2s, border-color .2s; }
+.ksum-item:hover { background: #fbf7ef; }
+.ksum-item.on { background: #f8f2e7; border-color: #e4d1b2; }
+.ksum-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ksum-top .stile { min-width: 23px; height: 21px; border-radius: 6px; font-size: 9px; padding: 0 3px; }
+.ksum-top span:not(.stile) { font-size: 10px; font-weight: 600; color: var(--ink2); }
+.ksum-top b { margin-left: auto; font-family: var(--serif); font-weight: 400; font-size: 15px; color: var(--ink); }
+.ksum-item .bar { height: 4px; margin-top: 5px; }
+.ksum-meta { font-size: 8.5px; color: var(--muted); line-height: 1.55; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kfilters { display: flex; flex-wrap: wrap; gap: 5px; margin: 13px 2px 3px; }
+.fchip { min-height: 33px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: #fbf8f2; color: var(--ink2); font-size: 10.5px; transition: all .2s; }
+.fchip:hover { border-color: #cfc0aa; }
+.fchip.on { background: var(--navy); border-color: var(--navy); color: #fffdf7; font-weight: 600; }
+.kgroup { margin-top: 18px; }
+.kgroup-h { display: flex; align-items: center; gap: 9px; padding: 0 3px 8px; }
+.kg-name { flex: 1; min-width: 0; }
+.kg-name b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+.kg-name span { display: block; font-size: 9.5px; color: var(--muted); line-height: 1.55; margin-top: 1px; }
+.kg-pct { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); flex: 0 0 auto; }
+.kgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.ucard { display: flex; flex-direction: column; align-items: stretch; text-align: left; min-height: 108px; padding: 11px 11px 9px; border-radius: 15px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 2px 8px rgba(30, 40, 50, .035); transition: transform .15s, border-color .2s, box-shadow .2s; }
+.ucard:hover { border-color: #d4c3a9; box-shadow: 0 7px 18px rgba(30, 40, 50, .07); }
+.ucard:active { transform: scale(.985); }
+.ucard.started { border-color: #e2d0b1; background: linear-gradient(180deg, #fffdf9, #fdf8ed); }
+.ucard.done { border-color: #c9ddcf; background: linear-gradient(180deg, #fffdf9, #f3f8f3); }
+.uc-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.uc-code { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 6px; background: #f3eee4; color: var(--ink2); font-size: 9px; font-weight: 700; letter-spacing: .02em; line-height: 1; white-space: nowrap; }
+.ucard.started .uc-code { background: #f7ebd7; color: #885820; }
+.ucard.done .uc-code { background: #e4f0e7; color: #3a6a52; }
+.uc-week { font-size: 8.5px; color: var(--muted); white-space: nowrap; }
+.uc-name { font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink); margin-top: 7px; flex: 1; }
+.uc-meta { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 6px; }
+.uc-status { font-size: 9px; color: var(--muted); white-space: nowrap; }
+.ucard.started .uc-status { color: #97692e; }
+.ucard.done .uc-status { color: #3f6d56; font-weight: 600; }
+.uc-dots { display: inline-flex; gap: 3px; align-items: center; }
+.uc-dots i { width: 5px; height: 5px; border-radius: 50%; background: #e5ded2; display: block; }
+.uc-dots i.on { background: #c18c4e; }
+.ucard.done .uc-dots i.on { background: #4f886b; }
+
+/* ---------------- Sheets & forms ---------------- */
+.sheet { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+.sheet.on { display: flex; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(15, 26, 38, .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fadeIn .2s ease both; }
+.sheet-pn { position: relative; z-index: 1; width: min(580px, 100%); max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fffdf9; border-radius: 26px 26px 0 0; padding: 22px 18px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 70px rgba(11, 22, 34, .28); animation: sheetUp .28s cubic-bezier(.2, .8, .2, 1) both; }
+.sheet-x { position: absolute; top: 12px; right: 13px; width: 34px; height: 34px; border-radius: 50%; background: #f3eee5; color: var(--ink2); font-size: 20px; line-height: 1; display: grid; place-items: center; }
+.sheet-kicker { font-size: 9px; font-weight: 700; letter-spacing: .14em; color: var(--warm); padding-right: 32px; line-height: 1.6; text-transform: uppercase; }
+.sheet-title { font-size: 21px; font-weight: 750; line-height: 1.35; letter-spacing: -.01em; margin-top: 3px; padding-right: 30px; }
+.sheet-sub { font-size: 11px; color: var(--muted); line-height: 1.7; margin-top: 6px; }
+.sheet-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.unit-code-big { display: inline-block; font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--warm); margin-right: 7px; vertical-align: 2px; }
+.unit-tip { font-size: 12px; line-height: 1.8; color: var(--ink2); margin-top: 9px; background: #faf6ee; border-left: 2px solid #d8b781; border-radius: 0 10px 10px 0; padding: 9px 11px; }
+.unit-step-hint { font-size: 10px; line-height: 1.65; color: var(--muted); margin-top: 10px; }
+.unit-step-hint b { color: var(--ink2); }
+.bit-rows { margin-top: 7px; display: flex; flex-direction: column; gap: 6px; }
+.bit-row { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid var(--line); background: #fcfaf6; border-radius: 14px; padding: 10px 11px; transition: border-color .2s, background .2s; }
+.bit-row:hover { border-color: #cfbea5; }
+.bit-row.on { border-color: #c9dccc; background: #f2f8f3; }
+.bit-check { flex: 0 0 23px; width: 23px; height: 23px; border-radius: 50%; border: 1.5px solid #d0c5b4; display: grid; place-items: center; color: transparent; font-size: 12px; background: #fff; }
+.bit-row.on .bit-check { background: var(--sage); border-color: var(--sage); color: #fff; }
+.bit-main { flex: 1; min-width: 0; }
+.bit-main b { display: inline-block; font-size: 12px; font-weight: 700; color: var(--ink); margin-right: 5px; }
+.bit-main span { display: block; font-size: 10px; line-height: 1.6; color: var(--muted); }
+.bit-hint { flex: 0 0 auto; font-size: 9px; color: var(--faint); white-space: nowrap; }
+.bit-row.on .bit-hint { color: var(--sage); }
+.unit-note { font-size: 10px; line-height: 1.7; color: var(--muted); background: #faf7f1; border-radius: 11px; padding: 8px 10px; margin-top: 11px; }
+.field { margin-top: 12px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field label { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink2); margin-bottom: 5px; }
+.field label small { font-weight: 400; color: var(--muted); font-size: 9px; }
+.field input[type=number], .field input[type=date], .field input[type=text], .field select { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: #fffefb; padding: 0 11px; font: inherit; font-size: 13px; color: var(--ink); appearance: none; -webkit-appearance: none; }
+.field select { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237e878e' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 11px center; padding-right: 30px; }
+.field input:focus, .field select:focus { border-color: #b89c73; outline: none; box-shadow: 0 0 0 3px rgba(217, 179, 108, .16); }
+.field-hint { font-size: 9.5px; line-height: 1.65; color: var(--muted); margin-top: 5px; }
+.presets, .quick-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+.quickbtn, .pickbtn { min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: #fbf8f2; font-size: 10.5px; color: var(--ink2); transition: all .2s; }
+.quickbtn:hover, .pickbtn:hover { border-color: #cdbda4; }
+.quickbtn.on, .pickbtn.on { background: var(--navy); border-color: var(--navy); color: #fffdf7; font-weight: 600; }
+.override-now { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; background: #faf6ee; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-top: 12px; font-size: 10.5px; color: var(--muted); }
+.override-now b { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--ink); margin-right: 8px; }
+.override-now b:last-child { margin-right: 0; }
+.pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+.pick-grid .pickbtn { min-height: 42px; border-radius: 12px; font-family: var(--serif); font-size: 15px; }
+.score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+
+/* ---------------- Route ---------------- */
+.eligibility { border-color: #e4d5bc; }
+.body-p { font-size: 11.5px; line-height: 1.8; color: var(--ink2); margin-top: 3px; }
+.elig-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 11px; }
+.opt { display: flex; align-items: flex-start; gap: 8px; text-align: left; border: 1px solid var(--line); border-radius: 13px; background: #fcfaf6; padding: 10px 10px; transition: all .2s; }
+.opt:hover { border-color: #ccbca3; }
+.opt.on { border-color: var(--navy); background: #eef3f7; box-shadow: inset 0 0 0 1px var(--navy); }
+.opt-i { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: #f1ece2; display: grid; place-items: center; font-family: var(--serif); font-size: 11px; font-weight: 700; color: var(--ink2); margin-top: 1px; }
+.opt.on .opt-i { background: var(--navy); color: #f2d9a7; }
+.opt-main { flex: 1; min-width: 0; }
+.opt-main b { display: block; font-size: 11.5px; font-weight: 650; line-height: 1.5; color: var(--ink); }
+.opt-main span { display: block; font-size: 10px; line-height: 1.6; color: var(--muted); margin-top: 1px; }
+.opt-c { flex: 0 0 auto; color: var(--sage); font-size: 12px; padding-top: 2px; }
+.elig-out { margin-top: 10px; border-radius: 13px; padding: 11px 12px; background: #faf5eb; border: 1px solid #e8dcc6; font-size: 11px; line-height: 1.8; color: var(--ink2); }
+.elig-out.muted { color: var(--muted); border-style: dashed; background: #fcfaf6; }
+.elig-out b { color: var(--ink); }
+.elig-extra { font-size: 10px; color: var(--muted); line-height: 1.7; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #dfd2bb; }
+.elig-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.decision-banner { margin-top: 14px; border-radius: 22px; padding: 17px 18px 15px; color: #f5efe2; background: linear-gradient(135deg, #1b3046, #28465e); box-shadow: 0 12px 30px rgba(22, 38, 55, .18); position: relative; overflow: hidden; }
+.decision-banner::after { content: ""; position: absolute; right: -40px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 196, 132, .25), transparent 66%); }
+.db-kicker { font-size: 9px; font-weight: 700; letter-spacing: .14em; color: #e0c186; }
+.db-title { font-size: 20px; font-weight: 750; line-height: 1.45; margin-top: 4px; letter-spacing: .005em; }
+.decision-banner p { font-size: 11px; line-height: 1.75; color: #c7d2dc; margin-top: 5px; max-width: 620px; }
+.route-sec { margin-top: 20px; }
+.route-sec > .sec-head { padding: 0 3px; margin-bottom: 2px; }
+.school { position: relative; margin-top: 11px; border: 1px solid var(--line); border-radius: 20px; padding: 15px; background: linear-gradient(180deg, #fffdf9, #fcf8f0); box-shadow: var(--shadow); }
+.school.main { border-color: #ddc9a5; background: linear-gradient(180deg, #fffdf8, #fbf5e8); }
+.school.alt { background: linear-gradient(180deg, #fffdf9, #f8f6f0); }
+.school-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 600; line-height: 1.65; white-space: nowrap; }
+.pill.main { color: #5e431a; background: #f2e1bd; }
+.pill.alt { color: #3c5265; background: #e5ebf0; }
+.pill.subtle { color: var(--muted); background: #f4f0e8; }
+.pill.current { color: #2d5f48; background: #e2f0e6; }
+.pill.warn { color: #7f5a1b; background: #f5e9d2; }
+.school h3 { font-size: 21px; font-weight: 750; line-height: 1.35; letter-spacing: .01em; margin-top: 8px; }
+.prog { font-size: 11px; color: var(--ink2); line-height: 1.65; margin-top: 2px; }
+.subjects { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.6; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 12px; }
+.metric { text-align: center; border: 1px solid var(--line); border-radius: 11px; padding: 7px 3px; background: rgba(255, 255, 255, .58); min-width: 0; }
+.metric b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metric span { display: block; font-size: 8px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.school.main .metric b { color: #243a50; }
+.target-line { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; align-items: center; }
+.tpill { font-size: 9px; color: var(--ink2); background: #f4efe6; border-radius: 6px; padding: 2px 6px; line-height: 1.65; white-space: nowrap; }
+.tpill.total { background: var(--navy); color: #f6ecd7; font-weight: 600; }
+.tpill.gate { background: transparent; border: 1px dashed #cfbfa6; color: var(--warm); }
+.why { font-size: 11px; line-height: 1.78; color: var(--ink2); margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.why b { color: var(--ink); }
+.note-line { font-size: 10px; line-height: 1.72; color: var(--muted); margin-top: 6px; }
+.note-line b { color: var(--ink2); font-weight: 600; }
+.note-line.warnline { color: #7c5d3f; }
+.school-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.current-note { font-size: 9.5px; color: var(--sage); }
+.other-fold { margin-top: 11px; }
+.other-list { margin-top: 5px; }
+.other { display: flex; align-items: flex-start; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line2); }
+.other:first-child { border-top: 0; padding-top: 1px; }
+.other-main { flex: 1; min-width: 0; }
+.other-main b { display: block; font-size: 11px; font-weight: 650; color: var(--ink); line-height: 1.5; }
+.other-main span { display: block; font-size: 9.5px; color: var(--muted); line-height: 1.6; margin-top: 1px; }
+.other-main p { font-size: 10px; line-height: 1.7; color: var(--ink2); margin-top: 3px; }
+.phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+.phase-card { border: 1px solid var(--line); border-radius: 15px; padding: 11px 11px 9px; background: #fcfaf6; }
+.phase-card.now { border-color: #d5b783; background: linear-gradient(160deg, #fffbf2, #fbf1de); box-shadow: 0 6px 18px rgba(197, 154, 86, .13); }
+.phase-card.done { opacity: .68; }
+.phase-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.pkey { font-family: var(--serif); font-size: 11px; font-weight: 600; color: var(--warm); letter-spacing: .03em; }
+.pname { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+.phase-top .tag { margin-left: auto; padding: 1px 5px; font-size: 8px; }
+.phase-range { font-family: var(--serif); font-size: 9.5px; color: var(--muted); margin-top: 3px; letter-spacing: .01em; }
+.phase-title { font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.5; margin-top: 5px; }
+.phase-card p { font-size: 10px; color: var(--muted); line-height: 1.65; margin-top: 2px; }
+.timeline-fold { margin-top: 11px; }
+.pblock { border: 1px solid var(--line); border-radius: 13px; margin-top: 7px; background: #fcfaf6; overflow: hidden; }
+.pblock > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 11px; cursor: pointer; font-size: 10.5px; line-height: 1.5; color: var(--ink); }
+.pblock > summary::-webkit-details-marker { display: none; }
+.pblock > summary b { font-weight: 700; }
+.pcount { font-size: 9px; color: var(--muted); white-space: nowrap; }
+.wrow { display: flex; align-items: flex-start; gap: 7px; padding: 7px 11px; border-top: 1px solid var(--line2); font-size: 10px; line-height: 1.6; }
+.wrow.now { background: #fcf4e4; }
+.wk { flex: 0 0 34px; font-family: var(--serif); font-size: 10px; color: var(--muted); padding-top: 1px; letter-spacing: .02em; }
+.wd { flex: 1; min-width: 0; }
+.wd b { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink2); line-height: 1.5; }
+.wd span { display: block; font-size: 9px; color: var(--muted); line-height: 1.65; margin-top: 1px; }
+.checks-card { padding: 6px 14px; margin-top: 6px; }
+.chk-row { display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left; padding: 10px 0; border-top: 1px solid var(--line2); }
+.chk-row:first-child { border-top: 0; }
+.chk-box { flex: 0 0 21px; width: 21px; height: 21px; border-radius: 7px; border: 1.5px solid #d0c5b4; display: grid; place-items: center; font-size: 11px; color: transparent; margin-top: 1px; background: #fff; transition: all .2s; }
+.chk-row.on .chk-box { background: var(--sage); border-color: var(--sage); color: #fff; }
+.chk-main { flex: 1; min-width: 0; }
+.chk-main b { display: block; font-size: 11.5px; font-weight: 650; line-height: 1.5; }
+.chk-main span { display: block; font-size: 10px; line-height: 1.65; color: var(--muted); margin-top: 1px; }
+.chk-row.on .chk-main b { color: #638071; text-decoration: line-through; text-decoration-color: #b4c5ba; }
+.chk-hint { flex: 0 0 auto; font-size: 9px; color: var(--faint); padding-top: 2px; white-space: nowrap; }
+.chk-row.on .chk-hint { color: var(--sage); }
+.methods-card { padding: 7px 16px; margin-top: 6px; }
+.method { padding: 11px 0; border-top: 1px solid var(--line2); }
+.method:first-child { border-top: 0; }
+.method b { display: block; font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+.method p { font-size: 11px; line-height: 1.8; color: var(--ink2); margin-top: 3px; }
+.faq { padding: 9px 0; border-top: 1px solid var(--line2); }
+.faq:first-child { border-top: 0; padding-top: 1px; }
+.faq b { display: block; font-size: 11px; font-weight: 650; color: var(--ink); line-height: 1.6; }
+.faq p { font-size: 10.5px; line-height: 1.8; color: var(--ink2); margin-top: 2px; }
+
+/* ---------------- Records ---------------- */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 13px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 10px 5px 9px; text-align: center; box-shadow: 0 3px 10px rgba(30, 40, 50, .035); min-width: 0; }
+.stat b { display: block; font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat b small { font-family: var(--sans); font-size: 9px; font-weight: 500; color: var(--muted); margin-left: 1px; }
+.stat span { display: block; font-size: 8.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; white-space: nowrap; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.cal-head b { font-family: var(--serif); font-size: 15px; font-weight: 400; color: var(--ink); letter-spacing: .01em; }
+.cal-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fbf8f2; color: var(--ink2); font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.cal-btn:hover { background: #f5efe5; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal-dow { margin-top: 6px; text-align: center; font-size: 9px; color: var(--muted); }
+.cal-cell { position: relative; min-height: 48px; border-radius: 11px; background: #f9f6f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 3px 0; border: 1px solid transparent; transition: border-color .2s, transform .15s; }
+.cal-cell:hover { border-color: #d4c5ad; }
+.cal-cell:active { transform: scale(.96); }
+.cal-cell.blank { background: transparent; pointer-events: none; }
+.cal-cell .cd { font-family: var(--serif); font-size: 13px; line-height: 1.25; color: var(--ink2); }
+.cal-cell .cm { font-size: 8px; line-height: 1.45; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cal-cell.today { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background-color: #fffdf9; }
+.cal-cell.rest { background: #edf0f3; }
+.cal-cell.rest .cm { color: #6c7b87; }
+.cal-cell.low { background: #f9eedb; }
+.cal-cell.low .cm { color: #8e6524; font-weight: 600; }
+.cal-cell.mid { background: #eef0dd; }
+.cal-cell.mid .cm { color: #6d6c2f; font-weight: 600; }
+.cal-cell.normal { background: #dfeade; }
+.cal-cell.normal .cm { color: #36604b; font-weight: 600; }
+.cal-cell.full { background: linear-gradient(160deg, #3d7b60, #2f6b53); }
+.cal-cell.full .cd, .cal-cell.full .cm { color: #fff; }
+.cal-cell.full .cm { font-weight: 600; }
+.cal-cell.future { opacity: .4; }
+.cal-cell.none .cm { content: ""; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 9px; color: var(--muted); }
+.cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.lg { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+.lg.rest { background: #edf0f3; }
+.lg.low { background: #f5e3c2; }
+.lg.mid { background: #e6e9c8; }
+.lg.normal { background: #c4dcc4; }
+.lg.full { background: #3d7b60; }
+.mock-list { margin-top: 4px; }
+.mock { border-top: 1px solid var(--line2); padding: 11px 0 8px; }
+.mock:first-child { border-top: 0; padding-top: 2px; }
+.mock-top { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+.mock-date { font-size: 10px; color: var(--muted); line-height: 1.55; }
+.mock-body { display: flex; align-items: center; gap: 11px; margin-top: 5px; }
+.mock-total { flex: 0 0 auto; font-family: var(--serif); font-size: 33px; font-weight: 400; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mock-total small { font-family: var(--sans); font-size: 9px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+.mock-detail { flex: 1; min-width: 0; }
+.mock-scores { display: flex; flex-wrap: wrap; gap: 4px; }
+.ms { font-size: 9px; color: var(--ink2); background: #f5f1e8; border-radius: 5px; padding: 2px 5px; line-height: 1.55; white-space: nowrap; }
+.mock-note { font-size: 10px; line-height: 1.65; color: var(--muted); margin-top: 4px; }
+.mock-del { display: block; margin: 5px 0 0 auto; font-size: 9px; color: var(--faint); padding: 2px 0 1px; }
+.mock-del:hover { color: var(--red); }
+.recent-list { margin-top: 3px; }
+.rec-row { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 9px 0; border-top: 1px solid var(--line2); }
+.rec-row:first-child { border-top: 0; padding-top: 2px; }
+.rec-row:hover .rec-edit { color: var(--warm); text-decoration: underline; text-underline-offset: 2px; }
+.rec-date { flex: 0 0 52px; }
+.rec-date b { display: block; font-family: var(--serif); font-size: 11px; font-weight: 400; color: var(--ink); line-height: 1.45; white-space: nowrap; }
+.rec-date span { display: block; font-size: 8.5px; color: var(--muted); line-height: 1.45; }
+.rec-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rec-min { font-family: var(--serif); font-size: 15px; line-height: 1.3; color: var(--ink); }
+.rec-min.rest { color: #72808b; font-size: 12px; font-family: var(--sans); }
+.rec-note { font-size: 9.5px; line-height: 1.55; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.rec-note.muted { color: var(--faint); }
+.rec-edit { flex: 0 0 auto; font-size: 9px; color: var(--faint); }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+#backup { background: linear-gradient(160deg, #fffdf9, #fbf6ed); }
+
+/* ---------------- Toast & keyframes ---------------- */
+#toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translate(-50%, 8px); z-index: 200; max-width: min(88vw, 440px); padding: 9px 15px; border-radius: 999px; background: #17293d; color: #fffdf7; font-size: 11px; line-height: 1.55; text-align: center; box-shadow: 0 10px 28px rgba(15, 27, 40, .28); opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(26px); opacity: .4; } to { transform: translateY(0); opacity: 1; } }
+
+/* ---------------- Responsive ---------------- */
+@media (min-width: 700px) {
+  .wrap { padding: 22px 22px 36px; }
+  .card { padding: 22px; }
+  .hero { padding: 28px 28px 20px; }
+  .ring { width: 132px; height: 132px; flex-basis: 132px; }
+  .count { font-size: 92px; }
+  .kgrid { grid-template-columns: repeat(3, 1fr); }
+  .sheet { align-items: center; padding: 22px; }
+  .sheet-pn { border-radius: 26px; max-height: 84vh; }
+  .top-in { padding: 0 22px; }
+  .tabbar { bottom: 14px; border-radius: 24px; border-bottom: 1px solid rgba(222, 212, 196, .9); max-width: 510px; padding-bottom: 7px; box-shadow: 0 10px 34px rgba(25, 37, 50, .12); }
+  .phase-grid { grid-template-columns: repeat(3, 1fr); }
+  .ksum { gap: 10px; }
+}
+@media (max-width: 380px) {
+  .wrap { padding-left: 12px; padding-right: 12px; }
+  .card { padding: 15px; }
+  .hero { padding: 20px 17px 15px; border-radius: 24px; }
+  .ring { width: 102px; height: 102px; flex-basis: 102px; padding: 5px; }
+  .ring b { font-size: 26px; }
+  .ring span { font-size: 8px; }
+  .count { font-size: 58px; }
+  .count-unit { font-size: 11px; }
+  .brand b { font-size: 13px; }
+  .brand small { font-size: 8.5px; }
+  .top-link { padding: 0 6px; font-size: 10.5px; }
+  .hero-stats b { font-size: 19px; }
+  .hero-stats span { font-size: 8.5px; }
+  .sec-title { font-size: 15px; }
+  .day { min-height: 57px; }
+  .kgrid { gap: 6px; }
+  .ucard { padding: 9px 9px 8px; min-height: 104px; }
+  .metric b { font-size: 17px; }
+  .metric span { font-size: 7.5px; }
+  .ksum { gap: 4px; }
+  .ksum-item { padding: 6px 4px; }
+  .ksum-meta { font-size: 7.5px; }
+  .stat b { font-size: 21px; }
+  .stat span { font-size: 7.5px; }
+  .cal-cell { min-height: 43px; }
+  .rec-date { flex-basis: 47px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="2028 考研总控台，回到总览">
+      <span class="seal" aria-hidden="true">28</span>
+      <span class="brand-text"><b>2028 考研总控台</b><small id="top-sub">在职备考 · 四科进度与路线</small></span>
+    </a>
+    <div class="top-r">
+      <a class="top-link" href="../">学习中心</a>
+      <button type="button" class="gear" onclick="openSettings()" aria-label="设置周配额、考试日与报考路线" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8.9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 0 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite">
+  <noscript><div class="card"><b>需要启用 JavaScript</b><p class="sec-sub">这个页面的进度、知识地图和打卡都在你的浏览器里计算与保存，不联网、不上传。请启用 JavaScript 后刷新。</p></div></noscript>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+  <button type="button" class="tabbtn on" data-tab="home" onclick="setTab('home')" aria-label="总览">
+    <span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+    <span>总览</span>
+  </button>
+  <button type="button" class="tabbtn" data-tab="route" onclick="setTab('route')" aria-label="路线">
+    <span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V9a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v11"/><path d="M6 20h12"/><path d="M9 6V3.5h6V6"/><path d="M9.5 12h5M9.5 16h5"/></svg></span>
+    <span>路线</span>
+  </button>
+  <button type="button" class="tabbtn" data-tab="knowledge" onclick="setTab('knowledge')" aria-label="知识地图">
+    <span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><path d="m14 17 2 2 4.5-4.5"/></svg></span>
+    <span>知识地图</span>
+  </button>
+  <button type="button" class="tabbtn" data-tab="records" onclick="setTab('records')" aria-label="记录">
+    <span class="tb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.3"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="m8.5 15 2 2 4-4"/></svg></span>
+    <span>记录</span>
+  </button>
+</nav>
+
+<div id="sheet" class="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-label="操作面板">
+  <div class="sheet-bg" onclick="closeSheet()"></div>
+  <div class="sheet-pn">
+    <button type="button" class="sheet-x" onclick="closeSheet()" aria-label="关闭面板">×</button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   2028 考研总控台 · 数据层
+   - 默认日期：2026-12-14（周一，W1）启动；2027-12-18（周六）初试
+   - 学习单元：57 个，计划 810h；每周 20h 为默认可变配额
+   - 所有“计划学时”只是建议当量，不是必须打卡的工时
+   ============================================================ */
+
+const APP_VERSION = '1.0';
+const KEY = 'gk28_v1';
+
+const START_DATE = '2026-12-14';
+const DEFAULT_EXAM = '2027-12-18';
+const DEFAULT_GATE = '2027-09-30';
+const DEFAULT_WEEKLY = 20;
+const TOTAL_WEEKS = 53;
+const DECISION_DATE = '2027-05-09'; // W21 结束，路线复核
+
+const SUBJ = {
+  math:  { name: '数学二', short: '数学', tile: '数', color: '#355f86', bg: '#e7eef5' },
+  eng:   { name: '英语二', short: '英语', tile: '英', color: '#a15e36', bg: '#f9ebdc' },
+  major: { name: '875 热工基础', short: '875', tile: '875', color: '#2f6b53', bg: '#e4f0e8' },
+  pol:   { name: '政治', short: '政治', tile: '政', color: '#8a6b2e', bg: '#f5eedb' }
+};
+const SUBJ_ORDER = ['math', 'eng', 'major', 'pol'];
+
+/* [id, 科目, 代号, 名称, 当量学时, 起始周, 结束周, 学习提示, 旧站链接] */
+const UNIT_ROWS = [
+  // ---------------- 数学二 · 高数 ----------------
+  ['ma-g0', 'math', 'G0', '初高衔接与函数极限', 14, 1, 3, '先补函数、三角、指数对数，再进极限；目标是「看答案懂」变成「自己算对」。', null],
+  ['ma-g1', 'math', 'G1', '一元函数微分学', 30, 4, 6, '导数定义、求导法则、单调性与极值；每个题型先手算 3 道，再对答案。', null],
+  ['ma-g2', 'math', 'G2', '一元函数积分学', 40, 7, 10, '不定积分、定积分与反常积分；先背熟基本积分表，再练换元与分部。', null],
+  ['ma-g3', 'math', 'G3', '多元函数微积分', 44, 11, 14, '偏导、全微分、二重积分、极值；数二重点，先把计算练稳。', null],
+  ['ma-g4', 'math', 'G4', '常微分方程', 24, 15, 17, '一阶可分离/一阶线性、二阶常系数；先识别题型，再动笔硬算。', null],
+  ['ma-g5', 'math', 'G5', '无穷级数', 20, 18, 19, '数项级数敛散、幂级数收敛域；先记清每个判别法的适用条件。', null],
+  ['ma-g6', 'math', 'G6', '向量代数与空间解析几何', 22, 20, 21, '向量、平面与直线、曲面；公式多但题型固定，画图辅助理解。', null],
+  // ---------------- 数学二 · 线代 ----------------
+  ['ma-d', 'math', 'D', '行列式', 14, 22, 23, '先抓性质与化零降阶，抽象行列式放最后；每天动手算，不只看视频。', '../lin/index.html#/lesson/D1'],
+  ['ma-m', 'math', 'M', '矩阵', 24, 24, 26, '矩阵乘法、逆、伴随、秩；把「行乘列」练成条件反射，再学抽象结论。', '../lin/index.html#/lesson/M1'],
+  ['ma-v', 'math', 'V', '向量组与线性方程组', 20, 27, 28, '线性表示、相关性、极大无关组；用「秩」把向量组和方程组串起来。', '../lin/index.html#/lesson/V1'],
+  ['ma-e', 'math', 'E', '特征值与相似对角化', 24, 29, 30, '特征值、特征向量、相似对角化；先练具体矩阵，再到抽象证明。', '../lin/index.html#/lesson/E1'],
+  ['ma-f', 'math', 'F', '二次型', 24, 31, 33, '二次型标准化、正定性；和特征值一章连着复习，别割裂。', '../lin/index.html#/lesson/F1'],
+  ['ma-q', 'math', 'Q', '线代综合与选填专项', 18, 34, 36, '把错题按「秩 / 方程组 / 特征值 / 二次型」归类，练选填的准确率。', '../lin/index.html#/lesson/Q1'],
+  ['ma-past', 'math', '真题', '数学二真题与错题回炉', 18, 37, 42, '真题限时 + 错题回炉；每套卷只留 3 条最该改的动作。', null],
+
+  // ---------------- 英语二 ----------------
+  ['en-e0', 'eng', 'E0', '词汇启动与学习习惯', 8, 1, 3, '先把每天 20 分钟的词汇习惯立起来；记忆方法比一次背多少重要。', null],
+  ['en-e1', 'eng', 'E1', '核心词汇一轮（约 2500）', 32, 3, 17, '核心词多轮滚动；每天新词 + 旧词复习，不追求一次背完。', null],
+  ['en-e2', 'eng', 'E2', '基础语法与简单句', 24, 4, 9, '词性、句子成分、时态语态、简单句；为长难句拆解打地基。', null],
+  ['en-e3', 'eng', 'E3', '长难句拆解', 16, 10, 14, '每天 1–2 句：先找主谓，再切从句和非谓语。', null],
+  ['en-e4', 'eng', 'E4', '阅读：细节题与定位', 28, 15, 22, '细节题、定位词、同义替换；阅读不是靠翻译全文。', null],
+  ['en-e5', 'eng', 'E5', '阅读：主旨、态度与推理', 22, 23, 30, '主旨、态度、推理、词义猜测；做完必须回原文找出处。', null],
+  ['en-e6', 'eng', 'E6', '新题型（七选五 / 小标题）', 8, 27, 30, '先看选项关键词和段落首尾句，练「结构匹配」而不是逐字读。', null],
+  ['en-e7', 'eng', 'E7', '完形填空', 10, 29, 34, '先通读抓主旨，再补逻辑与固定搭配；控制在 15 分钟内。', null],
+  ['en-e8', 'eng', 'E8', '翻译（英译汉）', 12, 33, 37, '先直译主干，再调语序；对照参考译文改，积累高频译法。', null],
+  ['en-e9', 'eng', 'E9', '小作文：书信与通知', 16, 36, 40, '背格式和常用句，每周亲手写 1 篇并改错；不要只背模板。', null],
+  ['en-e10', 'eng', 'E10', '大作文与套卷复盘', 12, 38, 42, '图表/漫画描述 + 原因/建议；固定自己的开头结尾，每周写 1 篇。', null],
+
+  // ---------------- 875 热工基础（广工） ----------------
+  ['h-m1', 'major', 'M1', '基本概念·系统·压力测量', 7, 1, 2, '先把系统、状态、平衡、压力这些词说清楚；这是整门课的「语言」。', '../heat/index.html#/lect/M1'],
+  ['h-m2', 'major', 'M2', '第一定律与开口系统', 7, 2, 3, '能量方程是 875 计算题的地基；每道题先画系统边界、标清正负号。', '../heat/index.html#/lect/M2'],
+  ['h-m3', 'major', 'M3', '理想气体性质', 6, 4, 5, '状态方程、比热、内能焓熵；注意定压/定容比热的区别。', '../heat/index.html#/lect/M3'],
+  ['h-m4', 'major', 'M4', '基本热力过程与多变过程', 8, 5, 6, '四个基本过程 + 多变过程：会算功、热量、Δu、Δh、Δs；图也要会画。', '../heat/index.html#/lect/M4'],
+  ['h-m5', 'major', 'M5', '第二定律与熵', 9, 7, 8, '卡诺定理、熵增原理、可用能；不仅要会算，还要会判断过程能不能发生。', '../heat/index.html#/lect/M5'],
+  ['h-m6', 'major', 'M6', '卡诺循环·可用能·联合装置', 8, 8, 9, '把循环效率和㶲损失联系起来；联合循环题按能量流一步步列。', '../heat/index.html#/lect/M6'],
+  ['h-m7', 'major', 'M7', '水蒸气性质与图表', 7, 10, 11, '会查表、会看 h–s 图、会判断湿蒸汽干度；这是计算题高频入口。', '../heat/index.html#/lect/M7'],
+  ['h-m8', 'major', 'M8', '湿空气', 5, 11, 12, '湿度、露点、干湿球温度；公式不难，难在读懂「含湿量不变」等条件。', '../heat/index.html#/lect/M8'],
+  ['h-m9', 'major', 'M9', '蒸汽动力循环', 10, 12, 14, '朗肯循环及再热/回热：先画 T–s 图，再列各段能量方程。', '../heat/index.html#/lect/M9'],
+  ['h-m10', 'major', 'M10', '气体动力循环与压气机', 10, 14, 16, '内燃机循环、燃气轮机、压气机耗功；分清各循环的吸放热过程。', '../heat/index.html#/lect/M10'],
+  ['h-m11', 'major', 'M11', '制冷循环与喷管流动', 8, 16, 18, '逆卡诺、蒸汽压缩制冷；喷管只抓连续方程、能量方程和音速。', '../heat/index.html#/lect/M11'],
+  ['h-n1', 'major', 'N1', '绪论与三个系数', 4, 18, 19, '导热、对流、辐射三种基本方式；分清 h、λ、ε 的物理意义和单位。', '../heat/index.html#/lect/N1'],
+  ['h-n2', 'major', 'N2', '导热基本定律', 5, 19, 20, '傅里叶定律 + 导热微分方程；重点理解一维稳态导热的方程和边界条件。', '../heat/index.html#/lect/N2'],
+  ['h-n3', 'major', 'N3', '稳态导热：平壁·圆筒·球壁', 7, 20, 21, '热阻串联是核心：平壁、圆筒、球壁的热阻公式要能默写。', '../heat/index.html#/lect/N3'],
+  ['h-n4', 'major', 'N4', '接触热阻·临界直径·肋片', 6, 21, 22, '保温层临界直径是常考反直觉点；肋片看效率与热阻。', '../heat/index.html#/lect/N4'],
+  ['h-n5', 'major', 'N5', '非稳态导热', 9, 22, 24, '集总参数法、一维非稳态；先判断能不能用集总参数，再套公式。', '../heat/index.html#/lect/N5'],
+  ['h-n6', 'major', 'N6', '对流机理与边界层', 6, 24, 25, '边界层、层流/湍流、相似准则；概念题多，先把物理图像讲清楚。', '../heat/index.html#/lect/N6'],
+  ['h-n7', 'major', 'N7', '相似准则与实验关联式', 8, 25, 27, 'Re、Pr、Nu、Gr；会判断特征长度和定性温度，会选用关联式。', '../heat/index.html#/lect/N7'],
+  ['h-n8', 'major', 'N8', '相变换热', 6, 27, 29, '凝结与沸腾的换热特点；考概念和影响因素较多。', '../heat/index.html#/lect/N8'],
+  ['h-n9', 'major', 'N9', '热辐射基本定律', 8, 29, 31, '黑体、斯蒂芬–玻尔兹曼定律、基尔霍夫定律；注意四次方和单位。', '../heat/index.html#/lect/N9'],
+  ['h-n10', 'major', 'N10', '辐射换热计算', 8, 31, 33, '角系数、有效辐射、辐射网络；先画网络图，再列节点方程。', '../heat/index.html#/lect/N10'],
+  ['h-n11', 'major', 'N11', '传热过程·换热器·强化传热', 8, 33, 35, '传热系数 K、对数平均温差、传热单元数；换热器计算题要限时练。', '../heat/index.html#/lect/N11'],
+  ['h-calc', 'major', 'T', '计算题模板专项（T1–T8）', 16, 34, 37, '把八类计算模板各练 2–3 道；写清已知、公式、代入、单位四行。', '../heat/index.html#/tpl'],
+  ['h-past', 'major', 'P', '历年真题整卷与回炉', 20, 37, 42, '整卷限时 + 错题回炉；按年份过，每套卷都统计哪类题丢分。', '../heat/index.html#/papers'],
+  ['h-recite', 'major', 'R', '公式与简答闭卷默写', 8, 39, 42, '公式、简答、名词解释都要闭卷写出来；能写出来才算真的会。', '../heat/index.html#/formula'],
+
+  // ---------------- 政治 ----------------
+  ['po-may', 'pol', '马原', '马原：哲学 + 政治经济学', 16, 22, 28, '哲学先搭框架（唯物论、辩证法、认识论、唯物史观）；政经抓剩余价值等高频计算。', null],
+  ['po-mao', 'pol', '毛中特', '毛中特与新思想', 16, 27, 33, '按时间线 + 关键词；选择题靠「帽子题」，分析题靠框架。', null],
+  ['po-history', 'pol', '史纲', '中国近现代史纲要', 10, 31, 35, '时间轴 + 重大事件的意义；和毛中特一起串着背。', null],
+  ['po-law', 'pol', '思修', '思想道德与法治', 8, 35, 37, '法律部分重理解，思想道德部分重关键词；不用太早开始。', null],
+  ['po-current', 'pol', '时政', '时政与当代世界经济与政治', 8, 38, 42, '跟一位老师的时政课/押题即可，别贪多；把当年大事过一遍。', null],
+  ['po-choice', 'pol', '选择', '选择题输出（1000 题 / 错题二刷）', 12, 35, 42, '选择题是政治胜负手；二刷时只做错题和拿不准的题。', null],
+  ['po-essay', 'pol', '分析', '分析题框架与背诵', 12, 39, 42, '背主流的分析题冲刺卷（如肖四）；整理自己的「原理 + 材料 + 结论」模板。', null]
+];
+
+const UNITS = UNIT_ROWS.map(r => ({
+  id: r[0], subj: r[1], code: r[2], name: r[3], h: r[4], w1: r[5], w2: r[6], tip: r[7], link: r[8] || null,
+  span: r[6] - r[5] + 1
+}));
+
+const PHASES = [
+  { key: 'P0', name: '定盘', w1: 1, w2: 3, title: '定盘：先看清战场', short: '资格核验 · 路线选择 · 基线诊断', desc: '把资格和路线核实；把周配额跑起来；做一次英语 + 数学摸底。' },
+  { key: 'P1', name: '一轮地基', w1: 4, w2: 21, title: '一轮地基：把不会的变成会的', short: '高数 + 英语基础 + 875 第一轮', desc: '高数 G1–G6、英语词汇/语法/阅读、875 热力学与传热学第一轮；政治先不碰。' },
+  { key: 'P2', name: '强化推进', w1: 22, w2: 33, title: '强化推进：线代 + 阅读强化', short: '线代一轮 · 阅读强化 · 875 传热后半', desc: '数学线代 D–F，英语阅读强化/新题型/翻译，875 传热后半与计算；政治从马原轻量起步。' },
+  { key: 'P3', name: '收口与真题', w1: 34, w2: 42, title: '收口：9/30 前完成知识准备', short: '线代收尾 · 真题 · 政治选择/分析', desc: '数学线代收尾与真题回炉；英语作文与套卷；875 计算模板、真题、默写；政治完成选择题与分析题框架。' },
+  { key: 'P4', name: '全真模考', w1: 43, w2: 50, title: '全真模考：每周一次，按考场标准', short: '全真模考 · 错题回炉 · 政治背诵', desc: '每周一次计时全真或半真，晚上只复盘；错题回炉；政治分析题背诵。' },
+  { key: 'P5', name: '保温', w1: 51, w2: 53, title: '保温：不学新东西，保持手感', short: '错题 · 公式 · 作文 · 作息', desc: '只看错题本、公式和模板；按考试时间作息；轻量模考；12/18 上考场。' }
+];
+
+const WEEK_NOTES = {
+  1: '只做三件事：核资格、定路线、启动第一个最小习惯。',
+  2: '把周配额跑顺；宁可少排，不要断线。',
+  3: '启动关：检查资格、测一次基线；做完 G0 / E0 / M1–M2 就值得庆祝。',
+  8: '春节周：允许降档到 8–10h，只保留数学与英语的最小连续。',
+  21: '5/9 路线复核日：用一次 875 小测和 数学阶段测，决定是否保留东大备选。',
+  43: '全真模考①：按考试时间做一套 875 + 数学；晚上只复盘，不改分。',
+  44: '错题回炉：数学错题 + 875 计算模板各 1 小时；政治背诵 30 分钟。',
+  45: '全真模考②：英语 + 政治整套限时；作文亲手写。',
+  46: '回炉：875 T1–T8 与数学错题；政治分析题框架各写 2 道。',
+  47: '全真模考③：四科按考试节奏走一遍；调整答题顺序。',
+  48: '回炉：英语阅读错题 + 数学选填限时 + 875 简答默写。',
+  49: '全真模考④：查缺补漏；只补最常错的 3 个点。',
+  50: '模考收官：只看错题本与公式；不再开新题。',
+  51: '保温：875 公式/简答、英语作文模板、政治背诵；轻量数学。',
+  52: '保温：轻量模考/错题；作息对齐考试时间（上午数学、下午英语）。',
+  53: '初试周：12/18–19 上考场。周四后只做轻量回顾，早睡。'
+};
+
+const SCHOOLS = {
+  gdut: {
+    name: '广东工业大学', short: '广工', badge: '主线 · 推荐', tone: 'main',
+    program: '材料与能源学院 · 085802 动力工程（专硕）', mode: '全日制 · 广州',
+    subjects: '政治 100 · 英语二 100 · 数学二 150 · 875 热工基础 150',
+    plan: '2027 目录：材料与能源学院 085802 计划 45 人（研招网显示统考 40 人，不含推免）；另设卓越工程师学院 085802，统考约 10 人（单独划线/复试，1+2 培养）。',
+    metrics: [['48', '2026 统考录取'], ['288', '录取最低分'], ['336', '录取中位数'], ['264', '国家线 A 类工学']],
+    targets: [70, 68, 100, 112], floor: [58, 58, 82, 92], gate: 315,
+    lineNote: '2026 年该专业未列入校自主划线，复试按国家 A 类线 264 分；最终录取最低 288，中位数 336。',
+    evidence: '2026 年材料与能源学院 085802：复试 72 人，统考录取 48 人，全部为一志愿录取；录取者单科中位数约为 政治 69 / 英语 77 / 数学 98.5 / 875 97.5。',
+    verify: '2027 年目录：材料与能源学院 085802 统考计划 40 人（不含推免）；卓越工程师学院新增 085802，统考约 10 人。最终名额以 2027 年 9 月官方目录为准。',
+    why: '为什么做主攻：875 考「工程热力学 + 传热学」，和你已经在准备的 875 完全一致；2026 统考录 48 人、中位数 336，容错比东大 003 大；不考 408、控制或其他完全不同的专业课。',
+    risks: '风险：2026 最低 288 是小概率样本，不能按最低分准备；在职如果 9 月前还没完成一轮，中位数 336 也可能够不到。目标分定 350，比中位数多 14 分留余量。',
+    books: '官方参考：《传热学》第 5 版（杨世铭、陶文铨）；《工程热力学》第 5 版（沈维道、童钧耕）；《工程热力学学习辅导与习题解答》（童钧耕）。'
+  },
+  neu: {
+    name: '东北大学', short: '东大', badge: '备选 · 985', tone: 'alt',
+    program: '机械工程与自动化学院 · 085802 动力工程（专硕）', mode: '全日制 · 沈阳',
+    subjects: '政治 100 · 英语二 100 · 数学二 150 · 826 热工学 150',
+    plan: '2027 拟招 32 人，其中推免约 12 人 → 统考约 20 人。东大另有两个 085802 方向，但专业课不同（002 考 821、016 考 834）。',
+    metrics: [['20', '2027 统考约'], ['338', '2026 录取最低'], ['356', '2026 录取中位'], ['315', '2026 校线（院线更高）']],
+    targets: [68, 72, 110, 135], floor: [60, 62, 95, 120], gate: 360,
+    lineNote: '2026 年学校基本线为工学 315 分，但学院/专业实际录取最低 338、中位约 356；不能按校线备考。',
+    evidence: '2026 年机械工程与自动化学院 085802：统考录取 23 人，最低 338，中位约 356；进复试 28 人。',
+    verify: '2027 年目录：机械学院 085802 总计划 32（含推免约 12），统考约 20；专业课 826 热工学。最终名额以 2027 年 9 月官方目录为准。',
+    why: '为什么只做备选：同样考数二英二，826 只考热工学（工程热力学 + 传热学概述），和 875 的重合度是东大三个 085802 方向里最高的；但 985 统考名额仅约 20 个，2026 中位约 356，你的基础与在职时间下风险明显更高。',
+    risks: '切换条件：如果到 2027 年 9 月前 875 模拟稳定 120+、数学模拟 105+，且愿意把目标分提到 385，再认真考虑东大；否则不要让「985 情结」影响上岸。',
+    books: '官方参考：《热工学》（第三版）（第一篇 热工理论基础），陈黟、吴味隆等，高等教育出版社。'
+  }
+};
+
+const OTHER_ROUTES = [
+  { name: '东大 002 理学院 · 085802', exam: '821 材料力学', plan: '统考约 8 人', line: '2026 录取 6 人：最低 348，中位约 376', verdict: '不优先', cls: 'warn', reason: '名额最少；821 材料力学是另一门课，和你现有的 875 积累不重合。' },
+  { name: '东大 016 冶金学院（含佛山）· 085802', exam: '834 传热学', plan: '统考约 32 + 佛山 6 人', line: '2026 录取 24 人：普通最低 378、佛山最低 385', verdict: '不优先', cls: 'bad', reason: '834 比 826 深得多（非稳态、数值、相变、换热器全考）；分数最高，不适合跨考首选。' },
+  { name: '广工 035 卓越工程师学院 · 085802', exam: '875 热工基础', plan: '2027 新设，统考约 10 人', line: '2026 无 085802 数据，参考有限', verdict: '可留意', cls: 'neutral', reason: '同样考 875，但 2027 首次单列、单独划线/复试、1+2 培养；等 9 月目录和复试细则出来再评估。' }
+];
+
+const ENERGY_OPTIONS = [
+  { key: 'rest', label: '完全休息', name: '断电模式', quote: '今天不学习。休息是计划的一部分，不是欠债。', tip: '睡够、散步、放空。不要补昨天的债，也不预支明天的焦虑。' },
+  { key: '20', label: '20 分钟', name: '微光模式', quote: '只有 20 分钟，也值得开始。', tip: '只做一个最小动作；做完就停，不内疚。' },
+  { key: '45', label: '45 分钟', name: '微光模式', quote: '45 分钟，足够让今天不断线。', tip: '一段专注 + 一个最小输出；别拿它和别人的 4 小时比。' },
+  { key: '2h', label: '2 小时', name: '常规模式', quote: '2 小时：先难后易，数学先上。', tip: '一次只做一件事；手机放远；25/5 番茄钟。' },
+  { key: '4h', label: '4 小时+', name: '满血模式', quote: '4 小时：别贪多，重点在「练」和「测」。', tip: '最多三个科目，中间离开桌子走 10 分钟。' }
+];
+
+const ONBOARD = [
+  { key: 'eligibility', title: '资格核验：确认你能以什么身份报考', desc: '自考本科能否在 2028 年入学前拿证？专科毕业是否满 2 年？点开路线页看三种情况。', action: '去做', target: 'route' },
+  { key: 'quota', title: '把周配额设成你真能守住的数', desc: '默认 20h。低于 16h 要调整路线；低于 12h 建议认真考虑把目标推迟到 2029。', action: '去设置', target: 'settings' },
+  { key: 'baseline', title: '做一次摸底：最近一年 875 真题 + 英语阅读 1 篇', desc: '不用打分评价自己，只标出「会 / 不会 / 蒙对」；基线是为了看清起点。', action: '看 875 真题', target: 'papers' }
+];
+
+const METHOD_NOTES = [
+  { title: '① 只盯「已掌握」，不盯「看了多久」', text: '每个单元有 3 个动作：学（看课/看讲义）→ 练（独立做题/写）→ 测（闭卷/限时/复述）。三个都完成才算「已掌握」。看视频 2 小时不等于会；能独立做出来才算。' },
+  { title: '② 时间不确定：用「周配额」而不是「每日固定时长」', text: '每周只设一个总数（默认 20h），哪天学、学多久由你排。某天只有 20 分钟就选微光模式；整天有事就选断电模式。周内可以挪，不用补昨天的债。' },
+  { title: '③ 60% 是底线：状态一般也能过', text: '每周完成「周配额 × 60%」就算这周没掉线；连续两周低于 50% 才需要降配额或改路线。临时坐班/聚会可在本周降档，只影响这一周，不改长期目标。' },
+  { title: '④ 先保「不断线」，再谈「学多少」', text: '最怕的不是今天只学 20 分钟，而是「今天没完成 → 内疚 → 明天也不想开始」。20 分钟也是有效天；休息日按计划休，不算欠债。' },
+  { title: '⑤ 到 9/30 是「能上战场」，不是「全都学完就稳了」', text: '上战场关 = 知识覆盖达标 + 一次 875 真题达到目标分 + 数学真题达到目标分。政治可以在 10–12 月继续提分；如果 9/30 知识覆盖差很多，优先补 875 和数学，不要平均用力。' }
+];
+
+const FAQ = [
+  { q: '现在到 9/30 只有约 41 周，20h/周真的够吗？', a: '按这份计划：57 个单元、约 810h；41.1 周 × 20h ≈ 823h，刚好覆盖，余量很薄。所以这份计划不适合长期低于 20h/周；如果只能稳定 12–16h，需要延长到 2029，或把目标降到更稳的院校/减少项目。' },
+  { q: '工作日不确定，可以只周末学吗？', a: '可以。周配额是「一周总数」，不要求每天平均。但基础薄弱 + 四科，建议每周至少碰数学和英语各 3 次；纯周末集中学会让遗忘很快。哪怕工作日只做 20 分钟词汇，也比完全断线好。' },
+  { q: '偶尔完全休息，要不要补？', a: '不用补。选「断电模式」记一条休息日，然后按新的一天继续。计划里每 6 周左右留了轻量周/缓冲；真正要警惕的是连续两周偏离，而不是单个休息日。' },
+  { q: '专业课到底选东大还是广工？', a: '现在（2026 年 12 月）不必锁死，但主线放在广工 875。理由：875 是已确定在学的专业课；2026 广工录取中位 336、东大 003 中位约 356 且统考约 20 人；东大 826 与 875 重合但 985 风险更高。到 2027 年 5 月 9 日和 9 月各复核一次。' },
+  { q: '自考本科身份 / 专科同等学力，报名要注意什么？', a: '分三种情况：已拿到自考本科毕业证 → 按本科毕业报考；2028 年入学前能自考本科毕业 → 多数校按「届时可毕业本科生」接受，但必须确认拿证时间、报考点确认材料和入学前能否拿到原件；只能以专科身份 → 按同等学力，东大 2027 简章要求报名前修完 10 门以上相关本科主干课，广工需加试。最终以你报名当年的招生简章和两校研招办答复为准。' }
+];
+
+</script>
+<script>
+'use strict';
+
+/* ============================================================
+   2028 考研总控台 · 交互与视图
+   纯本地单页：无接口、无登录、无外部资源；数据在 localStorage。
+   ============================================================ */
+
+/* ---------------- 日期工具 ---------------- */
+const DOW_CN = ['日', '一', '二', '三', '四', '五', '六'];
+function pad2(n) { return String(n).padStart(2, '0'); }
+function toUTC(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return NaN;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+}
+function fromUTC(ms) {
+  const d = new Date(ms);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function validDate(s) { return !isNaN(toUTC(s)) && fromUTC(toUTC(s)) === s; }
+function addDays(s, n) { return fromUTC(toUTC(s) + n * 86400000); }
+function diffDays(a, b) { return Math.round((toUTC(b) - toUTC(a)) / 86400000); }
+function dowIdx(s) { return new Date(toUTC(s)).getUTCDay(); }
+function fmtMD(s) { const p = s.split('-'); return (+p[1]) + '月' + (+p[2]) + '日'; }
+function fmtYMD(s) { return s.replace(/-/g, '.'); }
+function fmtRange(a, b) { return fmtMD(a) + '–' + fmtMD(b); }
+function fmtMin(min) {
+  if (!min) return '0m';
+  if (min < 60) return min + 'm';
+  const h = Math.floor(min / 60), m = min % 60;
+  return m ? h + 'h' + m + 'm' : h + 'h';
+}
+function fmtHours(min) { return (min / 60).toFixed(1) + 'h'; }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+const TEST_TODAY = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get('today');
+    return q && validDate(q) ? q : null;
+  } catch (e) { return null; }
+})();
+function todayStr() {
+  if (TEST_TODAY) return TEST_TODAY;
+  const d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function weekStart(w) { return addDays(START_DATE, (w - 1) * 7); }
+function weekEnd(w) { return addDays(weekStart(w), 6); }
+function weekOf(day) {
+  const n = Math.floor(diffDays(START_DATE, day) / 7) + 1;
+  return Math.max(1, Math.min(TOTAL_WEEKS, n));
+}
+function currentWeek() { return weekOf(todayStr()); }
+function phaseForWeek(w) { return PHASES.find(p => w >= p.w1 && w <= p.w2) || PHASES[PHASES.length - 1]; }
+
+/* ---------------- 状态 ---------------- */
+function freshState() {
+  return { v: 1, weekly: DEFAULT_WEEKLY, school: 'gdut', exam: DEFAULT_EXAM, gate: DEFAULT_GATE, logs: {}, bits: {}, mocks: [], identity: '', checks: {}, onboard: {}, override: null, savedAt: 0 };
+}
+function toInt(v, fallback, lo, hi) {
+  const n = Math.round(Number(v));
+  if (!isFinite(n)) return fallback;
+  return Math.max(lo, Math.min(hi, n));
+}
+function sanitizeState(p) {
+  const s = freshState();
+  if (!p || typeof p !== 'object') return s;
+  s.weekly = toInt(p.weekly, DEFAULT_WEEKLY, 6, 60);
+  if (SCHOOLS[p.school]) s.school = p.school;
+  s.exam = validDate(p.exam) ? p.exam : DEFAULT_EXAM;
+  s.gate = validDate(p.gate) ? p.gate : DEFAULT_GATE;
+  if (p.logs && typeof p.logs === 'object') {
+    Object.keys(p.logs).forEach(d => {
+      if (!validDate(d)) return;
+      const l = p.logs[d];
+      if (!l || typeof l !== 'object') return;
+      const min = toInt(l.min, 0, 0, 720);
+      s.logs[d] = { min, note: String(l.note == null ? '' : l.note).slice(0, 200), ts: Number(l.ts) || Date.now() };
+    });
+  }
+  if (p.bits && typeof p.bits === 'object') {
+    const ids = new Set(UNITS.map(u => u.id));
+    Object.keys(p.bits).forEach(id => {
+      if (!ids.has(id)) return;
+      const m = toInt(p.bits[id], 0, 0, 7);
+      if (m) s.bits[id] = m;
+    });
+  }
+  if (Array.isArray(p.mocks)) {
+    s.mocks = p.mocks.filter(m => m && validDate(m.date)).map((m, i) => {
+      const sc = m.score && typeof m.score === 'object' ? m.score : {};
+      const score = { math: toInt(sc.math, 0, 0, 150), eng: toInt(sc.eng, 0, 0, 100), major: toInt(sc.major, 0, 0, 150), pol: toInt(sc.pol, 0, 0, 100) };
+      return { id: String(m.id || ('m' + i + '_' + Date.now())), date: m.date, school: SCHOOLS[m.school] ? m.school : 'gdut', paper: String(m.paper || '').slice(0, 60), score, total: score.math + score.eng + score.major + score.pol, note: String(m.note || '').slice(0, 200), ts: Number(m.ts) || Date.now() };
+    });
+  }
+  if (['grad', 'soon', 'college'].includes(p.identity)) s.identity = p.identity;
+  if (p.checks && typeof p.checks === 'object') Object.keys(p.checks).forEach(k => { if (p.checks[k]) s.checks[k] = true; });
+  if (p.onboard && typeof p.onboard === 'object') Object.keys(p.onboard).forEach(k => { if (p.onboard[k]) s.onboard[k] = true; });
+  if (p.override && Number.isFinite(Number(p.override.week)) && Number.isFinite(Number(p.override.hours))) {
+    const w = toInt(p.override.week, 0, 1, TOTAL_WEEKS), h = toInt(p.override.hours, 0, 6, 60);
+    if (w && h) s.override = { week: w, hours: h };
+  }
+  s.savedAt = Number(p.savedAt) || 0;
+  return s;
+}
+let state = freshState();
+let UI = { tab: 'home', kFilter: 'all', kOnly: false, energy: null, cal: null, sheet: false, logDate: null, mockOpen: false, storageOK: true };
+let toastTimer = null;
+
+function storageProbe() {
+  try {
+    localStorage.setItem('__gk28_probe', '1');
+    localStorage.removeItem('__gk28_probe');
+    return true;
+  } catch (e) { return false; }
+}
+function save() {
+  try {
+    state.savedAt = Date.now();
+    localStorage.setItem(KEY, JSON.stringify(state));
+    UI.storageOK = true;
+    return true;
+  } catch (e) {
+    UI.storageOK = false;
+    toast('浏览器不允许保存：记录只在本次打开有效，请换浏览器/关闭无痕模式');
+    return false;
+  }
+}
+
+/* ---------------- 计算 ---------------- */
+function unitById(id) { return UNITS.find(u => u.id === id); }
+function maskOf(id) { return toInt(state.bits[id], 0, 0, 7); }
+function pcOfMask(m) { return (m & 1 ? 1 : 0) + (m & 2 ? 1 : 0) + (m & 4 ? 1 : 0); }
+function unitPc(u) { return pcOfMask(maskOf(u.id)); }
+function nextStep(u) {
+  if (!u) return null;
+  const m = maskOf(u.id);
+  if (!(m & 1)) return { bit: 1, label: '学', desc: '看课/读讲义，先理解概念，再配 1 道例题。' };
+  if (!(m & 2)) return { bit: 2, label: '练', desc: '独立做题/写段落/限时练，做完再对答案。' };
+  if (!(m & 4)) return { bit: 4, label: '测', desc: '闭卷默写/限时小测/复述，检查是否真的会。' };
+  return null;
+}
+function stepDesc(subj, bit) {
+  const map = {
+    math: { 1: '看基础课/梳理公式，配 1 道例题', 2: '独立做 3–5 道基础题，再对答案', 4: '闭卷做 2–3 道或讲一遍思路' },
+    eng: { 1: '背词/学语法/读方法', 2: '做 1 篇或写 1 段，限时', 4: '对答案、标出错因，隔天再测' },
+    major: { 1: '看 1 节讲义/课，标出公式', 2: '独立做 2–3 道计算或 1 道简答', 4: '闭卷默写/限时小测' },
+    pol: { 1: '看 1 节强化课/背诵手册', 2: '做对应选择题或 1 道分析题', 4: '闭卷回顾错题与关键词' }
+  };
+  return (map[subj] && map[subj][bit]) || '完成这一小步';
+}
+function subjectStats(subj) {
+  const us = UNITS.filter(u => u.subj === subj);
+  let total = 0, earned = 0, mastered = 0, started = 0;
+  us.forEach(u => {
+    const pc = unitPc(u);
+    total += u.h; earned += u.h * pc / 3;
+    if (pc === 3) mastered++;
+    if (pc > 0) started++;
+  });
+  return { total, earned, pct: total ? earned / total * 100 : 0, mastered, started, count: us.length };
+}
+function overallStats() {
+  const out = { total: 0, earned: 0, mastered: 0, count: UNITS.length };
+  SUBJ_ORDER.forEach(s => {
+    const x = subjectStats(s);
+    out.total += x.total; out.earned += x.earned; out.mastered += x.mastered;
+  });
+  out.pct = out.total ? out.earned / out.total * 100 : 0;
+  out.remaining = out.total - out.earned;
+  return out;
+}
+function activeUnits(w) { return UNITS.filter(u => u.w1 <= w && w <= u.w2); }
+function newUnits(w) { return UNITS.filter(u => u.w1 === w); }
+function nextUnit(subj) {
+  const W = currentWeek();
+  const us = UNITS.filter(u => u.subj === subj);
+  const act = us.filter(u => u.w1 <= W && W <= u.w2 && unitPc(u) < 3);
+  if (act.length) return act.sort((a, b) => unitPc(a) - unitPc(b) || a.w1 - b.w1)[0];
+  const un = us.filter(u => unitPc(u) < 3);
+  if (!un.length) return null;
+  const mid = w => (w.w1 + w.w2) / 2;
+  un.sort((a, b) => {
+    const pa = a.w2 < W ? 1 : 0, pb = b.w2 < W ? 1 : 0;
+    if (pa !== pb) return pa - pb; // 先回补已过去的，再看未来的
+    return Math.abs(mid(a) - W) - Math.abs(mid(b) - W) || a.w1 - b.w1;
+  });
+  return un[0];
+}
+function effQuota(w) {
+  if (w === currentWeek() && state.override && state.override.week === w) return state.override.hours;
+  return state.weekly;
+}
+function logsInWeek(w) {
+  const a = weekStart(w);
+  const arr = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(a, i);
+    arr.push({ date: d, dow: dowIdx(d), log: state.logs[d] || null });
+  }
+  return arr;
+}
+function weekMinutes(w) { return logsInWeek(w).reduce((n, d) => n + (d.log ? d.log.min : 0), 0); }
+function totalMinutes() { return Object.keys(state.logs).reduce((n, d) => n + (state.logs[d] ? state.logs[d].min : 0), 0); }
+function planHours(w) { return activeUnits(w).reduce((n, u) => n + u.h / u.span, 0); }
+function weekTitle(w) {
+  const p = phaseForWeek(w), n = WEEK_NOTES[w] || '', nw = newUnits(w), act = activeUnits(w);
+  if (w === 1) return '起跑 · 先立三个最小习惯';
+  if (w === 21) return '路线复核周';
+  if (w === 8) return '春节周 · 允许降档';
+  if (w >= 43) {
+    const m = n.match(/^([^：:]{2,14})[：:]/);
+    return m ? m[1] : p.name;
+  }
+  if (nw.length === 1) return `新开 · ${nw[0].code} ${nw[0].name}`;
+  if (nw.length > 1) return `新开 ${nw.length} 个单元`;
+  return act.length ? `推进 · ${act.slice(0, 2).map(u => u.code).join(' + ')}${act.length > 2 ? ' 等' : ''}` : p.name;
+}
+function energyForMinutes(min) {
+  if (!min) return 'rest';
+  if (min <= 30) return '20';
+  if (min <= 60) return '45';
+  if (min < 180) return '2h';
+  return '4h';
+}
+function energyMinutes(key) {
+  const map = { rest: 0, '20': 20, '45': 45, '2h': 120, '4h': 240 };
+  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : 60;
+}
+
+/* ---------------- 通用 UI ---------------- */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+}
+function openSheet(html) {
+  const sh = document.getElementById('sheet');
+  const body = document.getElementById('sheet-body');
+  if (!sh || !body) return;
+  body.innerHTML = html;
+  sh.classList.add('on');
+  sh.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('sheet-open');
+  UI.sheet = true;
+  setTimeout(() => {
+    const first = body.querySelector('input:not([type=file]),select,textarea,button');
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }, 60);
+}
+function closeSheet() {
+  const sh = document.getElementById('sheet');
+  if (!sh) return;
+  sh.classList.remove('on');
+  sh.setAttribute('aria-hidden', 'true');
+  document.documentElement.classList.remove('sheet-open');
+  UI.sheet = false;
+  if (UI.mockOpen) { UI.mockOpen = false; }
+}
+function tile(subj, cls) {
+  return `<span class="stile${cls ? ' ' + cls : ''}" style="color:${SUBJ[subj].color};background:${SUBJ[subj].bg}">${SUBJ[subj].tile}</span>`;
+}
+function bitsDots(mask) {
+  return `<span class="uc-dots" aria-hidden="true"><i class="${mask & 1 ? 'on' : ''}"></i><i class="${mask & 2 ? 'on' : ''}"></i><i class="${mask & 4 ? 'on' : ''}"></i></span>`;
+}
+function progressBar(pct, cls) {
+  return `<div class="bar ${cls || ''}"><i style="width:${Math.max(0, Math.min(100, pct)).toFixed(1)}%"></i></div>`;
+}
+function pageHead(kicker, title, desc) {
+  return `<div class="page-head"><div class="kicker">${kicker}</div><h1>${title}</h1><p>${desc}</p></div>`;
+}
+
+/* ---------------- 首页 ---------------- */
+function buildPlanItems(key) {
+  const W = currentWeek(), today = todayStr(), dow = dowIdx(today);
+  if (key === 'rest') {
+    return [{ tag: '休息', cls: 'neutral', title: '今天不学习，彻底断电', desc: '睡够、散步、放空；不补昨天的债。明天从 20 分钟重新开始。', min: 0 }];
+  }
+  let alloc;
+  if (key === '20') {
+    alloc = (dow % 2 === 0)
+      ? [{ subj: 'math', min: 10, custom: '看 1 个例题 / 抄 1 条公式' }, { subj: 'eng', min: 8, custom: '背 8 个词' }, { kind: 'log', min: 2 }]
+      : [{ subj: 'eng', min: 10, custom: '背 10 个词' }, { subj: 'major', min: 8, custom: '读 1 张公式/知识卡' }, { kind: 'log', min: 2 }];
+  } else if (key === '45') {
+    alloc = (dow % 2 === 1)
+      ? [{ subj: 'math', min: 25, custom: '数学：1 个基础题型 + 3 道小练' }, { subj: 'eng', min: 15, custom: '背 15 个词 / 读 1 个长难句' }, { kind: 'log', min: 5 }]
+      : [{ subj: 'major', min: 25, custom: '875：1 节基础 + 3 道计算' }, { subj: 'eng', min: 15, custom: '背 15 个词 / 读 1 个长难句' }, { kind: 'log', min: 5 }];
+  } else if (key === '4h') {
+    alloc = (W >= 22)
+      ? [{ subj: 'math', min: 90 }, { subj: 'major', min: 55 }, { subj: 'eng', min: 35 }, { subj: 'pol', min: 40 }, { kind: 'review', min: 15 }, { kind: 'log', min: 5 }]
+      : [{ subj: 'math', min: 100 }, { subj: 'major', min: 75 }, { subj: 'eng', min: 45 }, { kind: 'review', min: 15 }, { kind: 'log', min: 5 }];
+  } else {
+    alloc = (W >= 22)
+      ? [{ subj: 'math', min: 45 }, { subj: 'major', min: 30 }, { subj: 'eng', min: 20 }, { subj: 'pol', min: 20 }, { kind: 'log', min: 5 }]
+      : [{ subj: 'math', min: 50 }, { subj: 'major', min: 40 }, { subj: 'eng', min: 25 }, { kind: 'log', min: 5 }];
+  }
+  return alloc.map(a => {
+    if (a.kind === 'log') return { tag: '记录', cls: 'neutral', title: '记下今天的投入', desc: '1 分钟记一笔；休息日也记 0 分钟。', min: a.min };
+    if (a.kind === 'review') return { tag: '复盘', cls: 'neutral', title: '回看今天的错题', desc: '只写 1 条「明天要改的动作」，不抄题。', min: a.min };
+    const subj = a.subj, unit = nextUnit(subj), step = unit ? nextStep(unit) : null;
+    let title, desc;
+    if (unit && step) {
+      const uname = (unit.code === '真题' ? '' : unit.code + ' ') + unit.name;
+      if (a.custom) { title = a.custom; desc = `微光版 · 对应 ${uname}`; }
+      else {
+        title = uname;
+        desc = `下一步「${step.label}」· ${stepDesc(subj, step.bit)}`;
+      }
+    } else {
+      const fb = {
+        math: ['数学回炉：错题 + 公式', '数学这轮单元已完成；用错题、公式和选填限时保持手感。'],
+        eng: ['英语保温：作文模板 + 阅读错题', '这轮英语单元已完成；每周写 1 篇、读 1 篇保持手感。'],
+        major: ['875 回炉：公式 + 计算模板 + 错题', '875 这轮单元已完成；回看 T1–T8、公式默写和真题错题。'],
+        pol: ['政治：分析题背诵 + 选择错题', '政治进入背诵期；跟主流冲刺卷的分析题和选择题错题走。']
+      }[subj];
+      title = a.custom || fb[0];
+      desc = a.custom ? fb[1] : fb[1];
+      if (W < 43) desc = '当前没有进行中的单元：可回补之前的单元，或用错题回炉。';
+    }
+    return { tag: SUBJ[subj].short, cls: subj, title, desc, min: a.min };
+  });
+}
+function renderHome() {
+  const today = todayStr(), W = currentWeek(), phase = phaseForWeek(W);
+  const exam = state.exam, gate = state.gate;
+  const dExam = diffDays(today, exam), dGate = diffDays(today, gate);
+  const st = overallStats(), pct = Math.round(st.pct);
+  const totalMin = totalMinutes();
+  const school = SCHOOLS[state.school];
+  const log = state.logs[today] || null;
+  const note = WEEK_NOTES[W] || '';
+
+  const hero = `<section class="hero" aria-label="总览">
+    <div class="hero-top">
+      <div class="hero-main">
+        <div class="eyebrow"><span class="dot"></span>2028 考研 · 在职备考总控台</div>
+        <div class="count-line"><span class="count">${dExam > 0 ? dExam : 0}</span><span class="count-unit">${dExam > 0 ? '天后初试' : (dExam === 0 ? '今天初试' : '初试已结束')}</span></div>
+        <div class="hero-sub"><span>${fmtMD(exam)} 周${DOW_CN[dowIdx(exam)]}</span><span class="sep">·</span><span>${school.short} 主线</span><span class="sep">·</span><span>${phase.key} ${phase.name}</span></div>
+        <div class="gate-pill"><span class="gp-dot"></span><span>上战场关 ${fmtMD(gate)}</span><span class="sep">·</span><span>${dGate > 0 ? '还有 ' + dGate + ' 天' : (dGate === 0 ? '就是今天' : '已过 ' + Math.abs(dGate) + ' 天')}</span></div>
+      </div>
+      <div class="ring" style="--p:${pct}" role="img" aria-label="知识准备度 ${pct}%">
+        <div class="ring-in"><b>${pct}%</b><span>知识准备度</span></div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><span>累计投入</span><b>${(totalMin / 60).toFixed(1)}<small>h</small></b></div>
+      <div><span>已掌握</span><b>${st.mastered}<small>/ ${st.count} 单元</small></b></div>
+      <div><span>计划当量</span><b>${st.total}<small>h</small></b></div>
+    </div>
+  </section>`;
+
+  // 配额低于 16h 或主线选东大时的提醒：把代价和口径说清楚，不制造焦虑。
+  const capacity = state.weekly * TOTAL_WEEKS;
+  const timeNotice = state.weekly < 16
+    ? `<div class="warn-strip"><b>时间账提醒：</b>按每周 ${state.weekly}h × ${TOTAL_WEEKS} 周 ≈ ${capacity}h，和 ${st.total}h 知识当量相比，缺口约 ${Math.max(0, st.total - capacity)}h，还没算休息和模考。建议把正常周提到 16–20h；暂时做不到的话，接受部分单元顺延，或把初试目标往后放一届。底线 60% 只用于应急周，不要长期靠它。</div>`
+    : '';
+  const schoolNotice = state.school === 'neu'
+    ? `<div class="warn-strip"><b>当前主线是东大 826：</b>知识地图与本周主线仍按 875 打底，因为 826 的工程热力学部分与 875 高度重合，且你已有 875 的 22 个模块。2027 年 5 月和 9 月复核后再决定是否切书；切换前不要同时刷两套题，进度先记在 875 上。</div>`
+    : '';
+
+  // 开局三件事
+  const obLeft = ONBOARD.filter(o => !state.onboard[o.key]);
+  const ob = (W <= 3 && obLeft.length) ? `<section class="card onboard" id="onboard">
+    <div class="sec-head"><div><div class="eyebrow2">START HERE · 第一周</div><h2 class="sec-title">开局三件事</h2><div class="sec-sub">比“马上开始学”更重要的，是先把方向和节奏定下来。做完一件勾一件。</div></div><span class="mini-count">${3 - obLeft.length}/3</span></div>
+    ${ONBOARD.map(o => `<div class="ob-row ${state.onboard[o.key] ? 'done' : ''}">
+      <button type="button" class="ob-check" onclick="onboardToggle('${o.key}')" aria-label="${state.onboard[o.key] ? '取消完成' : '标记完成'}：${esc(o.title)}">${state.onboard[o.key] ? '✓' : ''}</button>
+      <div class="ob-main"><b>${o.title}</b><span>${o.desc}</span></div>
+      <button type="button" class="ob-do" onclick="onboardGo('${o.key}')">${o.action} →</button>
+    </div>`).join('')}
+  </section>` : '';
+
+  // 本周配额
+  const days = logsInWeek(W);
+  const mins = days.reduce((n, x) => n + (x.log ? x.log.min : 0), 0);
+  const quota = effQuota(W), quotaMin = quota * 60, floorMin = Math.round(quotaMin * 0.6);
+  const fillPct = Math.min(100, quotaMin ? mins / quotaMin * 100 : 0);
+  const isOverride = !!(state.override && state.override.week === W);
+  let qStatus;
+  if (mins >= quotaMin) qStatus = `已达标 · 超出 ${fmtMin(mins - quotaMin)}`;
+  else if (mins >= floorMin) qStatus = `已过底线 · 距目标还差 ${fmtMin(quotaMin - mins)}`;
+  else if (mins > 0) qStatus = `距底线还差 ${fmtMin(floorMin - mins)}`;
+  else qStatus = '还没开始 · 今天选一个最小动作';
+  const dayCls = x => {
+    if (x.log) {
+      if (x.log.min === 0) return 'rest';
+      if (x.log.min < 30) return 'low';
+      if (x.log.min < 60) return 'mid';
+      if (x.log.min < 180) return 'normal';
+      return 'full';
+    }
+    return x.date > today ? 'future' : 'empty';
+  };
+  const dayLabel = x => {
+    if (x.log) return x.log.min === 0 ? '休' : fmtMin(x.log.min);
+    return x.date > today ? '·' : '—';
+  };
+  const weekCard = `<section class="card" id="week">
+    <div class="sec-head">
+      <div><div class="eyebrow2">WEEK ${pad2(W)} / ${TOTAL_WEEKS} · ${phase.key} ${phase.name}</div><h2 class="sec-title">本周配额 <span class="phase-tag">${fmtRange(weekStart(W), weekEnd(W))}</span></h2><div class="sec-sub">${esc(phase.short)}${note ? '<br>' + esc(note) : ''}</div></div>
+      <button type="button" class="btn ghost sm" onclick="openOverride()">本周调整</button>
+    </div>
+    <div class="week-top">
+      <div class="week-big">${(mins / 60).toFixed(1)}<small>h</small><span>/ ${quota}h</span>${isOverride ? `<em>原 ${state.weekly}h</em>` : ''}</div>
+      <div class="week-status">${qStatus}</div>
+    </div>
+    <div class="quota-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${quota}" aria-valuenow="${(mins / 60).toFixed(1)}" aria-label="本周投入 ${(mins / 60).toFixed(1)} 小时，配额 ${quota} 小时">
+      <i style="width:${fillPct.toFixed(1)}%"></i><span class="floor" style="left:60%" title="底线 60%"></span>
+    </div>
+    <div class="quota-note"><span>底线 ${fmtMin(floorMin)}（60%）· 目标 ${quota}h</span><span>${mins === 0 ? '先从 20 分钟开始' : '不用补债，只看这一周'}</span></div>
+    <div class="days">${days.map(x => `<button type="button" class="day ${dayCls(x)}${x.date === today ? ' today' : ''}" onclick="dayClick('${x.date}')" aria-label="${fmtMD(x.date)} 周${DOW_CN[x.dow]}：${dayLabel(x)}">
+      <span class="dow">${DOW_CN[x.dow]}</span><b>${+x.date.slice(-2)}</b><span class="dm">${dayLabel(x)}</span>
+    </button>`).join('')}</div>
+    <div class="week-actions">
+      <button type="button" class="btn pri" onclick="openLog('${today}')">${log ? '修改今天的记录' : (state.logs[today] ? '修改今天的记录' : '记录今天')}</button>
+      ${!log ? `<button type="button" class="btn soft" onclick="openLog('${today}',0)">今天完全休息</button>` : ''}
+      <span class="week-hint">${isOverride ? `本周已临时调为 ${quota}h，只影响这一周。` : '时间不确定没关系：周内可挪，选今天真实的电量。'}</span>
+    </div>
+  </section>`;
+
+  // 今天怎么过
+  const ekey = UI.energy || '2h';
+  const emode = ENERGY_OPTIONS.find(e => e.key === ekey) || ENERGY_OPTIONS[3];
+  const items = buildPlanItems(ekey);
+  const itemMins = items.reduce((n, x) => n + x.min, 0);
+  const todayCard = `<section class="card" id="today">
+    <div class="sec-head"><div><div class="eyebrow2">TODAY · ${fmtMD(today)} 周${DOW_CN[dowIdx(today)]}</div><h2 class="sec-title">今天怎么过？</h2><div class="sec-sub">先选今天真实的电量，再拿对应的小计划；不评判，不补债。</div></div></div>
+    <div class="energy-chips" role="group" aria-label="今天的学习电量">
+      ${ENERGY_OPTIONS.map(e => `<button type="button" class="echip${e.key === ekey ? ' on' : ''}" aria-pressed="${e.key === ekey}" onclick="pickEnergy('${e.key}')">${e.label}</button>`).join('')}
+    </div>
+    <div class="mode-head"><span class="mode-name">${emode.name}</span><span class="mode-quote">${emode.quote}</span></div>
+    <div class="mode-tip">${emode.tip}</div>
+    <div class="acts">
+      ${items.map(it => `<div class="act"><span class="act-tag ${it.cls}">${it.tag}</span><div class="act-main"><div class="act-t">${esc(it.title)}</div><div class="act-d">${esc(it.desc)}</div></div>${it.min ? `<span class="act-m">${fmtMin(it.min)}</span>` : ''}</div>`).join('')}
+    </div>
+    <div class="today-actions">
+      ${ekey === 'rest'
+        ? `<button type="button" class="btn pri" onclick="openLog('${today}',0)">${log ? '修改今天的记录' : '把今天记为休息'}</button>`
+        : `<button type="button" class="btn pri" onclick="openLog('${today}')">${log ? '修改今天的记录' : '记下今天的投入'}</button>`}
+      ${log ? `<span class="today-status">今日已记：${log.min ? fmtMin(log.min) : '休息'}${log.note ? ' · ' + esc(log.note) : ''}</span>` : `<span class="week-hint">${ekey === 'rest' ? '休息不需要先“完成”什么。' : `建议共约 ${fmtMin(itemMins)}；做不完就停，明天继续。`}</span>`}
+    </div>
+    <div class="footnote">不用先完成再来记；学了 10 分钟也可以记。计划是给“真实的你”用的，不是给理想的你。</div>
+  </section>`;
+
+  // 四科准备度
+  const progress = `<section class="card" id="progress">
+    <div class="sec-head"><div><div class="eyebrow2">KNOWLEDGE MAP</div><h2 class="sec-title">四科准备度</h2><div class="sec-sub">按「当量学时」加权；一个单元「学 + 练 + 测」都完成才算已掌握。点一科进入知识地图。</div></div><span class="mini-count">${st.mastered}/${st.count}</span></div>
+    <div class="subrows">
+      ${SUBJ_ORDER.map(s => {
+        const x = subjectStats(s);
+        return `<button type="button" class="subrow" onclick="openKnowledgeFilter('${s}')">
+          ${tile(s)}
+          <div class="sub-mid"><div class="sub-top"><b>${SUBJ[s].name}</b><span>已掌握 ${x.mastered}/${x.count} · ${x.earned.toFixed(0)} / ${x.total}h</span></div>${progressBar(x.pct, s)}</div>
+          <span class="sub-pct">${Math.round(x.pct)}%</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="progress-foot"><span>还剩约 <b>${Math.ceil(st.remaining)}h</b> 知识当量 · 目标 ${school.short} ${school.targets.reduce((a, b) => a + b, 0)} 分</span><button type="button" class="txtbtn" onclick="setTab('knowledge')">看全部单元 →</button></div>
+  </section>`;
+
+  // 本周主线
+  const active = activeUnits(W);
+  const groups = SUBJ_ORDER.map(s => ({ s, us: active.filter(u => u.subj === s) })).filter(g => g.us.length);
+  const newU = newUnits(W);
+  const loadH = planHours(W), quotaH = effQuota(W);
+  let loadNote;
+  if (!active.length) loadNote = '本周不排新知识单元；这里的 0h 只指新知识，时间留给全真模考、错题回炉和背诵。';
+  else if (W === 8) loadNote = '春节周：上面是全量清单，实际允许降档到 8–10h，只保数学和英语；875 顺延到节后，不算欠债。';
+  else if (loadH > quotaH + 0.05) loadNote = `本周建议当量约 ${loadH.toFixed(1)}h，高于你的配额 ${quotaH}h：先保新开单元和数学，其余顺延到轻周，不用熬夜补。`;
+  else loadNote = `本周建议当量约 ${loadH.toFixed(1)}h，配额 ${quotaH}h；余量留给错题、复盘和行政杂事。`;
+  const mainline = `<section class="card" id="mainline">
+    <div class="sec-head"><div><div class="eyebrow2">THIS WEEK'S MAIN LINE</div><h2 class="sec-title">本周主线</h2><div class="sec-sub">${phase.name} · ${phase.short}${note ? '<br>' + esc(note) : ''}</div></div><span class="week-tag">W${W}</span></div>
+    ${groups.length ? `<div class="line-list">${groups.map(g => `<div class="line-row"><div class="line-sub">${tile(g.s)}<span>${SUBJ[g.s].short}</span></div><div class="chips">${g.us.map(u => { const pc = unitPc(u); return `<button type="button" class="uchip${pc === 3 ? ' done' : pc > 0 ? ' started' : ''}" onclick="openUnit('${u.id}')"><span class="uchead">${u.code === '真题' ? '' : u.code + ' '}${esc(u.name)}</span><span class="uc-pc">${pc === 3 ? '已掌握' : pc + '/3'}</span></button>`; }).join('')}</div></div>`).join('')}</div>`
+      : `<div class="empty-note"><b>${W >= 43 ? '本周不安排新知识单元。' : '本周没有进行中的新单元。'}</b><br>${note ? esc(note) : esc(phase.desc)}<br>把时间给全真模考、错题回炉、公式默写和政治背诵；别开新坑。</div>`}
+    ${newU.length ? `<div class="new-line"><span>本周新开</span>${newU.map(u => `<button type="button" class="newchip" onclick="openUnit('${u.id}')">${u.code === '真题' ? '' : u.code + ' '}${esc(u.name)}</button>`).join('')}</div>` : ''}
+    <div class="footnote">“本周主线”按周均摊，不按天排；没做完不会自动消失，会留在知识地图里等你回补。${loadNote}</div>
+  </section>`;
+
+  return hero + schoolNotice + timeNotice + ob + weekCard + todayCard + progress + mainline + `<p class="disclaimer">所有记录只保存在这台设备的浏览器本地，不上传服务器。院校数据、分数线与考试科目为 2026 年 12 月整理，仅供规划参考；最终以两校研究生院、研招网和你报名当年的招生简章为准。</p>`;
+}
+
+/* ---------------- 交互：今天 / 打卡 / 周配额 ---------------- */
+function pickEnergy(key) {
+  if (!ENERGY_OPTIONS.some(e => e.key === key)) return;
+  UI.energy = key;
+  render();
+}
+function dayClick(date) {
+  if (date > todayStr()) { toast('还没到这一天，先过好今天'); return; }
+  openLog(date);
+}
+function openOverride() {
+  const W = currentWeek();
+  const cur = state.override && state.override.week === W ? state.override.hours : state.weekly;
+  const presets = [8, 10, 12, 14, 16, 18, 20, 24, 28];
+  openSheet(`<div class="sheet-kicker">THIS WEEK ONLY</div>
+    <h2 class="sheet-title">本周临时调整</h2>
+    <p class="sheet-sub">只影响 W${W} 这一周，不改长期周配额。加班/出差/考试周可降档；空闲周可加码。</p>
+    <div class="override-now"><span>长期配额</span><b>${state.weekly}h</b><span>本周当前</span><b>${cur}h</b></div>
+    <div class="pick-grid">${presets.map(n => `<button type="button" class="pickbtn${n === cur ? ' on' : ''}" onclick="setOverride(${n})">${n}h</button>`).join('')}</div>
+    <div class="sheet-actions"><button type="button" class="btn ghost" onclick="setOverride(null)">恢复长期配额（${state.weekly}h）</button><button type="button" class="btn ghost" onclick="closeSheet()">取消</button></div>
+    <div class="unit-note">降档不是失败：只做底线（60%）也算这周达标；低于 12h 的周，建议只保数学和英语不断线。</div>`);
+}
+function setOverride(n) {
+  const W = currentWeek();
+  if (n == null) state.override = null;
+  else { n = toInt(n, state.weekly, 6, 60); state.override = { week: W, hours: n }; }
+  save(); closeSheet(); render();
+  toast(state.override ? `本周配额已调为 ${state.override.hours}h（只影响本周）` : '已恢复长期周配额');
+}
+function openLog(date, presetMin) {
+  if (!validDate(date)) date = todayStr();
+  UI.logDate = date;
+  const l = state.logs[date] || null;
+  const isToday = date === todayStr();
+  const def = (presetMin !== undefined) ? presetMin : (l ? l.min : (isToday ? energyMinutes(UI.energy) : 60));
+  openSheet(`<div class="sheet-kicker">CHECK-IN · ${fmtMD(date)} 周${DOW_CN[dowIdx(date)]}</div>
+    <h2 class="sheet-title">${isToday ? '今天，投入了多少？' : '补记 / 修改 ' + fmtMD(date)}</h2>
+    <p class="sheet-sub">按实际投入记，不按“应该学多久”记。0 分钟也可以记，休息日不算欠债。</p>
+    <div class="field"><label for="log-min">今天的学习分钟数</label>
+      <div class="quick-row">${[0, 20, 45, 60, 90, 120, 180, 240].map(n => `<button type="button" class="quickbtn${n === def ? ' on' : ''}" onclick="setLogQuick(${n})">${n === 0 ? '休息' : fmtMin(n)}</button>`).join('')}</div>
+      <input id="log-min" type="number" inputmode="numeric" min="0" max="720" step="5" value="${def}" autocomplete="off">
+      <div class="field-hint">只填数字（分钟）。20 分钟也是有效的一天；学习 0 分钟 = 完全休息。</div>
+    </div>
+    <div class="field"><label for="log-note">一句话（可选）</label><input id="log-note" type="text" maxlength="160" value="${l ? esc(l.note) : ''}" placeholder="例如：数学极限做了 6 题；今天加班，只看 20 分钟词汇" autocomplete="off"></div>
+    <div class="sheet-actions"><button type="button" class="btn pri" onclick="saveLog()">保存记录</button>${l ? `<button type="button" class="btn danger-soft" onclick="removeLog('${date}')">删除这条</button>` : ''}<button type="button" class="btn ghost" onclick="closeSheet()">取消</button></div>
+    <div class="unit-note">${isToday ? '此刻看到的“今天怎么过”会跟着你的电量建议变化；不用先学习再来记。' : '补记不会改变“今天怎么过”的电量；只更新这一天的日历。'}</div>`);
+}
+function setLogQuick(n) {
+  const input = document.getElementById('log-min');
+  if (input) input.value = n;
+  document.querySelectorAll('.quickbtn').forEach(b => b.classList.toggle('on', b.textContent.trim() === (n === 0 ? '休息' : fmtMin(n))));
+}
+function saveLog() {
+  const date = UI.logDate || todayStr();
+  const inp = document.getElementById('log-min');
+  const noteEl = document.getElementById('log-note');
+  if (!inp) return;
+  const v = Number(inp.value);
+  if (!Number.isFinite(v) || v < 0 || v > 720 || Math.round(v) !== v) { toast('分钟数请填 0–720 的整数'); inp.focus(); return; }
+  const note = (noteEl && noteEl.value ? noteEl.value : '').trim().slice(0, 160);
+  state.logs[date] = { min: v, note, ts: Date.now() };
+  save();
+  if (date === todayStr()) UI.energy = energyForMinutes(v);
+  closeSheet(); render();
+  toast(v === 0 ? '已记录休息日。今天不用补，明天继续。' : `已记录 · ${fmtMin(v)}。你已经在路上了。`);
+}
+function removeLog(date) {
+  if (!state.logs[date]) return;
+  if (!window.confirm(`删除 ${fmtMD(date)} 的打卡记录？`)) return;
+  delete state.logs[date];
+  save();
+  if (date === todayStr()) UI.energy = null;
+  closeSheet(); render();
+  toast('已删除这条记录');
+}
+
+/* ---------------- 知识地图 ---------------- */
+function setKFilter(k) {
+  if (k === 'todo') { UI.kOnly = !UI.kOnly; render(); return; }
+  if (k === 'all') { UI.kFilter = 'all'; UI.kOnly = false; }
+  else if (SUBJ_ORDER.includes(k)) { UI.kFilter = k; UI.kOnly = false; }
+  render();
+}
+function openKnowledgeFilter(subj) {
+  UI.tab = 'knowledge';
+  UI.kFilter = SUBJ_ORDER.includes(subj) ? subj : 'all';
+  UI.kOnly = false;
+  render(); window.scrollTo(0, 0);
+}
+function renderKnowledge() {
+  const W = currentWeek();
+  const st = overallStats();
+  const filters = [['all', '全部'], ...SUBJ_ORDER.map(s => [s, SUBJ[s].short]), ['todo', UI.kOnly ? '只看未掌握 ✓' : '只看未掌握']];
+  const visible = UNITS.filter(u => (UI.kFilter === 'all' || u.subj === UI.kFilter) && (!UI.kOnly || unitPc(u) < 3));
+  const groups = SUBJ_ORDER.filter(s => UI.kFilter === 'all' || s === UI.kFilter).map(s => ({ s, us: visible.filter(u => u.subj === s) })).filter(g => g.us.length);
+  const head = pageHead('KNOWLEDGE MAP · 57 UNITS', '知识地图', `把「学、练、测」三个动作逐个点亮。已掌握 ${st.mastered}/${st.count} 个单元 · 知识当量 ${st.earned.toFixed(0)} / ${st.total}h。不按看了多少视频算，按能独立做出来算。`);
+  const summary = `<section class="card ksum-card"><div class="ksum">${SUBJ_ORDER.map(s => { const x = subjectStats(s); return `<button type="button" class="ksum-item${UI.kFilter === s ? ' on' : ''}" onclick="setKFilter('${s}')"><div class="ksum-top">${tile(s)}<span>${SUBJ[s].short}</span><b>${Math.round(x.pct)}%</b></div>${progressBar(x.pct, s)}<div class="ksum-meta">${x.mastered}/${x.count} 已掌握 · ${x.earned.toFixed(0)}/${x.total}h</div></button>`; }).join('')}</div></section>`;
+  const todoCount = UNITS.filter(u => unitPc(u) < 3).length;
+  const filtersHtml = `<div class="kfilters" role="group" aria-label="筛选单元">${filters.map(([k, label]) => `<button type="button" class="fchip${(k === 'all' && UI.kFilter === 'all' && !UI.kOnly) || (k === 'todo' && UI.kOnly) || (SUBJ_ORDER.includes(k) && UI.kFilter === k && !UI.kOnly) ? ' on' : ''}" onclick="setKFilter('${k}')">${label}${k === 'todo' ? ` ${todoCount}` : ''}</button>`).join('')}</div>`;
+  let body;
+  if (!groups.length) {
+    body = `<div class="card empty-note"><b>${UI.kOnly ? '这一科已经全部掌握 ✓' : '这个筛选下没有单元。'}</b><br>${UI.kOnly ? '去刷题、做套卷，或者按“今天怎么过”给这科安排回炉。' : '换个科或看“全部”。'}</div>`;
+  } else {
+    body = groups.map(g => {
+      const x = subjectStats(g.s);
+      return `<section class="kgroup">
+        <div class="kgroup-h">${tile(g.s)}<div class="kg-name"><b>${SUBJ[g.s].name}</b><span>${x.mastered}/${x.count} 已掌握 · ${x.earned.toFixed(0)} / ${x.total}h · 本周建议 ${activeUnits(W).filter(u => u.subj === g.s).length} 个进行中</span></div><span class="kg-pct">${Math.round(x.pct)}%</span></div>
+        <div class="kgrid">${g.us.map(u => {
+          const m = maskOf(u.id), pc = pcOfMask(m);
+          const status = pc === 3 ? '已掌握' : pc === 0 ? '未开始' : `在学 · ${pc}/3`;
+          return `<button type="button" class="ucard${pc === 3 ? ' done' : pc > 0 ? ' started' : ''}" onclick="openUnit('${u.id}')">
+            <div class="uc-top"><span class="uc-code">${u.code}</span><span class="uc-week">W${u.w1}${u.span > 1 ? '–' + u.w2 : ''} · ${u.h}h</span></div>
+            <div class="uc-name">${esc(u.name)}</div>
+            <div class="uc-meta"><span class="uc-status">${status}</span>${bitsDots(m)}</div>
+          </button>`;
+        }).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+  return head + summary + filtersHtml + body + `<p class="disclaimer">“当量学时”是按 20h/周、到 2027-09-30 估算的建议投入，不是硬性打卡时长。完成一个单元 ≠ 一定考到分；请用真题正确率检验。</p>`;
+}
+function openUnit(id) {
+  const u = unitById(id);
+  if (!u) return;
+  const m = maskOf(u.id);
+  const rows = [
+    [1, '学', `看课 / 读讲义 / 梳理公式，配 1 道例题。`],
+    [2, '练', `独立做题 / 写段落 / 限时训练，再对答案。`],
+    [4, '测', `闭卷默写 / 限时小测 / 复述，检查是否真的会。`]
+  ];
+  const linkLabel = u.link ? (u.subj === 'major' ? '去旧站学这一章 ↗' : '去线代旧站学这一章 ↗') : '';
+  openSheet(`<div class="sheet-kicker">${SUBJ[u.subj].name} · W${u.w1}${u.span > 1 ? '–' + u.w2 : ''} · 建议 ${u.h}h</div>
+    <h2 class="sheet-title"><span class="unit-code-big">${u.code}</span>${esc(u.name)}</h2>
+    <p class="unit-tip">${esc(u.tip)}</p>
+    <div class="unit-step-hint">按顺序做：<b>学 → 练 → 测</b>。三步都完成才算「已掌握」；中间可以停，明天接着来。</div>
+    <div class="bit-rows">${rows.map(([bit, label, desc]) => `<button type="button" class="bit-row${m & bit ? ' on' : ''}" onclick="toggleBit('${u.id}',${bit})"><span class="bit-check">${m & bit ? '✓' : ''}</span><span class="bit-main"><b>${label}</b><span>${desc}</span></span><span class="bit-hint">${m & bit ? '已完成' : '点我点亮'}</span></button>`).join('')}</div>
+    <div class="sheet-actions">${u.link ? `<a class="btn pri" href="${u.link}">${linkLabel}</a>` : ''}<button type="button" class="btn ghost" onclick="closeSheet()">收起</button></div>
+    <div class="unit-note">别追求一次刷满三个点：先把「学」点亮；能做出一道题，就已经在前进。进度按「当量学时」折算：点亮一个动作约算 1/3 的单元学时。</div>`);
+}
+function toggleBit(id, bit) {
+  const u = unitById(id);
+  if (!u || ![1, 2, 4].includes(bit)) return;
+  const old = maskOf(id), was = pcOfMask(old);
+  const m = old ^ bit;
+  if (m) state.bits[id] = m; else delete state.bits[id];
+  save(); render(); openUnit(id);
+  const now = pcOfMask(m);
+  if (now === 3 && was < 3) toast(`已掌握：${u.name} 🎉`);
+  else if (m & bit) toast(`已点亮「${bit === 1 ? '学' : bit === 2 ? '练' : '测'}」· ${u.name}`);
+  else toast(`已取消「${bit === 1 ? '学' : bit === 2 ? '练' : '测'}」`);
+}
+
+/* ---------------- 路线与资格 ---------------- */
+const IDENTITY_TXT = {
+  grad: '<b>按本科毕业学历报考。</b>用自考本科毕业证报名；确认学信网学历信息可查。复试/录取时一般不再按同等学力加试（以两校 2027 细则为参考，最终看你报名当年的简章）。',
+  soon: '<b>按「届时可毕业本科生」报考——但有硬条件。</b>你必须在 2028 年 9 月入学前取得自考本科毕业证；报名/网上确认时要按报考点要求提交成绩单、准考证或在读证明等材料，入学时交验本科毕业证原件，否则录取资格无效。请在 2027 年 9 月报名前给两校研招办打电话确认；自考毕业申请一般每年有固定批次（各省不同），务必提前半年规划。',
+  college: '<b>按同等学力报考——门槛更高，要提前补条件。</b>专科毕业需满 2 年（到 2028 年 9 月入学时）；东大 2027 简章还要求「报名前须修完报考相关专业 10 门及以上我校本科主干课程」，广工复试需加试（2027 目录列出：流体力学、传热学）。同等学力复试通常还有加试，具体看你报名当年的简章。'
+};
+const CHECKS = [
+  ['elig', '资格核验', '按上方确认报考身份；给目标校研招办打电话或查当年简章'],
+  ['cert', '自考本科拿证', '确认拿证时间、毕业申请批次、学信网可查时间（2027 年 9 月前再确认一次）'],
+  ['choice', '路线复核', '2027-05-09 前：用 875 小测 + 数学阶段测，复核东大 826 备选'],
+  ['target', '看 2028 招生简章/目录', '2027 年 9 月：确认名额、专业课、报考点与同等学力要求'],
+  ['register', '网上报名 / 缴费 / 确认', '2027 年 10 月（以研招网通知为准）'],
+  ['print', '准考证 / 酒店 / 踩点', '2027 年 12 月；提前订考点附近住宿']
+];
+function setIdentity(v) {
+  if (!['grad', 'soon', 'college'].includes(v)) return;
+  state.identity = v;
+  save(); render();
+  toast('已记录身份情况，仅保存在本机');
+}
+function toggleCheck(key) {
+  if (state.checks[key]) delete state.checks[key]; else state.checks[key] = true;
+  save(); render();
+}
+function setSchool(key) {
+  if (!SCHOOLS[key]) return;
+  state.school = key;
+  save(); render();
+  toast(`当前主线已设为：${SCHOOLS[key].name}`);
+}
+function schoolCard(key) {
+  const s = SCHOOLS[key];
+  const sum = s.targets.reduce((a, b) => a + b, 0);
+  const targetChips = s.targets.map((v, i) => `<span class="tpill">${['政治', '英语二', '数学二', '专业课'][i]} ${v}</span>`).join('');
+  const isCur = state.school === key;
+  return `<div class="school ${s.tone}${isCur ? ' current' : ''}">
+    <div class="school-top"><span class="pill ${s.tone}">${s.badge}</span><span class="pill subtle">${s.mode}</span>${isCur ? '<span class="pill current">当前总控台目标</span>' : ''}</div>
+    <h3>${s.name}</h3>
+    <div class="prog">${s.program} · ${s.mode}</div>
+    <div class="subjects">${s.subjects}</div>
+    <div class="metrics">${s.metrics.map(m => `<div class="metric"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>
+    <div class="target-line"><span class="tpill total">目标 ${sum}</span>${targetChips}<span class="tpill gate">上战场关 ${s.gate}</span></div>
+    <div class="why">${s.why}</div>
+    <div class="why"><b>2026 年录取参考：</b>${s.evidence}</div>
+    <div class="note-line"><b>分数线怎么读：</b>${s.lineNote}</div>
+    <div class="note-line"><b>名额：</b>${s.plan}</div>
+    <div class="note-line warnline"><b>风险：</b>${s.risks}</div>
+    ${key === 'gdut'
+      ? `<details class="fold"><summary>875 考什么、怎么学（现有旧站已配）</summary><div class="fold-body"><p>官方参考：《传热学》第 5 版（杨世铭、陶文铨）；《工程热力学》第 5 版（沈维道、童钧耕）；《工程热力学学习辅导与习题解答》（童钧耕）。</p><p>据你此前整理：875 题型含填空、判断、简答、综合与计算，历年真题有重复与套路；旧站已把 22 个模块（工程热力学 M1–M11、传热学 N1–N11）做成分章讲义与题卡，直接沿用，不要重买一套课。</p><p>本计划额外加了 计算模板 T1–T8、历年整卷、公式/简答默写三个输出单元。9/30 前完成第一轮 + 真题；10 月后只回炉。</p></div></details>`
+      : `<details class="fold"><summary>826 与 875 的范围差 & 切换条件</summary><div class="fold-body"><p><b>826 热工学：</b>6 道简答（30 分）+ 6 道计算（120 分）；大纲以工程热力学为主，传热学只考概述（导热、对流、辐射基本概念），深度明显低于 834 传热学。参考书：《热工学》（第三版）第一篇，陈黟、吴味隆等。</p><p><b>875 热工基础：</b>工程热力学 + 传热学都要系统学，范围更宽；但旧站已配好 22 个模块和题卡，且 2026 录取中位 336，比东大 003 的 356 低约 20 分。</p><p><b>切换条件：</b>到 2027 年 9 月前，若 875 模拟稳定 120+、数学模拟 105+，再认真考虑东大；否则主线不动。不要现在同时买两套书、刷两套题。</p></div></details>`}
+    <div class="school-actions">${isCur ? '<span class="current-note">总控台按这条路线显示（进度仍是同一套 875 打底）</span>' : `<button type="button" class="btn sm ${key === 'gdut' ? 'pri' : 'ghost'}" onclick="setSchool('${key}')">把主线设为${s.short}</button>`}</div>
+  </div>`;
+}
+function renderRoute() {
+  const today = todayStr(), W = currentWeek();
+  const currentPhase = phaseForWeek(W);
+  const head = pageHead('ROUTE · ELIGIBILITY · EVIDENCE', '先确认能不能考，再决定考哪里', '报考资格是 2028 考研的第一道门槛；院校选择用数据说话。以下按 2026 年 12 月可查的 2027 年官方目录与 2026 年录取数据整理，最终以你报名当年的简章为准。');
+
+  const identity = `<section class="card eligibility">
+    <div class="sec-head"><div><div class="eyebrow2">ELIGIBILITY FIRST</div><h2 class="sec-title">第一步：你的报考资格</h2><div class="sec-sub">你是大专 + 自考本科。能按什么身份报，取决于「2028 年 9 月入学前能否拿到自考本科毕业证」以及专科毕业时间。</div></div><span class="pill warn">先核这一项</span></div>
+    <p class="body-p">下面选一个最接近你的情况，页面会给对应提醒。这不是法律意见；请以两校 2028 年招生简章和研招办答复为准。</p>
+    <div class="elig-opts">
+      <button type="button" class="opt${state.identity === 'grad' ? ' on' : ''}" onclick="setIdentity('grad')"><span class="opt-i">A</span><span class="opt-main"><b>我已经拿到自考本科毕业证</b><span>按本科毕业学历报考；报名时填本科学历。</span></span><span class="opt-c">${state.identity === 'grad' ? '✓' : ''}</span></button>
+      <button type="button" class="opt${state.identity === 'soon' ? ' on' : ''}" onclick="setIdentity('soon')"><span class="opt-i">B</span><span class="opt-main"><b>2028 年入学前能拿到自考本科毕业证</b><span>多数校按「届时可毕业本科生」接受；报名前务必确认拿证时间与报考点材料。</span></span><span class="opt-c">${state.identity === 'soon' ? '✓' : ''}</span></button>
+      <button type="button" class="opt${state.identity === 'college' ? ' on' : ''}" onclick="setIdentity('college')"><span class="opt-i">C</span><span class="opt-main"><b>只能以专科身份报考</b><span>按同等学力；东大 2027 要求报名前修完 10 门以上相关本科主干课，广工需加试。</span></span><span class="opt-c">${state.identity === 'college' ? '✓' : ''}</span></button>
+    </div>
+    ${state.identity ? `<div class="elig-out">${IDENTITY_TXT[state.identity]}<div class="elig-extra">另外：我们看到的 2027 两校 085802 目录备注里没有列出前置本科专业限制；这不等于 2028 年一定没有，仍请向研招办确认。同等学力的「专科毕业满 2 年」通常算到 2028 年 9 月入学时；请按你专科毕业证日期核对。</div></div>` : `<div class="elig-out muted">先选 A / B / C 中最接近的一项 →</div>`}
+    <div class="elig-links"><a class="btn ghost sm" href="https://yzw.gdut.edu.cn/" target="_blank" rel="noopener">广工研招网 ↗</a><a class="btn ghost sm" href="https://yz.neu.edu.cn/" target="_blank" rel="noopener">东大研招网 ↗</a><a class="btn ghost sm" href="https://yz.chsi.com.cn/" target="_blank" rel="noopener">研招网 ↗</a></div>
+    <div class="footnote">自考本科和专科身份不是「必须报相同专业」；085802 也没有要求必须是热动本科。但同等学力的加试、10 门主干课要求，以及自考应届生的拿证/确认材料，都是硬条件，请逐条核实。</div>
+  </section>`;
+
+  const decision = state.school === 'neu'
+    ? `<section class="decision-banner"><div class="db-kicker">当前主线 · 东大 826</div><div class="db-title">你把主线设成了东大 826；我的建议仍是先用 875 打底到 2027 年 5 月。</div><p>东大 003 机械学院 085802 统考约 20 人，2026 年录取最低 338、中位约 356，容错明显小于广工；826 的工程热力学部分与 875 重合，但传热学范围较浅。2027 年 5 月先用 875 小测 + 数学阶段测复核；到 9 月若 875 模拟稳定 120+、数学模拟 105+，且愿意把目标提到 385，再最终切书。进度仍按 875 记录；切换前不要同时刷两套题。</p></section>`
+    : `<section class="decision-banner"><div class="db-kicker">我的建议 · 2026.12</div><div class="db-title">主线广工 875，东大 826 只做备选。</div><p>不是在替你锁死志愿：先用 875 打底，2027 年 5 月和 9 月各复核一次。这样既保留 985 的可能，又不让“还没选学校”拖住眼前的学习。</p></section>`;
+
+  const schools = `<section class="route-sec" id="schools"><div class="sec-head"><div><div class="eyebrow2">SCHOOL SHORTLIST</div><h2 class="sec-title">两个值得认真看的 085802</h2><div class="sec-sub">同样考政治、英语二、数学二；差别在专业课和竞争强度。下面的每个数字都来自官方 2026 录取数据/2027 目录。</div></div></div>${schoolCard('gdut')}${schoolCard('neu')}
+    <details class="fold other-fold"><summary>东大 002 / 016 和广工卓越工程师学院，为什么不是首选</summary><div class="other-list">${OTHER_ROUTES.map(o => `<div class="other"><div class="other-main"><b>${o.name}</b><span>${o.exam} · ${o.plan} · ${o.line}</span><p>${o.reason}</p></div><span class="tag ${o.cls}">${o.verdict}</span></div>`).join('')}</div></details>
+  </section>`;
+
+  const phases = `<section class="route-sec" id="timeline"><div class="sec-head"><div><div class="eyebrow2">53 WEEKS · 6 PHASES</div><h2 class="sec-title">路线图：从 W1 到初试周</h2><div class="sec-sub">默认 W1 = 2026-12-14，初试 = 2027-12-18。每 1 周是一个可调整的小格；周配额只设总量，不规定每天。</div></div></div>
+    <div class="phase-grid">${PHASES.map(p => { const on = W >= p.w1 && W <= p.w2; const done = W > p.w2; return `<div class="phase-card${on ? ' now' : done ? ' done' : ''}"><div class="phase-top"><span class="pkey">${p.key}</span><span class="pname">${p.name}</span>${on ? '<span class="tag ok">现在</span>' : done ? '<span class="tag neutral">已过</span>' : ''}</div><div class="phase-range">W${p.w1}–W${p.w2} · ${fmtRange(weekStart(p.w1), weekEnd(p.w2))}</div><div class="phase-title">${p.title}</div><p>${p.desc}</p></div>`; }).join('')}</div>
+    <details class="fold timeline-fold"><summary>展开 53 周逐周路线（含新开单元与模考安排）</summary><div class="fold-body">${PHASES.map(p => `<details class="pblock"${W >= p.w1 && W <= p.w2 ? ' open' : ''}><summary><span><b>${p.key} ${p.name}</b> · W${p.w1}–W${p.w2} · ${fmtRange(weekStart(p.w1), weekEnd(p.w2))}</span><span class="pcount">${p.w2 - p.w1 + 1} 周</span></summary>${Array.from({ length: p.w2 - p.w1 + 1 }, (_, i) => p.w1 + i).map(w => { const nw = newUnits(w); return `<div class="wrow${w === W ? ' now' : ''}"><div class="wk">W${pad2(w)}</div><div class="wd"><b>${esc(weekTitle(w))}</b><span>${fmtRange(weekStart(w), weekEnd(w))}${WEEK_NOTES[w] ? ' · ' + esc(WEEK_NOTES[w]) : nw.length ? ' · 新开：' + esc(nw.map(u => u.code + ' ' + u.name).join('、')) : ''}</span></div></div>`; }).join('')}</details>`).join('')}</div></details>
+  </section>`;
+
+  const deadlines = `<section class="route-sec" id="deadlines"><div class="sec-head"><div><div class="eyebrow2">KEY DATES</div><h2 class="sec-title">关键节点清单</h2><div class="sec-sub">勾选后会保存在本机。这些是硬节点，比每日打卡更重要。</div></div><span class="mini-count">${CHECKS.filter(c => state.checks[c[0]]).length}/${CHECKS.length}</span></div>
+    <div class="card checks-card">${CHECKS.map(([k, t, d]) => `<button type="button" class="chk-row${state.checks[k] ? ' on' : ''}" onclick="toggleCheck('${k}')"><span class="chk-box">${state.checks[k] ? '✓' : ''}</span><span class="chk-main"><b>${t}</b><span>${d}</span></span><span class="chk-hint">${state.checks[k] ? '已完成' : '点我勾选'}</span></button>`).join('')}</div></section>`;
+
+  const methods = `<section class="route-sec" id="method"><div class="sec-head"><div><div class="eyebrow2">HOW TO MAKE IT WORK</div><h2 class="sec-title">怎么用这套东西，才不会被它绑住</h2><div class="sec-sub">进度条只回答一个问题：我离“能上战场”还差多少。它不是老板，也不是审判。</div></div></div>
+    <div class="card methods-card">${METHOD_NOTES.map(m => `<div class="method"><b>${m.title}</b><p>${m.text}</p></div>`).join('')}</div>
+    <details class="fold"><summary>常见问题：时间不够、休息日、路线犹豫、报名身份</summary><div class="fold-body">${FAQ.map(f => `<div class="faq"><b>${f.q}</b><p>${f.a}</p></div>`).join('')}</div></details>
+  </section>`;
+
+  return head + identity + decision + schools + phases + deadlines + methods + `<p class="disclaimer">数据来源：广东工业大学研究生招生网 2026 年复试线/复试名单/拟录取名单与 2027 年硕士招生专业目录；东北大学研究生招生网 2026 年复试基本要求/复试名单/拟录取名单与 2027 年招生专业目录及自命题大纲；研招网 2027 硕士目录。均为 2026-12-16 前后可公开查到的信息，仅作规划参考。</p>`;
+}
+
+/* ---------------- 学习记录 ---------------- */
+function statCard(value, unit, label) {
+  return `<div class="stat"><b>${value}${unit ? `<small>${unit}</small>` : ''}</b><span>${label}</span></div>`;
+}
+function calPager(dir) {
+  if (!UI.cal) return;
+  let y = UI.cal.y, m = UI.cal.m + dir;
+  if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+  UI.cal = { y, m };
+  render();
+}
+function renderCalendar() {
+  if (!UI.cal) { const t = todayStr(); UI.cal = { y: +t.slice(0, 4), m: +t.slice(5, 7) - 1 }; }
+  const y = UI.cal.y, m = UI.cal.m;
+  const first = y + '-' + pad2(m + 1) + '-01';
+  const firstDow = (dowIdx(first) + 6) % 7; // 周一为第一列
+  const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const today = todayStr();
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push('<div class="cal-cell blank"></div>');
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = y + '-' + pad2(m + 1) + '-' + pad2(d);
+    const l = state.logs[date] || null;
+    let cls = l ? (l.min === 0 ? 'rest' : l.min < 30 ? 'low' : l.min < 60 ? 'mid' : l.min < 180 ? 'normal' : 'full') : (date > today ? 'future' : 'none');
+    cells.push(`<button type="button" class="cal-cell ${cls}${date === today ? ' today' : ''}" onclick="dayClick('${date}')" aria-label="${fmtMD(date)}：${l ? (l.min === 0 ? '休息' : fmtMin(l.min) + (l.note ? '，' + esc(l.note) : '')) : '未记录'}"><span class="cd">${d}</span><span class="cm">${l ? (l.min === 0 ? '休' : fmtMin(l.min)) : ''}</span></button>`);
+  }
+  return `<section class="card" id="calendar">
+    <div class="sec-head"><div><div class="eyebrow2">CALENDAR</div><h2 class="sec-title">打卡日历</h2><div class="sec-sub">颜色代表当天投入；点任意一天可补记或修改。休息日也会被温柔地记下来。</div></div></div>
+    <div class="cal-head"><button type="button" class="cal-btn" onclick="calPager(-1)" aria-label="上个月">‹</button><b>${y} 年 ${m + 1} 月</b><button type="button" class="cal-btn" onclick="calPager(1)" aria-label="下个月">›</button></div>
+    <div class="cal-grid cal-dow">${['一', '二', '三', '四', '五', '六', '日'].map(d => `<span>${d}</span>`).join('')}</div>
+    <div class="cal-grid">${cells.join('')}</div>
+    <div class="cal-legend"><span><i class="lg rest"></i>休息</span><span><i class="lg low"></i>&lt;30m</span><span><i class="lg mid"></i>30–59m</span><span><i class="lg normal"></i>1–2.9h</span><span><i class="lg full"></i>3h+</span></div>
+  </section>`;
+}
+function mockBadge(total, schoolKey) {
+  const s = SCHOOLS[schoolKey || state.school], sum = s.targets.reduce((a, b) => a + b, 0);
+  if (total >= sum) return `<span class="tag ok">已达目标 ${sum}</span>`;
+  if (total >= s.gate) return `<span class="tag neutral">已过战场关 ${s.gate} · 冲 ${sum}</span>`;
+  return `<span class="tag bad">未到战场关 ${s.gate}</span>`;
+}
+function renderMocks() {
+  const list = state.mocks.slice().sort((a, b) => b.date.localeCompare(a.date) || b.ts - a.ts);
+  return `<section class="card" id="mocks">
+    <div class="sec-head"><div><div class="eyebrow2">MOCK EXAMS</div><h2 class="sec-title">全真模考</h2><div class="sec-sub">只记整套/半套计时成绩；目标是看趋势，不是给自己判刑。10 月前可每 2–3 周一次，10 月后每周一次。</div></div><button type="button" class="btn pri sm" onclick="openMockForm()">＋ 记一次模考</button></div>
+    ${list.length ? `<div class="mock-list">${list.map(m => `<div class="mock"><div class="mock-top"><span class="mock-date">${fmtMD(m.date)}${m.school ? ' · ' + SCHOOLS[m.school].short : ''}${m.paper ? ' · ' + esc(m.paper) : ''}</span>${mockBadge(m.total, m.school)}</div><div class="mock-body"><div class="mock-total">${m.total}<small>分</small></div><div class="mock-detail"><div class="mock-scores"><span class="ms">政治 ${m.score.pol}</span><span class="ms">英语二 ${m.score.eng}</span><span class="ms">数学二 ${m.score.math}</span><span class="ms">专业课 ${m.score.major}</span></div>${m.note ? `<div class="mock-note">${esc(m.note)}</div>` : ''}</div></div><button type="button" class="mock-del" onclick="deleteMock('${m.id}')">删除</button></div>`).join('')}</div>` : `<div class="empty-note"><b>还没有模考记录。</b><br>第一次不用等“准备好了”才做：先做一套近年的 875 真题，按考试时间限时，把分数如实记下来。基线不丢人，它是起点。</div>`}
+  </section>`;
+}
+function openMockForm() {
+  UI.mockOpen = true;
+  const d = todayStr();
+  const defSchool = state.school;
+  openSheet(`<div class="sheet-kicker">MOCK EXAM</div><h2 class="sheet-title">记一次模考</h2><p class="sheet-sub">填总分和四科分数；如果只做了专业课/数学，也可以先把总分按已得分记，备注里写“半套”。</p>
+    <div class="field-row"><div class="field"><label for="mock-date">日期</label><input id="mock-date" type="date" value="${d}"></div><div class="field"><label for="mock-school">按哪条路线评估</label><select id="mock-school"><option value="gdut"${defSchool === 'gdut' ? ' selected' : ''}>广工 875（目标 ${SCHOOLS.gdut.targets.reduce((a, b) => a + b, 0)} / 战场关 ${SCHOOLS.gdut.gate}）</option><option value="neu"${defSchool === 'neu' ? ' selected' : ''}>东大 826（目标 ${SCHOOLS.neu.targets.reduce((a, b) => a + b, 0)} / 战场关 ${SCHOOLS.neu.gate}）</option></select></div></div>
+    <div class="field"><label for="mock-paper">试卷名称（可选）</label><input id="mock-paper" type="text" maxlength="60" placeholder="例如：2026 年 875 真题；或模考①" autocomplete="off"></div>
+    <div class="score-grid"><div class="field"><label for="mk-pol">政治 <small>0–100</small></label><input id="mk-pol" type="number" min="0" max="100" inputmode="numeric" value="0"></div><div class="field"><label for="mk-eng">英语二 <small>0–100</small></label><input id="mk-eng" type="number" min="0" max="100" inputmode="numeric" value="0"></div><div class="field"><label for="mk-math">数学二 <small>0–150</small></label><input id="mk-math" type="number" min="0" max="150" inputmode="numeric" value="0"></div><div class="field"><label for="mk-major">专业课 <small>0–150</small></label><input id="mk-major" type="number" min="0" max="150" inputmode="numeric" value="0"></div></div>
+    <div class="field"><label for="mock-note">一句话复盘（可选）</label><input id="mock-note" type="text" maxlength="160" placeholder="例如：计算题单位错 3 处；时间不够，选择填空花了太久" autocomplete="off"></div>
+    <div class="sheet-actions"><button type="button" class="btn pri" onclick="saveMock()">保存模考</button><button type="button" class="btn ghost" onclick="closeSheet()">取消</button></div>
+    <div class="unit-note">诚实记录比分数好看重要。模考只用于调整下一步，不用来否定自己。</div>`);
+}
+function readScore(id, max) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const n = Number(el.value);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(max, Math.round(n)));
+}
+function saveMock() {
+  const dateEl = document.getElementById('mock-date');
+  const date = dateEl && validDate(dateEl.value) ? dateEl.value : todayStr();
+  const schoolEl = document.getElementById('mock-school');
+  const school = schoolEl && SCHOOLS[schoolEl.value] ? schoolEl.value : 'gdut';
+  const score = { pol: readScore('mk-pol', 100), eng: readScore('mk-eng', 100), math: readScore('mk-math', 150), major: readScore('mk-major', 150) };
+  const paperEl = document.getElementById('mock-paper'), noteEl = document.getElementById('mock-note');
+  const m = { id: 'm' + Date.now(), date, school, paper: (paperEl ? paperEl.value : '').trim().slice(0, 60), score, total: score.pol + score.eng + score.math + score.major, note: (noteEl ? noteEl.value : '').trim().slice(0, 160), ts: Date.now() };
+  state.mocks.push(m);
+  state.mocks.sort((a, b) => a.date.localeCompare(b.date));
+  save(); UI.mockOpen = false; closeSheet(); render();
+  toast(`模考已记录 · 总分 ${m.total}`);
+}
+function deleteMock(id) {
+  const m = state.mocks.find(x => x.id === id);
+  if (!m) return;
+  if (!window.confirm(`删除 ${fmtMD(m.date)} 的模考记录（总分 ${m.total}）？`)) return;
+  state.mocks = state.mocks.filter(x => x.id !== id);
+  save(); render(); toast('已删除该模考');
+}
+function renderRecentLogs() {
+  const dates = Object.keys(state.logs).filter(validDate).sort((a, b) => b.localeCompare(a)).slice(0, 10);
+  return `<section class="card" id="recent">
+    <div class="sec-head"><div><div class="eyebrow2">RECENT DAYS</div><h2 class="sec-title">最近记录</h2><div class="sec-sub">每一天都算数：20 分钟和 4 小时都只是“投入”，不是对你的评分。</div></div></div>
+    ${dates.length ? `<div class="recent-list">${dates.map(d => { const l = state.logs[d]; return `<button type="button" class="rec-row" onclick="openLog('${d}')"><div class="rec-date"><b>${fmtMD(d)}</b><span>周${DOW_CN[dowIdx(d)]}</span></div><div class="rec-main"><span class="rec-min${l.min === 0 ? ' rest' : ''}">${l.min === 0 ? '休息日' : fmtMin(l.min)}</span>${l.note ? `<span class="rec-note">${esc(l.note)}</span>` : '<span class="rec-note muted">没有写备注</span>'}</div><span class="rec-edit">修改</span></button>`; }).join('')}</div>` : `<div class="empty-note"><b>还没有记录。</b><br>今天就可以记第一笔，哪怕只有 20 分钟。没有“失败的一天”，只有还没被记录的一天。</div>`}
+  </section>`;
+}
+function renderRecords() {
+  const today = todayStr(), W = currentWeek();
+  const dates = Object.keys(state.logs).filter(validDate);
+  const total = dates.reduce((n, d) => n + state.logs[d].min, 0);
+  const studyDays = dates.filter(d => state.logs[d].min > 0).length;
+  const restDays = dates.filter(d => state.logs[d].min === 0).length;
+  let met = 0;
+  for (let w = 1; w <= W; w++) { const q = effQuota(w); if (weekMinutes(w) >= Math.round(q * 60 * 0.6)) met++; }
+  const stats = `<div class="stat-grid">${statCard((total / 60).toFixed(1), 'h', '累计投入')}${statCard(studyDays, '天', '有学习记录')}${statCard(met, `/${W}`, '达标周（≥60%）')}${statCard(state.mocks.length, '次', '全真模考')}</div>`;
+  const head = pageHead('RECORDS · LOCAL ONLY', '学习记录', `不追求完美打卡。累计 ${(total / 60).toFixed(1)} 小时，${studyDays} 天有学习记录${restDays ? `，${restDays} 天按计划休息` : ''}。所有数据只保存在这台设备。`);
+  const backup = `<section class="card" id="backup">
+    <div class="sec-head"><div><div class="eyebrow2">BACKUP</div><h2 class="sec-title">备份与迁移</h2><div class="sec-sub">换手机、清浏览器缓存前，先导出一份 JSON。导入会覆盖当前记录。</div></div></div>
+    <div class="backup-actions"><button type="button" class="btn pri" onclick="exportBackup()">导出备份 JSON</button><button type="button" class="btn ghost" onclick="triggerImport()">导入备份</button><input id="import-file" type="file" accept=".json,application/json" class="sr-only" onchange="handleImportFile(this)"></div>
+    <div class="footnote">备份包含：设置、打卡、知识地图进度、模考、资格与清单勾选。数据只属于你，不会上传到任何服务器。</div>
+  </section>`;
+  return head + stats + renderCalendar() + renderMocks() + renderRecentLogs() + backup + `<p class="disclaimer">本页面不联网、不登录、不埋点。清除浏览器站点数据、换浏览器或使用无痕模式会导致记录丢失，请定期导出备份。</p>`;
+}
+function exportBackup() {
+  const payload = { app: 'gk28', version: APP_VERSION, exportedAt: new Date().toISOString(), state };
+  try {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = '考研总控台-备份-' + todayStr() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('备份文件已生成，请保存到网盘或发给自己');
+  } catch (e) { toast('导出失败：请换一个浏览器再试'); }
+}
+function triggerImport() { const el = document.getElementById('import-file'); if (el) el.click(); }
+function handleImportFile(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const p = JSON.parse(String(reader.result));
+      const cand = p && p.state ? p.state : p;
+      if (!cand || typeof cand !== 'object' || !cand.logs || typeof cand.logs !== 'object') throw new Error('bad format');
+      const s = sanitizeState(cand);
+      if (!window.confirm(`导入备份会覆盖当前记录。将导入 ${Object.keys(s.logs).length} 条打卡、${Object.keys(s.bits).length} 个单元进度、${s.mocks.length} 次模考。继续吗？`)) return;
+      state = s; UI.energy = null; UI.cal = null;
+      save(); render(); toast('备份已导入，记录已恢复');
+    } catch (e) { toast('备份文件无法识别；请选择本页面导出的 JSON'); }
+    finally { inp.value = ''; }
+  };
+  reader.readAsText(f, 'utf-8');
+}
+
+/* ---------------- 设置 ---------------- */
+function openSettings() {
+  openSheet(`<div class="sheet-kicker">SETTINGS</div><h2 class="sheet-title">设置</h2><p class="sheet-sub">计划是为你服务的，不是反过来。所有数据只保存在这台设备的浏览器里。</p>
+    <div class="field"><label for="set-weekly">每周配额（小时）</label><input id="set-weekly" type="number" inputmode="numeric" min="6" max="60" step="1" value="${state.weekly}"><div class="field-hint">建议 16–24。默认 20h；这是“正常周”的目标，不是每天硬性时长。低于 16h，9/30 前的时间账会吃紧。</div><div class="presets">${[16, 18, 20, 22, 24].map(n => `<button type="button" class="quickbtn${state.weekly === n ? ' on' : ''}" onclick="setWeeklyPreset(${n})">${n}h</button>`).join('')}</div></div>
+    <div class="field"><label for="set-school">当前主线学校</label><select id="set-school"><option value="gdut"${state.school === 'gdut' ? ' selected' : ''}>广工 · 085802 动力工程（875 热工基础）</option><option value="neu"${state.school === 'neu' ? ' selected' : ''}>东大 · 085802 动力工程（826 热工学）</option></select><div class="field-hint">切换只改变“目标分/战场关”的对照；复习内容仍是同一套 875 打底。</div></div>
+    <div class="field-row"><div class="field"><label for="set-exam">初试日期</label><input id="set-exam" type="date" value="${state.exam}"></div><div class="field"><label for="set-gate">上战场关</label><input id="set-gate" type="date" value="${state.gate}"></div></div>
+    <div class="field-hint">默认按 2027-12-18（周六）初试、2027-09-30 为“能上战场”检查点；日期是按往年规律预估，官方通常每年 9 月公布。官方日期公布后改成实际日期；改日期不会改动 53 周路线。</div>
+    <div class="sheet-actions"><button type="button" class="btn pri" onclick="saveSettings()">保存设置</button><button type="button" class="btn ghost" onclick="closeSheet()">取消</button></div>
+    <div class="unit-note">换设备/清缓存前记得去“记录 → 备份与迁移”导出 JSON。</div>`);
+}
+function setWeeklyPreset(n) {
+  const el = document.getElementById('set-weekly');
+  if (el) el.value = n;
+  document.querySelectorAll('.presets .quickbtn').forEach(b => b.classList.toggle('on', b.textContent.trim() === n + 'h'));
+}
+function saveSettings() {
+  const wk = document.getElementById('set-weekly').value;
+  const exam = document.getElementById('set-exam').value;
+  const gate = document.getElementById('set-gate').value;
+  const school = document.getElementById('set-school').value;
+  const n = Number(wk);
+  if (!Number.isFinite(n) || n < 6 || n > 60 || Math.round(n) !== n) { toast('周配额请填 6–60 的整数小时'); return; }
+  if (!validDate(exam) || !validDate(gate)) { toast('请填写有效的日期'); return; }
+  if (exam <= todayStr()) { toast('初试日期必须晚于今天'); return; }
+  if (gate > exam) { toast('上战场关不能晚于初试日期'); return; }
+  if (gate < START_DATE) { toast('上战场关不能早于计划起点 2026-12-14'); return; }
+  state.weekly = n;
+  state.exam = exam; state.gate = gate;
+  if (SCHOOLS[school]) state.school = school;
+  if (state.override && state.override.week === currentWeek() && state.override.hours === n) state.override = null;
+  save(); closeSheet(); render(); toast('设置已保存');
+}
+
+/* ---------------- 渲染入口 ---------------- */
+function ensureUI() {
+  const t = todayStr();
+  if (!UI.cal || !Number.isFinite(UI.cal.y)) UI.cal = { y: +t.slice(0, 4), m: +t.slice(5, 7) - 1 };
+  if (UI.energy == null) {
+    const l = state.logs[t];
+    UI.energy = l ? energyForMinutes(l.min) : '2h';
+  }
+}
+function render() {
+  ensureUI();
+  const app = document.getElementById('app');
+  if (!app) return;
+  let html;
+  if (UI.tab === 'route') html = renderRoute();
+  else if (UI.tab === 'knowledge') html = renderKnowledge();
+  else if (UI.tab === 'records') html = renderRecords();
+  else html = renderHome();
+  if (!UI.storageOK) html = `<div class="warn-strip"><b>无法保存到本机</b>：浏览器可能处于无痕模式，或站点存储被禁用。本次记录关闭页面后会丢失；请换普通浏览器/允许站点数据。</div>` + html;
+  app.innerHTML = html;
+  document.querySelectorAll('.tabbtn').forEach(b => {
+    const on = b.dataset.tab === UI.tab;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  const sub = document.getElementById('top-sub');
+  if (sub) sub.textContent = `W${currentWeek()} · ${fmtMD(todayStr())} 周${DOW_CN[dowIdx(todayStr())]}`;
+}
+function setTab(tab) {
+  if (!['home', 'route', 'knowledge', 'records'].includes(tab)) return;
+  if (UI.sheet) closeSheet();
+  const old = UI.tab;
+  UI.tab = tab;
+  if (tab === 'home') { UI.kOnly = false; }
+  if (tab !== 'knowledge') { UI.kFilter = 'all'; UI.kOnly = false; }
+  if (tab === 'records' && old !== 'records') { UI.cal = null; }
+  render();
+  window.scrollTo(0, 0);
+}
+function onboardToggle(key) {
+  if (!ONBOARD.some(o => o.key === key)) return;
+  if (state.onboard[key]) delete state.onboard[key]; else state.onboard[key] = true;
+  save(); render();
+}
+function onboardGo(key) {
+  if (key === 'quota') { openSettings(); return; }
+  if (key === 'eligibility') { setTab('route'); return; }
+  if (key === 'baseline') { window.open('../heat/index.html#/papers', '_blank', 'noopener'); return; }
+}
+function init() {
+  UI.storageOK = storageProbe();
+  state = freshState();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = sanitizeState(JSON.parse(raw));
+  } catch (e) { state = freshState(); }
+  ensureUI();
+  render();
+  try {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('../sw.js').catch(() => {});
+    }
+  } catch (e) {}
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && UI.sheet) { e.preventDefault(); closeSheet(); }
+  });
+}
+init();
+
+</script>
+</body>
+</html>
