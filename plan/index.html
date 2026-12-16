@@ -115,6 +115,17 @@ h1, h2, h3, p { margin: 0; }
 .empty-note { font-size: 11.5px; line-height: 1.75; color: var(--ink2); background: #faf6ee; border: 1px dashed #e4d8c4; border-radius: 14px; padding: 13px 14px; }
 .empty-note b { color: var(--ink); font-size: 12.5px; }
 .warn-strip { background: #fbeee6; border: 1px solid #efcfb8; color: #7d4325; border-radius: 14px; padding: 11px 13px; font-size: 11.5px; line-height: 1.65; margin-bottom: 12px; }
+.time-ledger { border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; margin-bottom: 12px; background: var(--card); box-shadow: var(--shadow); font-size: 11.5px; line-height: 1.7; color: var(--ink2); }
+.time-ledger.warn { background: #fbf4e7; border-color: #e8d3ad; }
+.time-ledger.bad { background: #fbeee6; border-color: #efcfb8; color: #733d25; }
+.time-ledger.ok { background: #eef4ee; border-color: #cfdfd1; color: #315242; }
+.time-ledger .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 4px; }
+.time-ledger .tl-kicker { font-size: 9px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; opacity: .72; }
+.time-ledger b { color: inherit; font-size: 13px; }
+.time-ledger p { margin: 0; }
+.time-ledger .tl-foot { margin-top: 6px; padding-top: 6px; border-top: 1px dashed currentColor; border-top-color: rgba(80, 90, 90, .22); font-size: 10px; opacity: .78; }
+.card.calibrate { border-left: 3px solid var(--gold); }
+.card.calibrate .body-p + .body-p { margin-top: 6px; }
 
 /* ---------------- Hero ---------------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 28px; padding: 24px 22px 17px; color: #f7f2e7; background: linear-gradient(140deg, #16283b 0%, #203a53 48%, #2a4a63 100%); box-shadow: var(--shadow-lg); }
@@ -680,8 +691,8 @@ const UNIT_ROWS = [
   ['ma-g2', 'math', 'G2', '一元函数积分学', 40, 7, 10, '不定积分、定积分与反常积分；先背熟基本积分表，再练换元与分部。', null],
   ['ma-g3', 'math', 'G3', '多元函数微积分', 44, 11, 14, '偏导、全微分、二重积分、极值；数二重点，先把计算练稳。', null],
   ['ma-g4', 'math', 'G4', '常微分方程', 24, 15, 17, '一阶可分离/一阶线性、二阶常系数；先识别题型，再动笔硬算。', null],
-  ['ma-g5', 'math', 'G5', '无穷级数', 20, 18, 19, '数项级数敛散、幂级数收敛域；先记清每个判别法的适用条件。', null],
-  ['ma-g6', 'math', 'G6', '向量代数与空间解析几何', 22, 20, 21, '向量、平面与直线、曲面；公式多但题型固定，画图辅助理解。', null],
+  ['ma-g5', 'math', 'G5', '高数综合回炉（极限·导数·积分）', 20, 18, 19, '数二不考无穷级数、空间解析几何。这两周用来打通三大计算：每类做 8–10 道混合题，并整理一页错因。', null],
+  ['ma-g6', 'math', 'G6', '高数综合回炉（多元·微分方程）', 22, 20, 21, '不学三重积分、曲线曲面积分。把偏导、二重积分、微分方程串成混合小测；卡住就回到 G3、G4 的对应例题。', null],
   // ---------------- 数学二 · 线代 ----------------
   ['ma-d', 'math', 'D', '行列式', 14, 22, 23, '先抓性质与化零降阶，抽象行列式放最后；每天动手算，不只看视频。', '../lin/index.html#/lesson/D1'],
   ['ma-m', 'math', 'M', '矩阵', 24, 24, 26, '矩阵乘法、逆、伴随、秩；把「行乘列」练成条件反射，再学抽象结论。', '../lin/index.html#/lesson/M1'],
@@ -693,16 +704,16 @@ const UNIT_ROWS = [
 
   // ---------------- 英语二 ----------------
   ['en-e0', 'eng', 'E0', '词汇启动与学习习惯', 8, 1, 3, '先把每天 20 分钟的词汇习惯立起来；记忆方法比一次背多少重要。', null],
-  ['en-e1', 'eng', 'E1', '核心词汇一轮（约 2500）', 32, 3, 17, '核心词多轮滚动；每天新词 + 旧词复习，不追求一次背完。', null],
+  ['en-e1', 'eng', 'E1', '核心词汇一轮（高频约 2500）', 32, 3, 17, '约 2500 个高频词是起步核心，不是全部考纲词；每天新词 + 旧词复习，再靠真题语境扩展。', null],
   ['en-e2', 'eng', 'E2', '基础语法与简单句', 24, 4, 9, '词性、句子成分、时态语态、简单句；为长难句拆解打地基。', null],
   ['en-e3', 'eng', 'E3', '长难句拆解', 16, 10, 14, '每天 1–2 句：先找主谓，再切从句和非谓语。', null],
   ['en-e4', 'eng', 'E4', '阅读：细节题与定位', 28, 15, 22, '细节题、定位词、同义替换；阅读不是靠翻译全文。', null],
   ['en-e5', 'eng', 'E5', '阅读：主旨、态度与推理', 22, 23, 30, '主旨、态度、推理、词义猜测；做完必须回原文找出处。', null],
-  ['en-e6', 'eng', 'E6', '新题型（七选五 / 小标题）', 8, 27, 30, '先看选项关键词和段落首尾句，练「结构匹配」而不是逐字读。', null],
+  ['en-e6', 'eng', 'E6', '新题型（多项对应 / 小标题对应）', 8, 27, 30, '英语二常考多项对应、小标题对应；先看选项关键词和段落首尾句，练「定位与同义替换」。七选五是英语一题型。', null],
   ['en-e7', 'eng', 'E7', '完形填空', 10, 29, 34, '先通读抓主旨，再补逻辑与固定搭配；控制在 15 分钟内。', null],
   ['en-e8', 'eng', 'E8', '翻译（英译汉）', 12, 33, 37, '先直译主干，再调语序；对照参考译文改，积累高频译法。', null],
   ['en-e9', 'eng', 'E9', '小作文：书信与通知', 16, 36, 40, '背格式和常用句，每周亲手写 1 篇并改错；不要只背模板。', null],
-  ['en-e10', 'eng', 'E10', '大作文与套卷复盘', 12, 38, 42, '图表/漫画描述 + 原因/建议；固定自己的开头结尾，每周写 1 篇。', null],
+  ['en-e10', 'eng', 'E10', '短文写作与套卷复盘', 12, 38, 42, '英语二短文约 150 词、15 分；近年常用图表，但信息形式也可能是图画/文字。练图表描述 + 原因/建议，并准备图画类描述句；每周亲手写 1 篇。', null],
 
   // ---------------- 875 热工基础（广工） ----------------
   ['h-m1', 'major', 'M1', '基本概念·系统·压力测量', 7, 1, 2, '先把系统、状态、平衡、压力这些词说清楚；这是整门课的「语言」。', '../heat/index.html#/lect/M1'],
@@ -759,7 +770,7 @@ const WEEK_NOTES = {
   1: '只做三件事：核资格、定路线、启动第一个最小习惯。',
   2: '把周配额跑顺；宁可少排，不要断线。',
   3: '启动关：检查资格、测一次基线；做完 G0 / E0 / M1–M2 就值得庆祝。',
-  8: '春节周：允许降档到 8–10h，只保留数学与英语的最小连续。',
+  8: '春节周：允许降档到 8–10h，只保留数学与英语的最小连续，把整周当恢复周。',
   21: '5/9 路线复核日：用一次 875 小测和 数学阶段测，决定是否保留东大备选。',
   43: '全真模考①：按考试时间做一套 875 + 数学；晚上只复盘，不改分。',
   44: '错题回炉：数学错题 + 875 计算模板各 1 小时；政治背诵 30 分钟。',
@@ -771,7 +782,7 @@ const WEEK_NOTES = {
   50: '模考收官：只看错题本与公式；不再开新题。',
   51: '保温：875 公式/简答、英语作文模板、政治背诵；轻量数学。',
   52: '保温：轻量模考/错题；作息对齐考试时间（上午数学、下午英语）。',
-  53: '初试周：12/18–19 上考场。周四后只做轻量回顾，早睡。'
+  53: '初试周：按预估 12/18 上考场（2028 官方日期尚未公布，务必以研招网为准）。周四后只做轻量回顾，早睡。'
 };
 
 const SCHOOLS = {
@@ -785,8 +796,8 @@ const SCHOOLS = {
     lineNote: '2026 年该专业未列入校自主划线，复试按国家 A 类线 264 分；最终录取最低 288，中位数 336。',
     evidence: '2026 年材料与能源学院 085802：复试 72 人，统考录取 48 人，全部为一志愿录取；录取者单科中位数约为 政治 69 / 英语 77 / 数学 98.5 / 875 97.5。',
     verify: '2027 年目录：材料与能源学院 085802 统考计划 40 人（不含推免）；卓越工程师学院新增 085802，统考约 10 人。最终名额以 2027 年 9 月官方目录为准。',
-    why: '为什么做主攻：875 考「工程热力学 + 传热学」，和你已经在准备的 875 完全一致；2026 统考录 48 人、中位数 336，容错比东大 003 大；不考 408、控制或其他完全不同的专业课。',
-    risks: '风险：2026 最低 288 是小概率样本，不能按最低分准备；在职如果 9 月前还没完成一轮，中位数 336 也可能够不到。目标分定 350，比中位数多 14 分留余量。',
+    why: '为什么暂定主攻：875 考「工程热力学 + 传热学」，和现有 875 学习资料一致；2026 统考录 48 人、中位数 336，容错比东大 003 大；不考 408、控制或其他完全不同的专业课。这是执行主线，不是替你锁死志愿。',
+    risks: '2026 最低 288 是小概率样本，不能按最低分准备；在职如果 9 月前还没完成一轮，中位数 336 也可能够不到。目标分定 350，比中位数多 14 分留余量。',
     books: '官方参考：《传热学》第 5 版（杨世铭、陶文铨）；《工程热力学》第 5 版（沈维道、童钧耕）；《工程热力学学习辅导与习题解答》（童钧耕）。'
   },
   neu: {
@@ -821,23 +832,23 @@ const ENERGY_OPTIONS = [
 
 const ONBOARD = [
   { key: 'eligibility', title: '资格核验：确认你能以什么身份报考', desc: '自考本科能否在 2028 年入学前拿证？专科毕业是否满 2 年？点开路线页看三种情况。', action: '去做', target: 'route' },
-  { key: 'quota', title: '把周配额设成你真能守住的数', desc: '默认 20h。低于 16h 要调整路线；低于 12h 建议认真考虑把目标推迟到 2029。', action: '去设置', target: 'settings' },
+  { key: 'quota', title: '把周配额设成你真能守住的数', desc: '默认 20h 是“全量版”的起点，不是每天硬性时长。先按真实情况设；低于 16h 时，系统会直接显示时间账，帮你决定是加时、压缩范围还是调整年份。', action: '去设置', target: 'settings' },
   { key: 'baseline', title: '做一次摸底：最近一年 875 真题 + 英语阅读 1 篇', desc: '不用打分评价自己，只标出「会 / 不会 / 蒙对」；基线是为了看清起点。', action: '看 875 真题', target: 'papers' }
 ];
 
 const METHOD_NOTES = [
   { title: '① 只盯「已掌握」，不盯「看了多久」', text: '每个单元有 3 个动作：学（看课/看讲义）→ 练（独立做题/写）→ 测（闭卷/限时/复述）。三个都完成才算「已掌握」。看视频 2 小时不等于会；能独立做出来才算。' },
   { title: '② 时间不确定：用「周配额」而不是「每日固定时长」', text: '每周只设一个总数（默认 20h），哪天学、学多久由你排。某天只有 20 分钟就选微光模式；整天有事就选断电模式。周内可以挪，不用补昨天的债。' },
-  { title: '③ 60% 是底线：状态一般也能过', text: '每周完成「周配额 × 60%」就算这周没掉线；连续两周低于 50% 才需要降配额或改路线。临时坐班/聚会可在本周降档，只影响这一周，不改长期目标。' },
+  { title: '③ 60% 是「应急底线」，不是达标线', text: '每周完成「周配额 × 60%」只能说明这周没断线、进度在滚动，不等于完成了全量计划。偶发加班用本周临时降档；若连续 4 周都低于正常配额的 80%，就别再靠“下周补回来”，要正式减项、把周配额调到真实可执行的数并重算时间账，或改年份。' },
   { title: '④ 先保「不断线」，再谈「学多少」', text: '最怕的不是今天只学 20 分钟，而是「今天没完成 → 内疚 → 明天也不想开始」。20 分钟也是有效天；休息日按计划休，不算欠债。' },
   { title: '⑤ 到 9/30 是「能上战场」，不是「全都学完就稳了」', text: '上战场关 = 知识覆盖达标 + 一次 875 真题达到目标分 + 数学真题达到目标分。政治可以在 10–12 月继续提分；如果 9/30 知识覆盖差很多，优先补 875 和数学，不要平均用力。' }
 ];
 
 const FAQ = [
-  { q: '现在到 9/30 只有约 41 周，20h/周真的够吗？', a: '按这份计划：57 个单元、约 810h；41.1 周 × 20h ≈ 823h，刚好覆盖，余量很薄。所以这份计划不适合长期低于 20h/周；如果只能稳定 12–16h，需要延长到 2029，或把目标降到更稳的院校/减少项目。' },
+  { q: '现在到 9/30 只有约 41 周，20h/周真的够吗？', a: '这份全量计划把 57 个单元排在 W1–W42（到 2027-09-05），约 810h。42 周 × 20h = 840h，只多 30h（约 3.7%），还不含额外模考、休息和进度落后。所以 20h 是“几乎不能掉链子”的下限，不是宽裕值。18h/周只有 756h，会差约 54h；16h/周只有 672h，会差约 138h。若平均只能 16h，可以把全量学完拖到考前，但会挤掉 10–12 月的全真模考和回炉，风险明显更高；若长期只有 12h 左右，按这两所学校 2028 上岸的把握偏低，建议认真考虑 2029 或换更稳妥的目标。' },
   { q: '工作日不确定，可以只周末学吗？', a: '可以。周配额是「一周总数」，不要求每天平均。但基础薄弱 + 四科，建议每周至少碰数学和英语各 3 次；纯周末集中学会让遗忘很快。哪怕工作日只做 20 分钟词汇，也比完全断线好。' },
   { q: '偶尔完全休息，要不要补？', a: '不用补。选「断电模式」记一条休息日，然后按新的一天继续。计划里每 6 周左右留了轻量周/缓冲；真正要警惕的是连续两周偏离，而不是单个休息日。' },
-  { q: '专业课到底选东大还是广工？', a: '现在（2026 年 12 月）不必锁死，但主线放在广工 875。理由：875 是已确定在学的专业课；2026 广工录取中位 336、东大 003 中位约 356 且统考约 20 人；东大 826 与 875 重合但 985 风险更高。到 2027 年 5 月 9 日和 9 月各复核一次。' },
+  { q: '专业课到底选东大还是广工？', a: '现在（2026 年 12 月）不必锁死，但执行主线先放在广工 875，这是暂定建议，不是说你已经选定了。理由：2026 广工录取中位 336、东大 003 中位约 356 且统考约 20 人；875 与东大 826 的热力学有较大重合，先学能保留切换空间。到 2027 年 5 月 9 日和 9 月各复核一次；若始终没有确定，最迟 2027 年 6 月前用一次 875 小测和数学阶段测做决定，别同时刷两套专业课。' },
   { q: '自考本科身份 / 专科同等学力，报名要注意什么？', a: '分三种情况：已拿到自考本科毕业证 → 按本科毕业报考；2028 年入学前能自考本科毕业 → 多数校按「届时可毕业本科生」接受，但必须确认拿证时间、报考点确认材料和入学前能否拿到原件；只能以专科身份 → 按同等学力，东大 2027 简章要求报名前修完 10 门以上相关本科主干课，广工需加试。最终以你报名当年的招生简章和两校研招办答复为准。' }
 ];
 
@@ -1174,6 +1185,7 @@ function renderHome() {
   const today = todayStr(), W = currentWeek(), phase = phaseForWeek(W);
   const exam = state.exam, gate = state.gate;
   const dExam = diffDays(today, exam), dGate = diffDays(today, gate);
+  const examIsEstimate = state.exam === DEFAULT_EXAM;
   const st = overallStats(), pct = Math.round(st.pct);
   const totalMin = totalMinutes();
   const school = SCHOOLS[state.school];
@@ -1185,7 +1197,7 @@ function renderHome() {
       <div class="hero-main">
         <div class="eyebrow"><span class="dot"></span>2028 考研 · 在职备考总控台</div>
         <div class="count-line"><span class="count">${dExam > 0 ? dExam : 0}</span><span class="count-unit">${dExam > 0 ? '天后初试' : (dExam === 0 ? '今天初试' : '初试已结束')}</span></div>
-        <div class="hero-sub"><span>${fmtMD(exam)} 周${DOW_CN[dowIdx(exam)]}</span><span class="sep">·</span><span>${school.short} 主线</span><span class="sep">·</span><span>${phase.key} ${phase.name}</span></div>
+        <div class="hero-sub"><span>${fmtMD(exam)} 周${DOW_CN[dowIdx(exam)]}${examIsEstimate ? '（预估）' : ''}</span><span class="sep">·</span><span>${school.short} 主线</span><span class="sep">·</span><span>${phase.key} ${phase.name}</span></div>
         <div class="gate-pill"><span class="gp-dot"></span><span>上战场关 ${fmtMD(gate)}</span><span class="sep">·</span><span>${dGate > 0 ? '还有 ' + dGate + ' 天' : (dGate === 0 ? '就是今天' : '已过 ' + Math.abs(dGate) + ' 天')}</span></div>
       </div>
       <div class="ring" style="--p:${pct}" role="img" aria-label="知识准备度 ${pct}%">
@@ -1199,11 +1211,30 @@ function renderHome() {
     </div>
   </section>`;
 
-  // 配额低于 16h 或主线选东大时的提醒：把代价和口径说清楚，不制造焦虑。
-  const capacity = state.weekly * TOTAL_WEEKS;
-  const timeNotice = state.weekly < 16
-    ? `<div class="warn-strip"><b>时间账提醒：</b>按每周 ${state.weekly}h × ${TOTAL_WEEKS} 周 ≈ ${capacity}h，和 ${st.total}h 知识当量相比，缺口约 ${Math.max(0, st.total - capacity)}h，还没算休息和模考。建议把正常周提到 16–20h；暂时做不到的话，接受部分单元顺延，或把初试目标往后放一届。底线 60% 只用于应急周，不要长期靠它。</div>`
-    : '';
+  // 时间账：按“剩余知识当量 / 到 W42 的剩余可用时长”动态计算，不制造虚假的宽裕感。
+  const finishWeek = Math.max(...UNITS.map(u => u.w2));
+  const weeksToFinish = W <= finishWeek ? finishWeek - W + 1 : 0;
+  let capacityMin = 0;
+  for (let w = W; w <= finishWeek; w++) capacityMin += effQuota(w) * 60;
+  const capH = capacityMin / 60, needH = st.remaining, marginH = capH - needH;
+  let ledgerCls = 'ok', ledgerTitle = '', ledgerText = '';
+  if (needH <= 0.5) {
+    ledgerTitle = '全量知识单元已完成';
+    ledgerText = '接下来用真题、限时模考和错题回炉维持手感；进度条归零不等于可以停练。';
+  } else if (!weeksToFinish) {
+    ledgerCls = 'bad'; ledgerTitle = `全量排期已结束，还剩约 ${Math.ceil(needH)}h 未完成`;
+    ledgerText = '别一次补完。先把未掌握单元按“数学 / 英语 / 875 核心”排序，转成每周 2–3 个可完成的回炉块；政治用冲刺资料单独安排。';
+  } else if (marginH < 0) {
+    ledgerCls = 'bad'; ledgerTitle = `按当前配额，到 W${finishWeek} 还差约 ${Math.ceil(-marginH)}h`;
+    ledgerText = `从 W${W} 到 W${finishWeek} 共 ${weeksToFinish} 周，可用约 ${Math.round(capH)}h；待完成约 ${Math.ceil(needH)}h。缺口不是靠熬夜能长期解决的：可以先把正常周提高约 ${Math.ceil(-marginH / weeksToFinish)}h，或减少非核心单元。若接下来 4 周都低于 16h/周，请认真评估 2029 或更稳妥的院校；别用“60% 底线”假装全量计划还在正轨。`;
+  } else if (marginH < needH * 0.10) {
+    ledgerTitle = `余量只有约 ${Math.round(marginH)}h，容错很薄`;
+    ledgerText = `从 W${W} 到 W${finishWeek} 共 ${weeksToFinish} 周，按 ${state.weekly}h/周可用约 ${Math.round(capH)}h；待完成约 ${Math.ceil(needH)}h。这是“全量版”，还没算额外模考、休息和进度落后。20h/周不是宽裕值；先把正常周稳定跑起来，再谈加量。`;
+  } else {
+    ledgerTitle = `时间账有约 ${Math.round(marginH)}h 缓冲`;
+    ledgerText = `从 W${W} 到 W${finishWeek} 共 ${weeksToFinish} 周，可用约 ${Math.round(capH)}h；待完成约 ${Math.ceil(needH)}h。仍建议每周留出复盘和休息，别把缓冲填满。`;
+  }
+  const timeLedger = `<div class="time-ledger ${ledgerCls}" role="status"><div class="tl-head"><span class="tl-kicker">TIME LEDGER · 全量版</span><b>${ledgerTitle}</b></div><p>${ledgerText}</p><div class="tl-foot">知识单元排到 W${finishWeek}（${fmtMD(weekEnd(finishWeek))}）；9/30 是能力检查点，官方初试日期以研招网为准。</div></div>`;
   const schoolNotice = state.school === 'neu'
     ? `<div class="warn-strip"><b>当前主线是东大 826：</b>知识地图与本周主线仍按 875 打底，因为 826 的工程热力学部分与 875 高度重合，且你已有 875 的 22 个模块。2027 年 5 月和 9 月复核后再决定是否切书；切换前不要同时刷两套题，进度先记在 875 上。</div>`
     : '';
@@ -1315,7 +1346,7 @@ function renderHome() {
   let loadNote;
   if (!active.length) loadNote = '本周不排新知识单元；这里的 0h 只指新知识，时间留给全真模考、错题回炉和背诵。';
   else if (W === 8) loadNote = '春节周：上面是全量清单，实际允许降档到 8–10h，只保数学和英语；875 顺延到节后，不算欠债。';
-  else if (loadH > quotaH + 0.05) loadNote = `本周建议当量约 ${loadH.toFixed(1)}h，高于你的配额 ${quotaH}h：先保新开单元和数学，其余顺延到轻周，不用熬夜补。`;
+  else if (loadH > quotaH + 0.05) loadNote = `本周建议当量约 ${loadH.toFixed(1)}h，高于配额 ${quotaH}h：这周排得满，先保新开单元、数学和 875 核心；做不完的留在知识地图，不用熬夜补，也别假装时间账没变。`;
   else loadNote = `本周建议当量约 ${loadH.toFixed(1)}h，配额 ${quotaH}h；余量留给错题、复盘和行政杂事。`;
   const mainline = `<section class="card" id="mainline">
     <div class="sec-head"><div><div class="eyebrow2">THIS WEEK'S MAIN LINE</div><h2 class="sec-title">本周主线</h2><div class="sec-sub">${phase.name} · ${phase.short}${note ? '<br>' + esc(note) : ''}</div></div><span class="week-tag">W${W}</span></div>
@@ -1325,7 +1356,7 @@ function renderHome() {
     <div class="footnote">“本周主线”按周均摊，不按天排；没做完不会自动消失，会留在知识地图里等你回补。${loadNote}</div>
   </section>`;
 
-  return hero + schoolNotice + timeNotice + ob + weekCard + todayCard + progress + mainline + `<p class="disclaimer">所有记录只保存在这台设备的浏览器本地，不上传服务器。院校数据、分数线与考试科目为 2026 年 12 月整理，仅供规划参考；最终以两校研究生院、研招网和你报名当年的招生简章为准。</p>`;
+  return hero + timeLedger + schoolNotice + ob + weekCard + todayCard + progress + mainline + `<p class="disclaimer">所有记录只保存在这台设备的浏览器本地，不上传服务器。院校数据、分数线与考试科目为 2026 年 12 月整理；2027-12-18 初试为预估日期。最终以两校研究生院、研招网和你报名当年的招生简章为准。</p>`;
 }
 
 /* ---------------- 交互：今天 / 打卡 / 周配额 ---------------- */
@@ -1348,7 +1379,7 @@ function openOverride() {
     <div class="override-now"><span>长期配额</span><b>${state.weekly}h</b><span>本周当前</span><b>${cur}h</b></div>
     <div class="pick-grid">${presets.map(n => `<button type="button" class="pickbtn${n === cur ? ' on' : ''}" onclick="setOverride(${n})">${n}h</button>`).join('')}</div>
     <div class="sheet-actions"><button type="button" class="btn ghost" onclick="setOverride(null)">恢复长期配额（${state.weekly}h）</button><button type="button" class="btn ghost" onclick="closeSheet()">取消</button></div>
-    <div class="unit-note">降档不是失败：只做底线（60%）也算这周达标；低于 12h 的周，建议只保数学和英语不断线。</div>`);
+    <div class="unit-note">降档不是失败：60% 只表示这周没掉线，不等于全量进度；低于 12h 的周，只保数学、英语和 875 的最小连续，别补债。</div>`);
 }
 function setOverride(n) {
   const W = currentWeek();
@@ -1447,7 +1478,7 @@ function renderKnowledge() {
       </section>`;
     }).join('');
   }
-  return head + summary + filtersHtml + body + `<p class="disclaimer">“当量学时”是按 20h/周、到 2027-09-30 估算的建议投入，不是硬性打卡时长。完成一个单元 ≠ 一定考到分；请用真题正确率检验。</p>`;
+  return head + summary + filtersHtml + body + `<p class="disclaimer">“当量学时”是约 810h 的参考投入，按“学 + 练 + 测”折算，不是硬性打卡时长。完成一个单元 ≠ 一定考到分；请用真题正确率和限时模考检验。</p>`;
 }
 function openUnit(id) {
   const u = unitById(id);
@@ -1676,14 +1707,43 @@ function renderRecords() {
   const restDays = dates.filter(d => state.logs[d].min === 0).length;
   let met = 0;
   for (let w = 1; w <= W; w++) { const q = effQuota(w); if (weekMinutes(w) >= Math.round(q * 60 * 0.6)) met++; }
-  const stats = `<div class="stat-grid">${statCard((total / 60).toFixed(1), 'h', '累计投入')}${statCard(studyDays, '天', '有学习记录')}${statCard(met, `/${W}`, '达标周（≥60%）')}${statCard(state.mocks.length, '次', '全真模考')}</div>`;
+  const stats = `<div class="stat-grid">${statCard((total / 60).toFixed(1), 'h', '累计投入')}${statCard(studyDays, '天', '有学习记录')}${statCard(met, `/${W}`, '未掉线周（≥60%）')}${statCard(state.mocks.length, '次', '全真模考')}</div>`;
+  // 4 周校准：只看已结束且有记录的正常周，避免把“没记”误判成“没学”。
+  let calibration = '';
+  if (W >= 5) {
+    const hrs = [];
+    for (let w = Math.max(1, W - 4); w <= W - 1; w++) {
+      if (logsInWeek(w).some(x => x.log)) hrs.push(weekMinutes(w) / 60);
+    }
+    if (hrs.length >= 2) {
+      const avg = hrs.reduce((a, b) => a + b, 0) / hrs.length;
+      const real = hrs.slice().sort((a, b) => a - b);
+      const median = real.length % 2 ? real[(real.length - 1) / 2] : (real[real.length / 2 - 1] + real[real.length / 2]) / 2;
+      let verdict, next;
+      if (avg >= state.weekly * 0.9) {
+        verdict = `近 ${hrs.length} 个有记录的完整周，平均 ${avg.toFixed(1)}h，接近配额 ${state.weekly}h。`;
+        next = '节奏基本在正轨。保持每周复盘一次错题，不要靠“下周突击”替代稳定周。';
+      } else if (avg >= state.weekly * 0.8) {
+        verdict = `近 ${hrs.length} 个有记录的完整周，平均 ${avg.toFixed(1)}h，略低于配额 ${state.weekly}h。`;
+        next = '先别提高目标。把最忙那一周做成“减量周”而不是掉线周，保住数学和英语的短时连续。';
+      } else {
+        verdict = `近 ${hrs.length} 个有记录的完整周，平均 ${avg.toFixed(1)}h（中位 ${median.toFixed(1)}h），明显低于配额 ${state.weekly}h。`;
+        next = avg < 16
+          ? '按“真实可持续时长”重新设定配额，再看时间账。若这确实是常态而不是临时加班，2028 全量路线风险高：请正式考虑 2029 或更稳妥的院校，而不是每天自责。'
+          : '把重点放在提高“稳定周”而不是完美日。可以下调配额并接受时间账的真实缺口，或每周增加一次固定长时段。';
+      }
+      calibration = `<section class="card calibrate"><div class="sec-head"><div><div class="eyebrow2">4-WEEK CALIBRATION</div><h2 class="sec-title">四周校准</h2><div class="sec-sub">只统计已结束且有记录的周；空白天不当作 0 小时。校准看可持续速度，不看单日表现。</div></div></div><p class="body-p">${verdict}</p><p class="body-p"><b>下一步：</b>${next}</p></section>`;
+    } else {
+      calibration = `<section class="card calibrate"><div class="sec-head"><div><div class="eyebrow2">4-WEEK CALIBRATION</div><h2 class="sec-title">四周校准</h2></div></div><p class="body-p">等攒到至少 2 个有记录的完整周，这里会给出平均投入和下一步。现在不用急着评价自己。</p></section>`;
+    }
+  }
   const head = pageHead('RECORDS · LOCAL ONLY', '学习记录', `不追求完美打卡。累计 ${(total / 60).toFixed(1)} 小时，${studyDays} 天有学习记录${restDays ? `，${restDays} 天按计划休息` : ''}。所有数据只保存在这台设备。`);
   const backup = `<section class="card" id="backup">
     <div class="sec-head"><div><div class="eyebrow2">BACKUP</div><h2 class="sec-title">备份与迁移</h2><div class="sec-sub">换手机、清浏览器缓存前，先导出一份 JSON。导入会覆盖当前记录。</div></div></div>
     <div class="backup-actions"><button type="button" class="btn pri" onclick="exportBackup()">导出备份 JSON</button><button type="button" class="btn ghost" onclick="triggerImport()">导入备份</button><input id="import-file" type="file" accept=".json,application/json" class="sr-only" onchange="handleImportFile(this)"></div>
     <div class="footnote">备份包含：设置、打卡、知识地图进度、模考、资格与清单勾选。数据只属于你，不会上传到任何服务器。</div>
   </section>`;
-  return head + stats + renderCalendar() + renderMocks() + renderRecentLogs() + backup + `<p class="disclaimer">本页面不联网、不登录、不埋点。清除浏览器站点数据、换浏览器或使用无痕模式会导致记录丢失，请定期导出备份。</p>`;
+  return head + stats + calibration + renderCalendar() + renderMocks() + renderRecentLogs() + backup + `<p class="disclaimer">本页面不联网、不登录、不埋点。清除浏览器站点数据、换浏览器或使用无痕模式会导致记录丢失，请定期导出备份。</p>`;
 }
 function exportBackup() {
   const payload = { app: 'gk28', version: APP_VERSION, exportedAt: new Date().toISOString(), state };
@@ -1720,10 +1780,10 @@ function handleImportFile(inp) {
 /* ---------------- 设置 ---------------- */
 function openSettings() {
   openSheet(`<div class="sheet-kicker">SETTINGS</div><h2 class="sheet-title">设置</h2><p class="sheet-sub">计划是为你服务的，不是反过来。所有数据只保存在这台设备的浏览器里。</p>
-    <div class="field"><label for="set-weekly">每周配额（小时）</label><input id="set-weekly" type="number" inputmode="numeric" min="6" max="60" step="1" value="${state.weekly}"><div class="field-hint">建议 16–24。默认 20h；这是“正常周”的目标，不是每天硬性时长。低于 16h，9/30 前的时间账会吃紧。</div><div class="presets">${[16, 18, 20, 22, 24].map(n => `<button type="button" class="quickbtn${state.weekly === n ? ' on' : ''}" onclick="setWeeklyPreset(${n})">${n}h</button>`).join('')}</div></div>
+    <div class="field"><label for="set-weekly">每周配额（小时）</label><input id="set-weekly" type="number" inputmode="numeric" min="6" max="60" step="1" value="${state.weekly}"><div class="field-hint">默认 20h 是“全量版”起点，不是每天硬性时长；20h 的余量也很薄。请填你未来 4 周大概率能重复的“正常周”，不是偶尔的空闲周。低于 16h 时首页会直接显示缺口与可选方案。</div><div class="presets">${[12, 16, 18, 20, 24].map(n => `<button type="button" class="quickbtn${state.weekly === n ? ' on' : ''}" onclick="setWeeklyPreset(${n})">${n}h</button>`).join('')}</div></div>
     <div class="field"><label for="set-school">当前主线学校</label><select id="set-school"><option value="gdut"${state.school === 'gdut' ? ' selected' : ''}>广工 · 085802 动力工程（875 热工基础）</option><option value="neu"${state.school === 'neu' ? ' selected' : ''}>东大 · 085802 动力工程（826 热工学）</option></select><div class="field-hint">切换只改变“目标分/战场关”的对照；复习内容仍是同一套 875 打底。</div></div>
     <div class="field-row"><div class="field"><label for="set-exam">初试日期</label><input id="set-exam" type="date" value="${state.exam}"></div><div class="field"><label for="set-gate">上战场关</label><input id="set-gate" type="date" value="${state.gate}"></div></div>
-    <div class="field-hint">默认按 2027-12-18（周六）初试、2027-09-30 为“能上战场”检查点；日期是按往年规律预估，官方通常每年 9 月公布。官方日期公布后改成实际日期；改日期不会改动 53 周路线。</div>
+    <div class="field-hint">默认按 2027-12-18（周六）初试、2027-09-30 为“能上战场”检查点；二者都是规划节点，初试日期按往年规律预估，官方通常每年 9 月公布。官方日期公布后改成实际日期；改日期不会改动 53 周路线。</div>
     <div class="sheet-actions"><button type="button" class="btn pri" onclick="saveSettings()">保存设置</button><button type="button" class="btn ghost" onclick="closeSheet()">取消</button></div>
     <div class="unit-note">换设备/清缓存前记得去“记录 → 备份与迁移”导出 JSON。</div>`);
 }
