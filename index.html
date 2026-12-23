@@ -181,6 +181,64 @@ body.inapp #v,body.inapp #tab,body.inapp #hd{display:none}
 #appfb{position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;gap:8px;background:#fbf6ee;border-top:1px solid #efe6d8;color:#7b6a55;font-size:12px;z-index:3}
 #appfb a{color:#2b5b8c;text-decoration:underline}
 h2.sec{font-size:12px;color:#9aa1ad;font-weight:600;margin:18px 2px 8px;letter-spacing:.05em}
+
+/* ================= 桌面版（v1.7） ================= */
+.sidehd,.sideft{display:none}
+.d2c{display:block}
+.mods{display:block}
+.d2c>.col{min-width:0}
+@media (min-width:900px){
+  body{padding-left:236px;padding-bottom:0}
+  #tab{left:0;right:auto;top:0;bottom:0;width:236px;flex-direction:column;align-items:stretch;
+    padding:20px 14px 16px;gap:4px;border-top:0;border-right:1px solid var(--line);
+    background:#fffdfa;backdrop-filter:none;z-index:50}
+  .sidehd{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .sidehd .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#26344f,#3a5074);
+    color:#f5d9a6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:0 0 auto}
+  .sidehd b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
+  .sidehd span{display:block;font-size:11px;color:var(--mut);margin-top:1px}
+  #tab button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;
+    border-radius:12px;font-size:14px;color:#6b7585;text-align:left;transition:background .15s,color .15s}
+  #tab button .ic{font-size:18px;width:24px;text-align:center;line-height:1}
+  #tab button:hover{background:#f4f1eb}
+  #tab button.on{background:#eef1f6;color:var(--navy);font-weight:600}
+  #tab button.on .ic{transform:none}
+  .sideft{display:block;margin-top:auto;padding:14px 10px 2px;font-size:11px;line-height:1.7;color:#9aa1ad;border-top:1px solid var(--line)}
+  #hd{padding:14px 36px}
+  #ht{font-size:20px}
+  #hs{font-size:12.5px}
+  #hc{font-size:12px}
+  #hc b{font-size:16px}
+  #v{max-width:1240px;padding:24px 36px 48px}
+  #v.narrow{max-width:900px}
+  .card{padding:18px 20px;margin-bottom:16px;border-radius:18px}
+  .card.tight{padding:15px 18px}
+  .hd2 h3{font-size:15.5px}
+  .sec{font-size:13px;margin:22px 2px 10px}
+  .hero{padding:24px 26px;border-radius:20px}
+  .hero h2{font-size:25px;margin:4px 0 8px}
+  .hero .hi{font-size:13px}
+  .hero .msg{font-size:14px}
+  .hero .kpi{gap:34px;margin-top:18px}
+  .hero .kpi b{font-size:24px}
+  .hero .kpi div{font-size:12px}
+  .big{padding:19px;font-size:17px}
+  .btn:hover{filter:brightness(1.02)}
+  .grid2{gap:14px}
+  .ls{padding:12px 4px}
+  .ls .t b{font-size:14.5px}
+  .sheet .pn{left:50%;top:50%;right:auto;bottom:auto;width:560px;max-height:82vh;border-radius:20px;
+    padding:22px;transform:translate(-50%,-50%);animation:none}
+  #toast{bottom:32px}
+  .cal .d{font-size:12.5px;border-radius:10px}
+}
+@media (min-width:1180px){
+  .d2c{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+  .d2c.learn{grid-template-columns:340px minmax(0,1fr)}
+  .d2c>.col>*:last-child{margin-bottom:0}
+  .d2c>.col.side>h2.sec:first-child{margin-top:0}
+  .mods{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+}
 </style>
 </head>
 <body>
@@ -190,11 +248,13 @@ h2.sec{font-size:12px;color:#9aa1ad;font-weight:600;margin:18px 2px 8px;letter-s
   <div id="hc"></div>
 </header>
 <main id="v"></main>
-<nav id="tab">
+<nav id="tab" aria-label="主导航">
+  <div class="sidehd"><div class="logo">学</div><div><b>学习中心</b><span>双线备考 · 2027</span></div></div>
   <button data-r="home"><span class="ic">🌤</span>今日</button>
   <button data-r="learn"><span class="ic">📚</span>学习</button>
   <button data-r="check"><span class="ic">✅</span>打卡</button>
   <button data-r="me"><span class="ic">👤</span>我的</button>
+  <div class="sideft">进度保存在本机浏览器<br>双线备考 · v1.7 桌面版</div>
 </nav>
 
 <div id="sheet" class="sheet"><div class="bg" onclick="closeSheet()"></div><div class="pn"><div id="shb"></div></div></div>
@@ -395,54 +455,60 @@ function vHome(){
   const pct=Math.round(((H.cards+H.lect+L.lessons)/(DATA.heat.counts.cards+DATA.heat.counts.lect+DATA.lin.counts.lessons))*100);
   const guide=U.guideSeen?'':`<div class="card tight">
     <div class="between"><b>三步上手</b><button class="xs mut" onclick="dismissGuide()">知道了</button></div>
-    <div class="note" style="margin-top:6px">① 每天做完学习，回这里点「打卡」；② 「学习」里点开两科网站，进度会自动汇总；③ 「亲友」里生成链接发给家人，他们能看你的进度，你也能回一句。</div></div>`;
+    <div class="note" style="margin-top:6px">① 每天做完学习，回这里点「打卡」；② 「学习」里点开两科网站，进度会自动汇总；③ 「我的」里生成链接发给家人，他们能看你的进度，你也能回一句。</div></div>`;
   return guide+`
-  <div class="card tight" style="border-color:#e2d2b4;background:linear-gradient(135deg,#fffbf3,#f9f0df)">
-    <div class="between"><b>2028 四科总控台</b><span class="tag" style="color:#7a5a25;background:#f2e3c4">新增</span></div>
-    <div class="note" style="margin-top:6px">数学二 · 英语二 · 875 热工 · 政治：一条到 2027-12-18 的路线，57 个知识单元、三档电量日程与周配额打卡。时间不确定也能用：只做今天做得到的那一档。</div>
-    <div class="row wrap" style="margin-top:9px;gap:8px">
-      <a class="btn sm warm" href="plan/index.html">打开总控台 →</a>
-      <span class="xs mut">进度独立保存在本机</span>
+  <div class="d2c">
+    <div class="col main">
+      <div class="hero">
+        <div class="hi">${esc(U.avatar)} ${esc(U.nick)} · ${fmtDate(t)}</div>
+        <h2>${done?'今天已完成打卡':'今天还没打卡'}</h2>
+        <div class="msg">${esc(U.motto)}</div>
+        <div class="kpi">
+          <div><b>${st.cur}</b>连续天数</div>
+          <div><b>Lv${lv.i}</b>${lv.name}</div>
+          <div><b>${pct}%</b>总进度</div>
+          <div><b>${dh==null?'—':dh}</b>距 875</div>
+        </div>
+      </div>
+      <div class="card tight" style="margin-top:12px">
+        ${done?`<div class="row" style="justify-content:space-between">
+          <div><b>已打卡</b><div class="sm mut">今天 ${fmtMin(U.check[t].t)}${U.check[t].note?' · '+esc(U.check[t].note):''}</div></div>
+          <div class="row"><button class="btn sm gh" onclick="openAddMin('${t}')">改时长</button><button class="btn sm ok" onclick="openSheet(shareTextHtml())">发一句</button></div>
+        </div>`:`<button class="big off" onclick="openCheckin()">今天学了，打卡 ✓</button>
+          <div class="xs mut" style="text-align:center;margin-top:8px">打卡后可加一句今天学了什么，家人能看到</div>`}
+      </div>
+      ${quickTasks(wh,wl,wk)}
+      <div class="card">
+        <div class="hd2"><h3>今日活动</h3><span class="more">两站自动汇总</span></div>
+        <div class="grid3">
+          <div><div class="num" style="font-size:19px;font-weight:600">${o.q||0}</div><div class="xs mut">做题</div></div>
+          <div><div class="num" style="font-size:19px;font-weight:600">${o.les||0}</div><div class="xs mut">微课</div></div>
+          <div><div class="num" style="font-size:19px;font-weight:600">${o.min||0}<span class="xs"> 分</span></div><div class="xs mut">学习时长</div></div>
+        </div>
+        <div class="xs mut" style="margin-top:8px">热工：复习 ${o.rev||0} · 卡 ${o.card||0} · 模板 ${o.tpl||0} · 整卷题 ${o.ans||0}　线代：${o.lind||0} 题 · ${o.linl||0} 课 · ${o.linm||0} 分</div>
+      </div>
     </div>
-  </div>
-  <div class="hero">
-    <div class="hi">${esc(U.avatar)} ${esc(U.nick)} · ${fmtDate(t)}</div>
-    <h2>${done?'今天已完成打卡':'今天还没打卡'}</h2>
-    <div class="msg">${esc(U.motto)}</div>
-    <div class="kpi">
-      <div><b>${st.cur}</b>连续天数</div>
-      <div><b>Lv${lv.i}</b>${lv.name}</div>
-      <div><b>${pct}%</b>总进度</div>
-      <div><b>${dh==null?'—':dh}</b>距 875</div>
+    <div class="col side">
+      <div class="card tight" style="border-color:#e2d2b4;background:linear-gradient(135deg,#fffbf3,#f9f0df)">
+        <div class="between"><b>2028 四科总控台</b><span class="tag" style="color:#7a5a25;background:#f2e3c4">新增</span></div>
+        <div class="note" style="margin-top:6px">数学二 · 英语二 · 875 热工 · 政治：一条到 2027-12-18 的路线，57 个知识单元、三档电量日程与周配额打卡。时间不确定也能用：只做今天做得到的那一档。</div>
+        <div class="row wrap" style="margin-top:9px;gap:8px">
+          <a class="btn sm warm" href="plan/index.html">打开总控台 →</a>
+          <span class="xs mut">进度独立保存在本机</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd2"><h3>两科进度</h3><a class="more" href="#/learn">详情</a></div>
+        <div class="row" style="justify-content:space-between"><b><span class="dot" style="background:#b5493f"></span>875 热工基础</b><span class="xs mut">目标 ${U.target.heat} 分</span></div>
+        <div class="bar"><i style="width:${Math.min(100,Math.round((H.cards+H.lect)/118*100))}%"></i></div>
+        <div class="kv"><span>掌握卡 ${H.cards}/96 · 讲义 ${H.lect}/22 · 整卷题 ${H.q}/211</span><span>${dh==null?'':'剩 '+dh+' 天'}</span></div>
+        <div class="row" style="justify-content:space-between;margin-top:12px"><b><span class="dot" style="background:#3a5478"></span>数二 线性代数</b><span class="xs mut">${dl==null?'':'剩 '+dl+' 天'}</span></div>
+        <div class="bar n"><i style="width:${Math.min(100,Math.round((L.lessons+L.realq)/88*100))}%"></i></div>
+        <div class="kv"><span>微课 ${L.lessons}/38 · 真题同型 ${L.realq}/50 · 模板 ${L.tpl}/10</span><span></span></div>
+      </div>
+      ${friendMini()}
     </div>
-  </div>
-  <div class="card tight" style="margin-top:12px">
-    ${done?`<div class="row" style="justify-content:space-between">
-      <div><b>已打卡</b><div class="sm mut">今天 ${fmtMin(U.check[t].t)}${U.check[t].note?' · '+esc(U.check[t].note):''}</div></div>
-      <div class="row"><button class="btn sm gh" onclick="openAddMin('${t}')">改时长</button><button class="btn sm ok" onclick="openSheet(shareTextHtml())">发一句</button></div>
-    </div>`:`<button class="big off" onclick="openCheckin()">今天学了，打卡 ✓</button>
-      <div class="xs mut" style="text-align:center;margin-top:8px">打卡后可加一句今天学了什么，家人能看到</div>`}
-  </div>
-  ${quickTasks(wh,wl,wk)}
-  <div class="card">
-    <div class="hd2"><h3>今日活动</h3><span class="more">两站自动汇总</span></div>
-    <div class="grid3">
-      <div><div class="num" style="font-size:19px;font-weight:600">${o.q||0}</div><div class="xs mut">做题</div></div>
-      <div><div class="num" style="font-size:19px;font-weight:600">${o.les||0}</div><div class="xs mut">微课</div></div>
-      <div><div class="num" style="font-size:19px;font-weight:600">${o.min||0}<span class="xs"> 分</span></div><div class="xs mut">学习时长</div></div>
-    </div>
-    <div class="xs mut" style="margin-top:8px">热工：复习 ${o.rev||0} · 卡 ${o.card||0} · 模板 ${o.tpl||0} · 整卷题 ${o.ans||0}　线代：${o.lind||0} 题 · ${o.linl||0} 课 · ${o.linm||0} 分</div>
-  </div>
-  <div class="card">
-    <div class="hd2"><h3>两科进度</h3><a class="more" href="#/learn">详情</a></div>
-    <div class="row" style="justify-content:space-between"><b><span class="dot" style="background:#b5493f"></span>875 热工基础</b><span class="xs mut">目标 ${U.target.heat} 分</span></div>
-    <div class="bar"><i style="width:${Math.min(100,Math.round((H.cards+H.lect)/118*100))}%"></i></div>
-    <div class="kv"><span>掌握卡 ${H.cards}/96 · 讲义 ${H.lect}/22 · 整卷题 ${H.q}/211</span><span>${dh==null?'':'剩 '+dh+' 天'}</span></div>
-    <div class="row" style="justify-content:space-between;margin-top:12px"><b><span class="dot" style="background:#3a5478"></span>数二 线性代数</b><span class="xs mut">${dl==null?'':'剩 '+dl+' 天'}</span></div>
-    <div class="bar n"><i style="width:${Math.min(100,Math.round((L.lessons+L.realq)/88*100))}%"></i></div>
-    <div class="kv"><span>微课 ${L.lessons}/38 · 真题同型 ${L.realq}/50 · 模板 ${L.tpl}/10</span><span></span></div>
-  </div>
-  ${friendMini()}`;}
+  </div>`;}
 function friendMini(){
   const U=hubGet(),n=(U.friends||[]).length;
   return `<div class="card tight">
@@ -469,7 +535,7 @@ function quickTasks(wh,wl,wk){
 }
 function vLearn(){
   const U=hubGet(),H=heatStat(),L=linStat(),subj=window.__subj||'heat';
-  const seg=`<div class="seg" style="margin-bottom:12px">
+  const seg=`<div class="seg" style="margin-bottom:12px;max-width:340px">
     <button class="${subj==='heat'?'on':''}" onclick="setSubj('heat')">875 热工</button>
     <button class="${subj==='lin'?'on':''}" onclick="setSubj('lin')">数二 线代</button></div>`;
   if(subj==='heat'){
@@ -481,24 +547,30 @@ function vLearn(){
         <span class="pill">${lectOn?'讲义✓':'去学'}</span></div>`;
     }).join('');
     return seg+`
-    <div class="card tight">
-      <div class="between"><b>875 热工基础</b><span class="tag b">目标 ${U.target.heat}/150</span></div>
-      <div class="grid2" style="margin-top:10px">
-        <div><div class="sm mut">掌握卡</div><div class="num" style="font-size:18px;font-weight:600">${H.cards}<span class="xs mut">/96</span></div></div>
-        <div><div class="sm mut">讲义读完</div><div class="num" style="font-size:18px;font-weight:600">${H.lect}<span class="xs mut">/22</span></div></div>
-        <div><div class="sm mut">整卷题</div><div class="num" style="font-size:18px;font-weight:600">${H.q}<span class="xs mut">/211</span></div></div>
-        <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${H.tpl}<span class="xs mut">/8</span></div></div>
+    <div class="d2c learn">
+      <div class="col side">
+        <div class="card tight">
+          <div class="between"><b>875 热工基础</b><span class="tag b">目标 ${U.target.heat}/150</span></div>
+          <div class="grid2" style="margin-top:10px">
+            <div><div class="sm mut">掌握卡</div><div class="num" style="font-size:18px;font-weight:600">${H.cards}<span class="xs mut">/96</span></div></div>
+            <div><div class="sm mut">讲义读完</div><div class="num" style="font-size:18px;font-weight:600">${H.lect}<span class="xs mut">/22</span></div></div>
+            <div><div class="sm mut">整卷题</div><div class="num" style="font-size:18px;font-weight:600">${H.q}<span class="xs mut">/211</span></div></div>
+            <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${H.tpl}<span class="xs mut">/8</span></div></div>
+          </div>
+          <div class="row wrap" style="margin-top:12px">
+            <a class="btn sm pri" href="#/app/heat">打开热工站</a>
+            <a class="btn sm gh" href="heat/index.html#/cards">考点卡</a>
+            <a class="btn sm gh" href="heat/index.html#/papers">真题整卷</a>
+            <a class="btn sm gh" href="heat/index.html#/tpl">计算模板</a>
+            <a class="btn sm gh" href="heat/index.html#/formula">公式墙</a>
+            <button class="btn sm gh" onclick="openPlan('heat')">52 周计划表</button>
+          </div>
+        </div>
       </div>
-      <div class="row wrap" style="margin-top:12px">
-        <a class="btn sm pri" href="#/app/heat">打开热工站</a>
-        <a class="btn sm gh" href="heat/index.html#/cards">考点卡</a>
-        <a class="btn sm gh" href="heat/index.html#/papers">真题整卷</a>
-        <a class="btn sm gh" href="heat/index.html#/tpl">计算模板</a>
-        <a class="btn sm gh" href="heat/index.html#/formula">公式墙</a>
-        <button class="btn sm gh" onclick="openPlan('heat')">52 周计划表</button>
+      <div class="col main">
+        <div class="card"><div class="hd2"><h3>22 个模块 · 点开进讲义</h3><span class="more">建议 1 周 1 个</span></div><div class="mods">${rows}</div></div>
       </div>
-    </div>
-    <div class="card"><div class="hd2"><h3>22 个模块 · 点开进讲义</h3><span class="more">建议 1 周 1 个</span></div>${rows}</div>`;
+    </div>`;
   }
   const rows=DATA.lin.modules.map(md=>{
     const done=(linS().cards||{});let n=0;md.lessons.forEach(x=>{if(done[x.id])n++});
@@ -511,23 +583,29 @@ function vLearn(){
       <span class="pill">${n}/${md.lessons.length}</span></div>`;
   }).join('');
   return seg+`
-  <div class="card tight">
-    <div class="between"><b>数二 线性代数</b><span class="tag n">22 分大题</span></div>
-    <div class="grid2" style="margin-top:10px">
-      <div><div class="sm mut">微课</div><div class="num" style="font-size:18px;font-weight:600">${L.lessons}<span class="xs mut">/38</span></div></div>
-      <div><div class="sm mut">真题同型</div><div class="num" style="font-size:18px;font-weight:600">${L.realq}<span class="xs mut">/50</span></div></div>
-      <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${L.tpl}<span class="xs mut">/10</span></div></div>
-      <div><div class="sm mut">专练</div><div class="num" style="font-size:18px;font-weight:600">${L.drill}<span class="xs mut">/140</span></div></div>
+  <div class="d2c learn">
+    <div class="col side">
+      <div class="card tight">
+        <div class="between"><b>数二 线性代数</b><span class="tag n">22 分大题</span></div>
+        <div class="grid2" style="margin-top:10px">
+          <div><div class="sm mut">微课</div><div class="num" style="font-size:18px;font-weight:600">${L.lessons}<span class="xs mut">/38</span></div></div>
+          <div><div class="sm mut">真题同型</div><div class="num" style="font-size:18px;font-weight:600">${L.realq}<span class="xs mut">/50</span></div></div>
+          <div><div class="sm mut">计算模板</div><div class="num" style="font-size:18px;font-weight:600">${L.tpl}<span class="xs mut">/10</span></div></div>
+          <div><div class="sm mut">专练</div><div class="num" style="font-size:18px;font-weight:600">${L.drill}<span class="xs mut">/140</span></div></div>
+        </div>
+        <div class="row wrap" style="margin-top:12px">
+          <a class="btn sm pri" href="#/app/lin">打开线代站</a>
+          <a class="btn sm gh" href="lin/index.html#/realq">真题同型</a>
+          <a class="btn sm gh" href="lin/index.html#/tpl">模板</a>
+          <a class="btn sm gh" href="lin/index.html#/formula">公式卡</a>
+          <button class="btn sm gh" onclick="openPlan('lin')">12 周计划表</button>
+        </div>
+      </div>
     </div>
-    <div class="row wrap" style="margin-top:12px">
-      <a class="btn sm pri" href="#/app/lin">打开线代站</a>
-      <a class="btn sm gh" href="lin/index.html#/realq">真题同型</a>
-      <a class="btn sm gh" href="lin/index.html#/tpl">模板</a>
-      <a class="btn sm gh" href="lin/index.html#/formula">公式卡</a>
-      <button class="btn sm gh" onclick="openPlan('lin')">12 周计划表</button>
+    <div class="col main">
+      <div class="card"><div class="hd2"><h3>6 个模块 · 38 节微课</h3><span class="more"></span></div><div class="mods">${rows}</div></div>
     </div>
-  </div>
-  <div class="card"><div class="hd2"><h3>6 个模块 · 38 节微课</h3><span class="more"></span></div>${rows}</div>`;
+  </div>`;
 }
 function setSubj(s){window.__subj=s;route()}
 
@@ -579,7 +657,7 @@ function vCheckBase(){
     <div class="xs mut" style="margin-top:6px">时长来自：线代站计时 + 你在这边打卡填的分钟数（同一天取较大值）。</div>
   </div>`;
 }
-function vCheck(){return vCheckBase()+'<h2 class="sec">奖励 · 等级与徽章</h2>'+vReward()}
+function vCheck(){return '<div class="d2c"><div class="col main">'+vCheckBase()+'</div><div class="col side"><h2 class="sec">奖励 · 等级与徽章</h2>'+vReward()+'</div></div>'}
 function openDay(d){
   const m=dayMap(),o=m[d]||{};
   if(!o||!isActive(o)){openAddMin(d);return}
@@ -597,7 +675,7 @@ function openCheckin(){
    </div>
    <label class="f">今天学了什么（可选，家人能看到）</label>
    <input id="cknote" type="text" placeholder="例：热工 M1 压力换算 + 线代 D1 行列式">
-   <div class="xs mut" style="margin-top:8px">数据只存在你手机里，不联网上传。</div>`);
+   <div class="xs mut" style="margin-top:8px">数据只存在这台电脑的浏览器里，不联网上传。</div>`);
 }
 function ckPick(v){window.__ckv=v;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));const el=document.getElementById('ck'+v);if(el)el.classList.add('on')}
 function ckDo(){
@@ -800,7 +878,7 @@ function vMeBase(){
   </div>
   <div class="card">
     <div class="hd2"><h3>备份与换设备</h3><span class="more">数据只在本机</span></div>
-    <div class="note">进度存在浏览器里。换手机/清缓存前，导出一份备份码（含两站全部进度）。</div>
+    <div class="note">进度存在浏览器里。换电脑/清缓存前，导出一份备份码（含两站全部进度）。</div>
     <div class="row wrap" style="margin-top:10px">
       <button class="btn pri" onclick="exportAll()">导出备份码</button>
       <button class="btn gh" onclick="downloadBackup()">下载备份文件</button>
@@ -808,11 +886,12 @@ function vMeBase(){
     </div>
   </div>
   <div class="card tight">
-    <div class="hd2"><h3>关于</h3><span class="more">v1.5</span></div>
-    <div class="note" style="margin-bottom:6px"><b>你看到 v1.5 就说明缓存已经是新版</b>（v1.0–v1.3 是旧页面，进学习页会 404 或空白）。</div>
+    <div class="hd2"><h3>关于</h3><span class="more">v1.7</span></div>
+    <div class="note" style="margin-bottom:6px"><b>你看到 v1.7 就说明缓存已经是新版</b>（v1.0–v1.3 是旧页面，进学习页会 404 或空白）。</div>
+    <div class="note" style="margin-bottom:6px">桌面版：左边是导航栏，右边宽屏排成双栏；手机上仍自动切成原来的底部栏布局。</div>
     <div class="note">这是一个学习中心：把 875 热工和数二线代两个站放在一起，统一打卡、奖励和亲友进度。<br>
     新增的「四科总控台」在 /plan/，用一条 53 周路线管数学二、英语二、875 与政治；它的进度单独存放，不影响热工/线代旧进度。<br>
-    不联网、不上传、不需登录；所有数字都从你手机里两个站的学习记录算出来。<br>
+    不联网、不上传、不需登录；所有数字都从这台设备里两个站的学习记录算出来。<br>
     亲友只能看到统计数字，看不到题目、笔记和答案。</div>
   </div>`;
 }
@@ -883,7 +962,7 @@ function doImport(){
 /* ============ sheet / router ============ */
 function openSheet(html){$('#shb').innerHTML=html;$('#sheet').classList.add('on')}
 function closeSheet(){$('#sheet').classList.remove('on')}
-function vMe(){return vMeBase()+'<h2 class="sec">亲友监督 · 让最亲近的人看到你的进度</h2>'+vFriend()}
+function vMe(){return '<div class="d2c"><div class="col main">'+vMeBase()+'</div><div class="col side"><h2 class="sec">亲友监督 · 让最亲近的人看到你的进度</h2>'+vFriend()+'</div></div>'}
 const TOP={home:'今日',learn:'学习',check:'打卡',reward:'奖励',friend:'亲友',me:'我的'};
 const SUB={home:'双线备考 · 打卡 · 亲友监督',learn:'两科进度与入口',check:'连续天数 · 月历',reward:'等级 · 徽章 · 金币',friend:'互相监督，一起进步',me:'设置与备份'};
 function route(){
@@ -903,6 +982,7 @@ function route(){
     $('#v').innerHTML=fn(parts[1]||'', parts.slice(2).join('/'));
   }
   $('#ht').textContent=title;$('#hs').textContent=sub;
+  $('#v').classList.toggle('narrow', name==='f'||name==='guide');
   $('#hd').classList.toggle('back',back);
   if(name==='app'){const q=parts[1]||'heat';title=q==='lin'?'数二 线性代数':'875 热工基础';sub='点左上角 ‹ 回到学习中心'}
   $$('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.r===name||(name==='app'&&b.dataset.r==='learn')||(name==='f'&&b.dataset.r==='me')));
@@ -914,8 +994,8 @@ function vGuideSec(){
   2. 想做题时点「学习」→ 打开对应网站，进度自动回流到这里。<br>
   3. 「奖励」里每天攒 XP 和金币，自己定奖励、自己兑换。<br>
   4. 「亲友」生成链接发给家人：他们能看你连着几天、学到哪；你也能看他们的，互相提醒。<br>
-  5. 「我的」里能改昵称、考试日期、周目标；换手机前导出备份码。</div></div>
-  <div class="card tight"><b>数据在哪</b><div class="note">全部在你手机浏览器里（localStorage），不上传服务器。清缓存或换手机会丢，靠备份码带走。</div></div>`;
+  5. 「我的」里能改昵称、考试日期、周目标；换设备前导出备份码。</div></div>
+  <div class="card tight"><b>数据在哪</b><div class="note">全部在你电脑浏览器里（localStorage），不上传服务器。清缓存或换设备会丢，靠备份码带走。</div></div>`;
 }
 function vApp(subj,rt){
   const base=(location.pathname.replace(/[^/]*$/,'')||'/');
